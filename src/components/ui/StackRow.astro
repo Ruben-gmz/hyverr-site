@@ -1,0 +1,30 @@
+---
+/** Ligne de la section « Sous le capot » : intitulé à gauche, étiquettes à droite. */
+import Chip from './Chip.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  /** `dim` marque un outil qu'on ne maîtrise qu'en surface. */
+  tools: (string | { label: string; dim: boolean })[];
+}
+const { title, text, tools } = Astro.props;
+---
+
+<div class="row">
+  <div>
+    <h3>{title}</h3>
+    <p>{text}</p>
+  </div>
+  <div class="chips">
+    {
+      tools.map((tool) =>
+        typeof tool === 'string' ? (
+          <Chip>{tool}</Chip>
+        ) : (
+          <Chip dim={tool.dim}>{tool.label}</Chip>
+        ),
+      )
+    }
+  </div>
+</div>

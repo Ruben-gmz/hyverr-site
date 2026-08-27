@@ -1,0 +1,7 @@
+---
+/** Wordmark : minuscules, Manrope 800, le double « rr » en glacier. */
+interface Props { href?: string; class?: string }
+const { href = '/', class: className } = Astro.props;
+---
+
+<a class:list={['logo', className]} href={href}>hyve<span>rr</span></a>

@@ -1,17 +1,321 @@
 ---
+/**
+ * Page d'accueil — portage à l'identique de la maquette v4.
+ * L'accroche à deux étages (« Vous avez un projet » / « Vous avez besoin
+ * d'aide maintenant ») arrive avec RUB-115.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FluidBackground from '../components/FluidBackground.astro';
+import FloatingShapes from '../components/FloatingShapes.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Button from '../components/ui/Button.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Icon from '../components/ui/Icon.astro';
+import PriceCard from '../components/ui/PriceCard.astro';
+import Reveal from '../components/ui/Reveal.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import ServiceCard from '../components/ui/ServiceCard.astro';
+import StackRow from '../components/ui/StackRow.astro';
+import Steps from '../components/ui/Steps.astro';
+import Pill from '../components/ui/Pill.astro';
+import { site } from '../data/site';
 
+const proofs = [
+  { icon: 'user' as const, text: "Vous m'avez au téléphone, pas un ticket" },
+  { icon: 'clock' as const, text: 'Réponse le jour même, intervention sous 48 h' },
+  { icon: 'devis' as const, text: 'Le prix est annoncé avant, jamais après' },
+];
+
+const etapes = [
+  {
+    label: 'Étape 1',
+    title: 'Vingt minutes au téléphone.',
+    text: 'Vous me racontez, je pose trois questions. Ça suffit pour savoir si je peux vous aider.',
+  },
+  {
+    label: 'Étape 2',
+    title: 'Une demi-journée chez vous, offerte.',
+    text: "Je regarde ce qui tourne, ce qui dort et ce qui risque. Vous repartez avec un état des lieux écrit, même si on s'arrête là.",
+  },
+  {
+    label: 'Étape 3',
+    title: 'Une proposition sur une page.',
+    text: 'Ce que je fais, dans quel ordre, pour combien. Les options sont expliquées, pas imposées.',
+  },
+  {
+    label: 'Étape 4',
+    title: 'Je mets en place, je reste joignable.',
+    text: 'Vous recevez la documentation et tous les accès. Et mon numéro ne change pas.',
+  },
+];
+
+// Liste à confirmer par Ruben avant mise en ligne (RUB-121).
+const stack = [
+  {
+    title: 'Postes et bureautique',
+    text: 'Ce que votre équipe utilise chaque jour.',
+    tools: ['Windows 11', 'macOS', 'Microsoft 365', 'Google Workspace', 'Intune'],
+  },
+  {
+    title: 'Réseau et infrastructure',
+    text: "Ce qui fait tourner l'entreprise sans qu'on le voie.",
+    tools: ['Ubiquiti', 'pfSense', 'Proxmox', 'Windows Server', 'Linux Debian', 'Docker'],
+  },
+  {
+    title: 'Sauvegarde et sécurité',
+    text: 'Ce qui vous permet de dormir.',
+    tools: ['Synology', 'Veeam', 'Bitwarden', 'MFA', 'EDR', 'Cloudflare'],
+  },
+  {
+    title: 'Automatisation et IA',
+    text: 'Ce qui fait le travail répétitif à votre place.',
+    tools: ['n8n', 'Make', 'Python', 'API Claude', 'API OpenAI', 'Power Automate'],
+  },
+  {
+    title: 'Web et hébergement',
+    text: 'Votre site et vos services en ligne, chez un hébergeur français.',
+    tools: ['OVHcloud', 'Scaleway', 'Astro', 'WordPress', { label: 'Next.js', dim: true }],
+  },
+];
+
+const engagements = [
+  {
+    n: 'Réponse',
+    title: 'Je réponds moi-même.',
+    text: "Pas de standard, pas de sous-traitant. La personne qui décroche est celle qui intervient.",
+  },
+  {
+    n: 'Prix',
+    title: "J'explique avant de facturer.",
+    text: "Ce que je fais, pourquoi, et combien. Si vous ne comprenez pas, c'est à moi de mieux expliquer.",
+  },
+  {
+    n: 'Accès',
+    title: 'Je rends les clés en partant.',
+    text: "Accès limités au nécessaire pendant l'intervention, restitués après. Vos données restent chez vous.",
+  },
+  {
+    n: 'Outils',
+    title: 'Je ne vends que ce que vous utiliserez.',
+    text: 'Je choisis selon votre besoin et votre budget. Je ne touche aucune commission sur les logiciels que je recommande.',
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <section class="hero dark" data-parallax>
+    <FluidBackground intensity={1} />
+    <FloatingShapes />
+    <div class="wrap">
+      <Reveal as="p" class="eyebrow">
+        Prestataire informatique · Seine-et-Marne et Est parisien
+      </Reveal>
+      <Reveal as="h1" delay={0.1}>
+        <span class="accent">Quand ça bloque, vous m'appelez.</span><br />Pas un standard.
+      </Reveal>
+      <Reveal as="p" class="lede" delay={0.25}>
+        Je m'occupe de l'informatique des petites entreprises de Seine-et-Marne et de l'Est
+        parisien pour qu'elle ne soit plus un sujet. Vous m'appelez, je règle, vous continuez à
+        travailler.
+      </Reveal>
+      <Reveal class="actions" delay={0.4}>
+        <Button href="/contact/" variant="primary" arrow>Me raconter ce qui coince</Button>
+        <Button href="/methode/" variant="ghost">Voir comment ça se passe</Button>
+      </Reveal>
+      <Reveal class="proofs" delay={0.6}>
+        {proofs.map((proof) => <span><Icon name={proof.icon} />{proof.text}</span>)}
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="light" id="services">
+    <div class="wrap">
+      <SectionHead eyebrow="Ce que je règle pour vous" title="Trois phrases que j'entends chaque semaine.">
+        Derrière chacune, je sais exactement quoi faire. Et je vous l'explique en français, pas en
+        informatique.
+      </SectionHead>
+      <div class="services">
+        <ServiceCard
+          tag="Au quotidien"
+          icon="outil"
+          title="« Le PC de l'accueil ne démarre plus. »"
+          items={[
+            'Dépannage sur site et à distance',
+            'Entretien des postes, de la messagerie et du réseau',
+            'Installation et remplacement du matériel',
+          ]}
+        >
+          Je viens, ou je prends la main à distance, selon l'urgence. Et entre deux pannes,
+          j'entretiens vos postes pour qu'il y en ait moins.
+          <p slot="detail">
+            Prise en main à distance sécurisée, supervision des postes avec alertes (disque, mises à
+            jour, antivirus), maintenance planifiée hors de vos heures d'ouverture. Parc Windows 11
+            et macOS, messagerie <code>Microsoft 365</code> ou <code>Google Workspace</code>,
+            réseau <code>Ubiquiti</code>.
+          </p>
+        </ServiceCard>
+
+        <ServiceCard
+          tag="Sécurité"
+          icon="bouclier"
+          title="« Si je perds le serveur, je perds tout. »"
+          delay={0.1}
+          items={[
+            'Sauvegardes testées chaque mois',
+            'Protection des postes et des accès',
+            "Sensibilisation de l'équipe, une heure suffit",
+          ]}
+        >
+          Vos fichiers sont sauvegardés ailleurs, et je vérifie qu'ils se restaurent vraiment. Vos
+          comptes sont protégés. Votre équipe sait reconnaître un mail piégé.
+          <p slot="detail">
+            Sauvegarde 3-2-1 : une copie locale sur <code>NAS Synology</code>, une copie hors site
+            chiffrée, test de restauration mensuel documenté. <code>MFA</code> sur tous les comptes,
+            gestionnaire de mots de passe <code>Bitwarden</code>, protection des postes
+            par <code>EDR</code>, filtrage des mails entrants.
+          </p>
+        </ServiceCard>
+
+        <ServiceCard
+          tag="Automatisation"
+          icon="eclair"
+          title="« Je passe mes soirées à refaire les mêmes tableaux. »"
+          delay={0.2}
+          items={[
+            'Devis et relances générés seuls',
+            'Vos logiciels qui se parlent enfin',
+            'Un tableau de bord à jour sans ressaisie',
+          ]}
+        >
+          Je fais faire ce travail par vos outils, ou par un outil que je vous construis. Ce qui se
+          répète peut se faire sans vous.
+          <p slot="detail">
+            Automatisations construites avec <code>n8n</code> ou <code>Make</code>, scripts <code>Python</code> quand il faut aller
+            plus loin, connexion à vos outils par API (facturation, CRM, messagerie). IA via les API <code>Claude</code> et <code>OpenAI</code>, hébergée en
+            Europe, sans que vos données servent à entraîner quoi que ce soit.
+          </p>
+        </ServiceCard>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="outils">
+    <div class="wrap">
+      <SectionHead eyebrow="Sous le capot" title="Des outils reconnus, choisis pour vous.">
+        Je ne vends pas de licence. Je sélectionne ce qui tient dans votre budget et dans votre
+        existant, et je vous explique pourquoi.
+      </SectionHead>
+      <Reveal class="stack">
+        {stack.map((row) => <StackRow title={row.title} text={row.text} tools={row.tools} />)}
+      </Reveal>
+      <Reveal as="p" class="stack-note">
+        Cette liste bouge. Un outil qui n'y figure pas n'est pas un problème : je travaille d'abord
+        avec ce que vous avez déjà.
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="dark" id="methode">
+    <div class="wrap two">
+      <Reveal>
+        <Eyebrow>Comment ça se passe</Eyebrow>
+        <h2>Quatre étapes, et vous n'avez presque rien à faire.</h2>
+        <Steps steps={etapes} />
+      </Reveal>
+      <Reveal>
+        <Eyebrow>Tarifs</Eyebrow>
+        <h2>Vous savez ce que ça coûte avant que je commence.</h2>
+        <div class="prices">
+          <PriceCard
+            title="Intervention ponctuelle"
+            text="Un problème, une intervention, un prix donné avant."
+            price="dès 90 € la 1<sup>re</sup> heure"
+          />
+          <PriceCard
+            title="Maintenance mensuelle"
+            text="Entretien, mises à jour et assistance comprise. Sans engagement, vous arrêtez quand vous voulez."
+            price="dès 49 €/mois par poste"
+            featured
+          />
+          <PriceCard
+            title="Projet au forfait"
+            text="Réseau, migration, automatisation, outil sur mesure. Un prix fixe, pas un compteur."
+            price="cadrage offert"
+          />
+        </div>
+        <p class="note">
+          Ces montants sont des repères, confirmés après le diagnostic. Je ne facture jamais une
+          intervention que vous n'avez pas validée.
+        </p>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="light" id="apropos">
+    <div class="wrap about">
+      <Reveal class="photo">Photo réelle<br />(vous, en intervention chez un client)</Reveal>
+      <Reveal>
+        <Eyebrow>Qui je suis</Eyebrow>
+        <h2>[Prénom], fondateur de hyverr.</h2>
+        <p>
+          J'ai passé [X] années en infrastructure et en développement, souvent chez des prestataires
+          qui facturaient des services que leurs clients ne comprenaient pas. Les petites entreprises
+          étaient les moins bien servies : trop petites pour compter, trop occupées pour se plaindre.
+        </p>
+        <p>
+          J'ai créé hyverr pour faire l'inverse. Je travaille seul, en direct, avec un nombre de
+          clients que je peux vraiment suivre. Vous avez mon numéro, pas un ticket.
+        </p>
+        <p class="quote">
+          Je ne suis pas une entreprise de services informatiques. Je suis la personne qui s'occupe
+          de la vôtre.
+        </p>
+        <div class="facts">
+          <div><strong>[X] ans</strong><span>en infrastructure et développement</span></div>
+          <div><strong>[Certif.]</strong><span>Microsoft, Cisco, SecNumacadémie…</span></div>
+          <div><strong>100 %</strong><span>des interventions documentées</span></div>
+        </div>
+        <div class="tags">
+          <Pill icon="localisation">Seine-et-Marne et Est parisien</Pill>
+          <Pill icon="ecran">À distance partout en France</Pill>
+          <Pill icon="cadenas">Confidentialité, accord signé si vous le souhaitez</Pill>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <SectionHead eyebrow="Mes engagements" title="Quatre règles que je m'impose." />
+      <div class="engage">
+        {
+          engagements.map((item, index) => (
+            <Reveal delay={index * 0.08}>
+              <div class="n">{item.n}</div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </Reveal>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="contact">
+    <div class="wrap contact">
+      <Reveal>
+        <Eyebrow>Contact</Eyebrow>
+        <h2>Dites-moi ce qui coince.</h2>
+        <p class="lede">
+          Pas besoin de tout expliquer. Vingt minutes au téléphone, sans engagement, et vous saurez
+          si je peux vous aider.
+        </p>
+        <p class="direct">
+          <a href={site.phoneHref}>{site.phone}</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </Reveal>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

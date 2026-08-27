@@ -1,0 +1,20 @@
+---
+/**
+ * Icône SVG en ligne. Les attributs posés ici sont des valeurs par défaut :
+ * le CSS du contexte (.btn svg, .svc > svg, .tags svg…) reprend la main.
+ */
+import { icons, type IconName } from './icons';
+
+interface Props { name: IconName; class?: string }
+const { name, class: className } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  aria-hidden="true"
+  class={className}
+  set:html={icons[name]}
+/>

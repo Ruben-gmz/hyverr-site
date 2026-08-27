@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistance et maintenance informatique pour TPE en Île-de-France — hyverr</title>
+<meta name="description" content="Dépannage, support utilisateurs et entretien informatique pour les petites entreprises d'Île-de-France. Un seul interlocuteur, réponse le jour même, intervention sous 48 h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#12162B;--night-2:#181D38;--line:#2B3252;--line-2:#3C4468;
+  --glacier:#8FD8E8;--glacier-deep:#4FB3C9;--glacier-ink:#2F6F84;
+  --frost:#F4F6FA;--mist:#E3E7EF;--mist-2:#CBD2E0;
+  --ink:#1B2038;--ink-2:#4A5270;--on-night:#AEB6CC;--on-night-2:#7C86A6;
+  --display:'Manrope',sans-serif;--body:'Instrument Sans',sans-serif;--mono:'JetBrains Mono',monospace;
+  --max:1160px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);letter-spacing:-0.03em;line-height:1.05;margin:0;font-weight:800}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--glacier-deep)}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.dark .eyebrow{color:var(--glacier)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-family:var(--display);font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .35s var(--ease),background .25s,border-color .25s}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:hover svg{transform:translateX(4px)}
+.btn-primary{background:var(--glacier);color:var(--night)}.btn-primary:hover{background:#A9E3F0}
+.btn-ghost{border-color:var(--line-2);color:var(--frost)}.btn-ghost:hover{border-color:var(--glacier);background:rgba(143,216,232,.06)}
+.btn-ink{background:var(--night);color:var(--frost)}.btn-ink:hover{background:#232A4D}
+:focus-visible{outline:2px solid var(--glacier);outline-offset:3px}
+section{padding:120px 0}
+.dark{background:var(--night);color:var(--on-night)}
+.dark h2,.dark h3{color:var(--frost)}
+.light h2,.light h3{color:var(--ink)}.light p{color:var(--ink-2)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:64px}
+.head h2{font-size:clamp(32px,4vw,46px);margin-top:16px}
+.head p{font-size:18px;max-width:440px;justify-self:end}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(18,22,43,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-0.05em;color:var(--frost);text-decoration:none}
+.logo span{color:var(--glacier)}
+.nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.nav ul a{font-size:14px;font-weight:500;color:var(--on-night);text-decoration:none;transition:color .2s}
+.nav ul a:hover{color:var(--frost)}
+.nav .phone{font-family:var(--mono);font-size:13px;padding:10px 18px;font-weight:500}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;padding:160px 0 120px}
+.fluid{position:absolute;inset:0;z-index:0;pointer-events:none}
+.fluid canvas{width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(18,22,43,.2) 0%,rgba(18,22,43,0) 40%,rgba(18,22,43,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(44px,7vw,88px);color:var(--frost);max-width:12ch;margin-top:26px}
+.hero h1 .accent{color:var(--glacier)}
+.hero .lede{max-width:520px;margin:32px 0 40px;font-size:19px;color:var(--on-night)}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.proofs{display:flex;gap:40px;flex-wrap:wrap;margin-top:88px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;font-weight:500;color:var(--frost)}
+.proofs span{display:flex;align-items:center;gap:10px}
+.proofs svg{width:18px;height:18px;stroke:var(--glacier);fill:none;stroke-width:1.8}
+.shape{position:absolute;z-index:2;pointer-events:none;border-radius:50%;will-change:transform}
+.sphere{width:64px;height:64px;right:14%;top:26%;
+  background:radial-gradient(circle at 32% 30%,#fff 0%,#E9EDF5 38%,#B8C0D2 72%,#8A93AA 100%);
+  box-shadow:0 40px 50px -20px rgba(0,0,0,.6);animation:float 10s ease-in-out infinite}
+.torus{width:160px;height:160px;right:9%;top:52%;transform:rotate(-16deg) scaleY(.6);
+  background:radial-gradient(circle,transparent 0 33%,#8A93AA 34%,#F4F6FA 46%,#fff 58%,#C9D0DE 78%,#8A93AA 100%);
+  box-shadow:0 46px 60px -24px rgba(0,0,0,.65);animation:float 13s ease-in-out infinite reverse}
+.spark{width:8px;height:8px;left:52%;top:22%;background:var(--glacier);animation:pulse 4s ease-in-out infinite}
+@keyframes float{0%,100%{margin-top:0}50%{margin-top:-16px}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(143,216,232,.5)}60%{box-shadow:0 0 0 16px rgba(143,216,232,0)}}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--mist-2);border:1px solid var(--mist-2);border-radius:20px;overflow:hidden}
+.svc{background:var(--frost);padding:44px 36px;position:relative;transition:background .3s}
+.svc:hover{background:#fff}
+.svc .tag{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.svc svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.5;margin-top:36px}
+.svc h3{font-size:24px;margin:20px 0 12px;letter-spacing:-0.025em}
+.svc p{font-size:16px}
+.svc ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px;font-size:14px;color:var(--ink-2)}
+.svc li::before{content:"—";color:var(--glacier-deep);margin-right:10px}
+
+/* Method + prices */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start}
+.two h2{font-size:clamp(28px,3.4vw,38px);margin-top:16px}
+.steps{list-style:none;margin:40px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line);color:var(--frost);font-size:18px;font-family:var(--display);font-weight:700;letter-spacing:-0.01em}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li span{font-family:var(--mono);font-size:12px;color:var(--glacier);font-weight:500;padding-top:6px}
+.steps li small{display:block;font-family:var(--body);font-weight:400;font-size:15px;color:var(--on-night);margin-top:4px;letter-spacing:0}
+.prices{display:grid;gap:14px;margin-top:40px}
+.price{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 26px;border:1px solid var(--line);border-radius:16px;background:var(--night-2);transition:border-color .3s,transform .35s var(--ease)}
+.price:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.price.feat{border-color:var(--glacier-ink)}
+.price strong{font-family:var(--display);font-weight:700;color:var(--frost);font-size:17px}
+.price small{display:block;font-weight:400;font-family:var(--body);color:var(--on-night);font-size:14px;margin-top:4px}
+.price em{font-family:var(--mono);font-style:normal;font-size:13px;color:var(--glacier);white-space:nowrap}
+.note{font-size:14px;color:var(--on-night-2);margin-top:18px}
+
+/* About */
+.about{display:grid;grid-template-columns:420px 1fr;gap:88px;align-items:center}
+.photo{position:relative;aspect-ratio:4/5;border-radius:20px;background:var(--mist-2);display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-size:14px;text-align:center;padding:20px}
+.photo::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--glacier-deep);border-radius:20px;z-index:-1}
+.about h2{font-size:clamp(30px,3.6vw,42px);margin-top:16px}
+.about p{margin-top:20px;font-size:18px}
+.quote{margin-top:28px;padding-left:20px;border-left:2px solid var(--glacier-deep);font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);letter-spacing:-0.01em}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.tags span{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink);padding:8px 14px;border:1px solid var(--mist-2);border-radius:999px;background:var(--frost)}
+.tags svg{width:15px;height:15px;stroke:var(--glacier-deep);fill:none;stroke-width:1.8}
+
+/* Engagements */
+.engage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.engage div{border-top:1px solid var(--line);padding-top:24px}
+.engage .n{font-family:var(--mono);font-size:12px;color:var(--glacier);margin-bottom:22px}
+.engage h3{font-size:19px;margin-bottom:10px;letter-spacing:-0.02em}
+.engage p{font-size:15px}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+.contact h2{font-size:clamp(32px,4vw,46px);margin-top:16px}
+.contact .direct{font-family:var(--mono);font-size:14px;margin-top:28px;color:var(--ink);display:grid;gap:6px}
+.contact .direct a{text-decoration:none}
+.contact .direct a:hover{color:var(--glacier-deep)}
+form{display:grid;gap:12px;background:var(--frost);padding:36px;border-radius:20px;border:1px solid var(--mist-2)}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:15px 16px;border:1px solid var(--mist-2);border-radius:10px;background:#fff;color:var(--ink);transition:border-color .2s}
+input:focus,textarea:focus{border-color:var(--glacier-deep);outline:none}
+textarea{min-height:130px;resize:vertical}
+::placeholder{color:#8B93AB}
+form .btn{justify-content:center;margin-top:6px}
+form small{font-size:13px;color:var(--ink-2);text-align:center}
+.sr{position:absolute;left:-9999px}
+
+/* Footer */
+.foot{position:relative;overflow:hidden;padding:160px 0 40px;text-align:center}
+.foot .fluid{opacity:.85}
+.foot::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--night) 0%,rgba(18,22,43,0) 45%,rgba(18,22,43,.5) 100%)}
+.foot .wrap{position:relative;z-index:2}
+.foot h2{font-size:clamp(34px,5vw,60px);max-width:720px;margin:0 auto}
+.foot h2 em{font-style:normal;color:var(--glacier)}
+.foot .btn{margin-top:40px}
+.footbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:140px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:var(--on-night-2);text-align:left}
+.footbar .logo{font-size:18px}
+.footbar a{text-decoration:none}
+
+
+/* Sous le capot */
+.stack{display:grid;gap:0;border-top:1px solid var(--line)}
+.stack .row{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.stack .row h3{font-size:18px;letter-spacing:-0.02em;margin-bottom:6px}
+.stack .row p{font-size:14px;color:var(--on-night-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;color:var(--frost);padding:7px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--night-2);transition:border-color .25s,color .25s}
+.chip:hover{border-color:var(--glacier);color:var(--glacier)}
+.chip.dim{color:var(--on-night-2);border-style:dashed}
+.stack-note{margin-top:28px;font-size:14px;color:var(--on-night-2);max-width:620px}
+/* Détail technique repliable */
+.svc details{margin-top:22px;border-top:1px solid var(--mist-2);padding-top:14px}
+.svc summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--glacier-deep);display:flex;align-items:center;gap:8px}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary::after{content:"+";font-size:14px;margin-left:auto;transition:transform .3s var(--ease)}
+.svc details[open] summary::after{transform:rotate(45deg)}
+.svc details p{font-size:14px;color:var(--ink-2);margin-top:12px;line-height:1.6}
+.svc details code{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--mist);padding:1px 6px;border-radius:4px}
+/* Facts */
+.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:28px;border-top:1px solid var(--mist-2)}
+.facts div{padding:16px 28px 0 0;margin-right:28px;border-right:1px solid var(--mist-2)}
+.facts div:last-child{border:0}
+.facts strong{display:block;font-family:var(--display);font-size:26px;letter-spacing:-0.03em;color:var(--ink)}
+.facts span{font-size:13px;color:var(--ink-2)}
+@media (max-width:960px){.stack .row{grid-template-columns:1fr;gap:12px}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.services .reveal:nth-child(2){transition-delay:.1s}.services .reveal:nth-child(3){transition-delay:.2s}
+.engage .reveal:nth-child(2){transition-delay:.08s}.engage .reveal:nth-child(3){transition-delay:.16s}.engage .reveal:nth-child(4){transition-delay:.24s}
+.hero .reveal{transition-duration:1.2s}
+.hero .reveal:nth-child(2){transition-delay:.1s}.hero .reveal:nth-child(3){transition-delay:.25s}.hero .reveal:nth-child(4){transition-delay:.4s}.hero .reveal:nth-child(5){transition-delay:.6s}
+
+@media (prefers-reduced-motion:reduce){
+  .shape{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}
+}
+@media (max-width:960px){
+  .services,.two,.about,.contact,.head{grid-template-columns:1fr}
+  .engage{grid-template-columns:1fr 1fr;gap:28px}
+  .two,.about,.contact{gap:56px}.head{gap:16px;margin-bottom:40px}.head p{justify-self:start}
+  .about{max-width:560px}.photo::before{display:none}
+  .nav ul{display:none}
+  .hero{padding:130px 0 90px;min-height:auto}
+  .sphere{width:40px;height:40px;right:8%;top:18%}.torus{width:96px;height:96px;right:4%;top:66%}
+  section{padding:80px 0}.wrap{padding:0 22px}
+  .proofs{gap:16px;margin-top:56px}
+  form{padding:24px}
+}
+
+/* Page prestation */
+.sub{position:relative;overflow:hidden;padding:180px 0 96px}
+.sub .fluid{opacity:.7}
+.sub::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(18,22,43,.25) 0%,rgba(18,22,43,.75) 100%)}
+.sub .wrap{position:relative;z-index:2}
+.crumb{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--on-night-2);margin-bottom:28px}
+.crumb a{text-decoration:none;color:var(--on-night)}
+.sub h1{font-size:clamp(38px,5.6vw,68px);color:var(--frost);max-width:16ch}
+.sub .lede{max-width:560px;margin:28px 0 36px;font-size:19px;color:var(--on-night)}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin-top:56px}
+.toc a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--on-night);text-decoration:none;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px}
+.toc a:hover{color:var(--glacier);border-color:var(--glacier)}
+.prose{max-width:680px}
+.prose p+p{margin-top:18px}
+.prose h3{font-size:22px;margin:40px 0 12px;letter-spacing:-0.02em}
+.pb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pb div{background:var(--frost);border:1px solid var(--mist-2);border-radius:16px;padding:28px}
+.pb h3{font-size:18px;margin-bottom:8px}
+.pb p{font-size:15px}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.incl div{border-radius:16px;padding:28px;border:1px solid var(--line);background:var(--night-2)}
+.incl h3{font-size:16px;font-family:var(--mono);font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.incl h3.ok{color:var(--glacier)}.incl h3.no{color:var(--on-night-2)}
+.incl ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.incl li::before{content:"—";margin-right:10px;color:var(--line-2)}
+.faq{max-width:760px}
+.faq details{border-top:1px solid var(--mist-2);padding:22px 0}
+.faq details:last-child{border-bottom:1px solid var(--mist-2)}
+.faq summary{cursor:pointer;list-style:none;font-family:var(--display);font-weight:700;font-size:19px;color:var(--ink);letter-spacing:-0.02em;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--glacier-deep);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin-top:12px;font-size:16px;max-width:640px}
+.cta-band{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:44px;border-radius:20px;background:var(--night);color:var(--on-night)}
+.cta-band h2{font-size:clamp(24px,3vw,32px);color:var(--frost)}
+.cta-band p{margin-top:8px}
+footer.simple{padding:60px 0 40px}
+footer.simple .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:left;font-size:14px}
+footer.simple .cols h4{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--glacier);margin:0 0 14px;font-weight:500}
+footer.simple .cols ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer.simple .cols a{text-decoration:none;color:var(--on-night)}
+footer.simple .cols a:hover{color:var(--frost)}
+@media (max-width:960px){.pb,.incl,.cta-band{grid-template-columns:1fr}footer.simple .cols{grid-template-columns:1fr 1fr}.sub{padding:130px 0 70px}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="index.html">hyve<span>rr</span></a>
+    <ul>
+      <li><a href="#">Prestations</a></li>
+      <li><a href="#">Comment ça se passe</a></li>
+      <li><a href="#">Tarifs</a></li>
+      <li><a href="#">Qui je suis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-ghost phone" href="tel:+33123456789">01 23 45 67 89</a>
+  </div>
+</header>
+
+<section class="sub dark">
+  <div class="fluid" aria-hidden="true"><canvas data-fluid data-intensity=".8"></canvas></div>
+  <div class="wrap">
+    <p class="crumb reveal"><a href="index.html">Accueil</a> / <a href="#">Prestations</a> / Assistance et maintenance</p>
+    <p class="eyebrow reveal">Au quotidien</p>
+    <h1 class="reveal">Assistance et maintenance informatique</h1>
+    <p class="lede reveal">Le poste qui ne démarre plus, l'imprimante qui boude, la messagerie qui bloque un devis. Je règle, sur place ou à distance, et j'entretiens votre parc pour que ça arrive moins souvent.</p>
+    <div class="actions reveal">
+      <a class="btn btn-primary" href="#contact">Me raconter ce qui coince <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#tarifs">Voir les tarifs</a>
+    </div>
+    <nav class="toc reveal" aria-label="Sommaire"><a href="#pour-qui">Pour qui</a><a href="#ce-que-je-fais">Ce que je fais</a><a href="#deroule">Comment ça se passe</a><a href="#outils">Outils</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a></nav>
+  </div>
+</section>
+
+<section class="light" id="pour-qui">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Pour qui</p><h2>Les entreprises qui n'ont personne pour ça.</h2></div>
+      <p>Entre 1 et 30 postes, pas de service informatique, et un dirigeant qui fait le support lui-même le soir. C'est là que j'interviens.</p>
+    </div>
+    <div class="pb">
+      <div class="reveal"><h3>Le cabinet ou l'agence</h3><p>Experts-comptables, avocats, architectes, agences immobilières : la messagerie et les dossiers partagés ne peuvent pas s'arrêter.</p></div>
+      <div class="reveal"><h3>Le commerce et l'atelier</h3><p>Caisse, imprimante d'étiquettes, poste de l'accueil : quand ça tombe, la vente s'arrête. Il faut quelqu'un qui vienne.</p></div>
+      <div class="reveal"><h3>La petite équipe en croissance</h3><p>Vous embauchez, il faut un poste prêt le premier jour, avec les bons accès. Et le retirer proprement quand quelqu'un part.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="ce-que-je-fais">
+  <div class="wrap two">
+    <div class="reveal">
+      <p class="eyebrow">Ce que je fais</p>
+      <h2>Réparer vite, puis faire en sorte que ça casse moins.</h2>
+      <div class="prose" style="margin-top:24px">
+        <p>La plupart des prestataires ne font que le premier. Le dépannage est indispensable, mais si vous m'appelez trois fois par mois pour le même poste, c'est que l'entretien manque.</p>
+        <p>Je travaille donc en deux temps. D'abord l'urgence : je prends la main à distance dans l'heure, ou je viens sous 48 h. Ensuite le fond : mises à jour planifiées hors de vos horaires, surveillance des disques et des sauvegardes, remplacement du matériel avant qu'il lâche.</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <ol class="steps" style="margin-top:0">
+        <li><span>Dépannage</span><div>Sur place ou à distance.<small>Postes, imprimantes, messagerie, réseau, logiciels métier. Je diagnostique avant de remplacer.</small></div></li>
+        <li><span>Support</span><div>Assistance aux utilisateurs.<small>Un mot de passe oublié, un fichier introuvable, un logiciel qui se comporte bizarrement. Vos salariés m'appellent directement.</small></div></li>
+        <li><span>Entretien</span><div>Maintenance préventive.<small>Mises à jour, nettoyage, surveillance des alertes, vérification des sauvegardes. Planifié, donc invisible pour vous.</small></div></li>
+        <li><span>Matériel</span><div>Installation et remplacement.<small>Choix, commande, installation, transfert des données, recyclage de l'ancien. Un poste prêt le jour de l'arrivée.</small></div></li>
+        <li><span>Arrivées et départs</span><div>Gestion des accès.<small>Création et suppression des comptes, récupération des données, restitution du matériel. Rien ne traîne.</small></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="deroule">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Comment ça se passe</p><h2>Ce qui se passe quand vous m'appelez.</h2></div>
+      <p>Pas de ticket, pas de file d'attente. Un numéro, et la personne qui répond est celle qui intervient.</p>
+    </div>
+    <div class="pb">
+      <div class="reveal"><p class="eyebrow" style="margin-bottom:14px">Dans l'heure</p><h3>Je prends la main à distance</h3><p>Vous cliquez sur un lien, je vois votre écran, on règle ensemble. Huit problèmes sur dix se terminent là.</p></div>
+      <div class="reveal"><p class="eyebrow" style="margin-bottom:14px">Sous 48 h</p><h3>Je viens sur place</h3><p>Matériel à remplacer, réseau à toucher, ou simplement un problème qui ne se voit pas à distance. Partout en Île-de-France.</p></div>
+      <div class="reveal"><p class="eyebrow" style="margin-bottom:14px">Après</p><h3>Vous recevez un compte rendu</h3><p>Ce qui s'est passé, ce que j'ai fait, ce qui pourrait revenir. Trois lignes, pas un roman. Et le prix, déjà connu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="outils">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Sous le capot</p><h2>Ce que j'utilise pour votre parc.</h2></div>
+      <p>Des outils professionnels, les mêmes que dans les grandes entreprises, dimensionnés pour la vôtre.</p>
+    </div>
+    <div class="stack reveal">
+      <div class="row"><div><h3>Postes et bureautique</h3><p>Windows et Mac, sans préférence.</p></div><div class="chips"><span class="chip">Windows 11</span><span class="chip">macOS</span><span class="chip">Microsoft 365</span><span class="chip">Google Workspace</span></div></div>
+      <div class="row"><div><h3>Prise en main et surveillance</h3><p>Pour intervenir sans venir, et voir venir les pannes.</p></div><div class="chips"><span class="chip">RustDesk</span><span class="chip">Supervision RMM</span><span class="chip">Alertes disque et mises à jour</span></div></div>
+      <div class="row"><div><h3>Gestion du parc</h3><p>Pour savoir ce que vous avez, et quand le remplacer.</p></div><div class="chips"><span class="chip">Intune</span><span class="chip">Inventaire documenté</span><span class="chip">Bitwarden</span></div></div>
+    </div>
+    <p class="stack-note reveal">Vous utilisez un logiciel métier particulier ? Je travaille avec votre éditeur, je ne vous demande pas d'en changer.</p>
+  </div>
+</section>
+
+<section class="light" id="tarifs">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Tarifs</p><h2>Deux façons de travailler ensemble.</h2></div>
+      <p>À la demande quand ça casse, ou en abonnement pour que ça casse moins. La seconde revient moins cher dès qu'il y a plus de trois postes.</p>
+    </div>
+    <div class="incl reveal" style="grid-template-columns:1fr 1fr">
+      <div style="background:var(--frost);border-color:var(--mist-2)"><h3 style="color:var(--ink-2)">Intervention ponctuelle</h3><p style="font-family:var(--display);font-weight:800;font-size:32px;color:var(--ink);letter-spacing:-0.03em">dès 90 €<span style="font-size:15px;font-weight:500;color:var(--ink-2)"> la première heure</span></p><ul style="margin-top:18px;color:var(--ink-2)"><li>Puis facturation au quart d'heure</li><li>Déplacement inclus en Seine-et-Marne et Est parisien</li><li>Prix annoncé avant de commencer</li></ul></div>
+      <div style="background:var(--night);border-color:var(--glacier-ink)"><h3 class="ok">Maintenance mensuelle</h3><p style="font-family:var(--display);font-weight:800;font-size:32px;color:var(--frost);letter-spacing:-0.03em">dès 49 €<span style="font-size:15px;font-weight:500;color:var(--on-night)"> par poste et par mois</span></p><ul style="margin-top:18px"><li>Assistance illimitée à distance</li><li>Mises à jour et surveillance comprises</li><li>Un déplacement par mois inclus</li><li>Sans engagement, arrêt à tout moment</li></ul></div>
+    </div>
+    <p class="note reveal" style="color:var(--ink-2)">Montants indicatifs, ajustés selon le nombre de postes et votre situation après le diagnostic offert.</p>
+  </div>
+</section>
+
+<section class="light" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="eyebrow">Questions fréquentes</p><h2>Ce qu'on me demande avant de signer.</h2></div></div>
+    <div class="faq reveal">
+      <details><summary>Vous intervenez le week-end ou le soir ?</summary><p>À distance, oui, pour les urgences qui bloquent l'activité. Sur place, je reste sur les horaires de bureau, sauf accord préalable pour les commerces ouverts le samedi.</p></details>
+      <details><summary>Et si j'ai déjà un prestataire ?</summary><p>Je récupère les accès et la documentation, je fais un état des lieux, et je reprends la suite sans coupure. Le changement se fait en général sur une semaine.</p></details>
+      <details><summary>Qu'est-ce qui n'est pas compris dans la maintenance mensuelle ?</summary><p>Le matériel neuf, les licences logicielles, les projets (migration, nouveau réseau) qui font l'objet d'un forfait à part, et les déplacements au-delà d'un par mois.</p></details>
+      <details><summary>Vous travaillez avec les Mac ?</summary><p>Oui, et avec les parcs mixtes. Beaucoup de cabinets ont des Mac à la direction et des PC ailleurs, ça ne pose aucun problème.</p></details>
+      <details><summary>Que se passe-t-il si vous êtes indisponible ?</summary><p>Je suis seul, donc je suis honnête là-dessus : je prends un nombre de clients que je peux suivre, et je préviens de mes absences à l'avance. Pour les contrats mensuels, un confrère de confiance prend le relais sur les urgences.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div><h2>Un poste qui bloque en ce moment ?</h2><p>Appelez, ou laissez un mot. Vingt minutes suffisent pour savoir si je peux vous aider.</p></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="tel:+33123456789">01 23 45 67 89</a><a class="btn btn-ghost" href="index.html#contact">Me faire rappeler</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="dark simple">
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Prestations</h4><ul><li><a href="#">Assistance et maintenance</a></li><li><a href="#">Sauvegarde et sécurité</a></li><li><a href="#">Réseau et infrastructure</a></li><li><a href="#">Microsoft 365 et messagerie</a></li><li><a href="#">Automatisation et IA</a></li><li><a href="#">Gestion de projet</a></li></ul></div>
+      <div><h4>Île-de-France</h4><ul><li><a href="#">Seine-et-Marne</a></li><li><a href="#">Seine-Saint-Denis</a></li><li><a href="#">Val-de-Marne</a></li><li><a href="#">Paris</a></li><li><a href="#">Hauts-de-Seine</a></li><li><a href="#">Essonne, Yvelines, Val-d'Oise</a></li></ul></div>
+      <div><h4>hyverr</h4><ul><li><a href="#">Comment ça se passe</a></li><li><a href="#">Tarifs</a></li><li><a href="#">Qui je suis</a></li><li><a href="#">Réalisations</a></li><li><a href="#">Ressources</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+33123456789">01 23 45 67 89</a></li><li><a href="mailto:contact@hyverr.fr">contact@hyverr.fr</a></li><li>Réponse le jour même</li></ul></div>
+    </div>
+    <div class="footbar" style="margin-top:56px">
+      <a class="logo" href="index.html">hyve<span>rr</span></a>
+      <span>SIREN 107 541 039 · Île-de-France</span>
+      <span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var frag=`
+  precision highp float;
+  uniform float uTime,uInt;uniform vec2 uRes,uMouse;
+  uniform vec3 uNight,uNight2,uGlacier,uDeep;
+  vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+  vec2 mod289(vec2 x){return x-floor(x*(1./289.))*289.;}
+  vec3 permute(vec3 x){return mod289(((x*34.)+1.)*x);}
+  float snoise(vec2 v){
+    const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
+    vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);
+    vec2 i1=(x0.x>x0.y)?vec2(1.,0.):vec2(0.,1.);
+    vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod289(i);
+    vec3 p=permute(permute(i.y+vec3(0.,i1.y,1.))+i.x+vec3(0.,i1.x,1.));
+    vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m=m*m;m=m*m;
+    vec3 x=2.*fract(p*C.www)-1.;vec3 h=abs(x)-.5;vec3 ox=floor(x+.5);vec3 a0=x-ox;
+    m*=1.79284291400159-.85373472095314*(a0*a0+h*h);
+    vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;
+    return 130.*dot(m,g);
+  }
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*snoise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){
+    vec2 uv=gl_FragCoord.xy/uRes;vec2 p=uv;p.x*=uRes.x/uRes.y;
+    float t=uTime*.045;
+    vec2 m=(uMouse-.5)*vec2(uRes.x/uRes.y,1.);
+    float md=exp(-length(p-vec2(uRes.x/uRes.y*.5,.5)-m*.9)*2.2);
+    vec2 q=vec2(fbm(p*1.1+t),fbm(p*1.1-t*.8+vec2(5.2,1.3)));
+    vec2 r=vec2(fbm(p*1.3+q*1.4+t*.6+vec2(1.7,9.2)),fbm(p*1.3+q*1.4-t*.5+vec2(8.3,2.8)));
+    float f=fbm(p*1.2+r*1.2+md*.35)*.5+.5;
+    vec3 col=mix(uNight,uNight2,smoothstep(.25,.85,f));
+    float vein=smoothstep(.62,.9,f)*(.55+.45*md);
+    col=mix(col,uDeep,vein*.9*uInt);
+    col=mix(col,uGlacier,(smoothstep(.86,.98,f)*.35+md*.08)*uInt);
+    float vig=smoothstep(1.35,.35,length(uv-.5));
+    gl_FragColor=vec4(mix(uNight,col,vig),1.);
+  }`;
+  function mount(canvas){
+    if(!window.THREE)return;
+    var host=canvas.closest('section,footer');
+    var renderer;try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:false,alpha:false,powerPreference:'low-power'});}catch(e){return;}
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+    var scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+    var u={uTime:{value:0},uInt:{value:parseFloat(canvas.dataset.intensity||'1')},
+      uRes:{value:new THREE.Vector2(1,1)},uMouse:{value:new THREE.Vector2(.5,.5)},
+      uNight:{value:new THREE.Color('#12162B')},uNight2:{value:new THREE.Color('#1D2550')},
+      uGlacier:{value:new THREE.Color('#8FD8E8')},uDeep:{value:new THREE.Color('#2F6F84')}};
+    scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:u,fragmentShader:frag,vertexShader:'void main(){gl_Position=vec4(position,1.);}'})));
+    function resize(){renderer.setSize(host.clientWidth,host.clientHeight,false);u.uRes.value.set(renderer.domElement.width,renderer.domElement.height);}
+    resize();window.addEventListener('resize',resize);
+    var tm=new THREE.Vector2(.5,.5);
+    host.addEventListener('pointermove',function(e){var r=host.getBoundingClientRect();tm.set((e.clientX-r.left)/r.width,1.-(e.clientY-r.top)/r.height);});
+    var start=performance.now(),visible=true;
+    new IntersectionObserver(function(en){visible=en[0].isIntersecting;}).observe(host);
+    (function frame(now){
+      if(visible){u.uTime.value=(now-start)/1000;u.uMouse.value.lerp(tm,.05);renderer.render(scene,cam);}
+      if(!reduce)requestAnimationFrame(frame);
+    })(performance.now());
+  }
+  document.querySelectorAll('canvas[data-fluid]').forEach(mount);
+
+  var els=document.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});}
+
+  var header=document.getElementById('top');
+  function onScroll(){header.classList.toggle('solid',window.scrollY>40);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  if(reduce)return;
+  var hero=document.querySelector('.hero');if(!hero)return,shapes=hero.querySelectorAll('[data-depth]'),tx=0,ty=0,cx=0,cy=0;
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
+  hero.addEventListener('pointerleave',function(){tx=0;ty=0;});
+  (function loop(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;var sy=window.scrollY*.12;
+    shapes.forEach(function(s){var d=parseFloat(s.dataset.depth);s.style.translate=(cx*d)+'px '+(cy*d+sy*(d>0?1:-.6))+'px';});
+    requestAnimationFrame(loop);})();
+})();
+</script>
+</body>
+</html>

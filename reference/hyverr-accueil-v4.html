@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hyverr — Prestataire informatique de proximité, Seine-et-Marne et Est parisien</title>
+<meta name="description" content="Assistance, sécurité et automatisation informatique pour les TPE, indépendants et petites structures de Seine-et-Marne et de l'Est parisien. Un seul interlocuteur, réponse sous 24 h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#12162B;--night-2:#181D38;--line:#2B3252;--line-2:#3C4468;
+  --glacier:#8FD8E8;--glacier-deep:#4FB3C9;--glacier-ink:#2F6F84;
+  --frost:#F4F6FA;--mist:#E3E7EF;--mist-2:#CBD2E0;
+  --ink:#1B2038;--ink-2:#4A5270;--on-night:#AEB6CC;--on-night-2:#7C86A6;
+  --display:'Manrope',sans-serif;--body:'Instrument Sans',sans-serif;--mono:'JetBrains Mono',monospace;
+  --max:1160px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);letter-spacing:-0.03em;line-height:1.05;margin:0;font-weight:800}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--glacier-deep)}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.dark .eyebrow{color:var(--glacier)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-family:var(--display);font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .35s var(--ease),background .25s,border-color .25s}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:hover svg{transform:translateX(4px)}
+.btn-primary{background:var(--glacier);color:var(--night)}.btn-primary:hover{background:#A9E3F0}
+.btn-ghost{border-color:var(--line-2);color:var(--frost)}.btn-ghost:hover{border-color:var(--glacier);background:rgba(143,216,232,.06)}
+.btn-ink{background:var(--night);color:var(--frost)}.btn-ink:hover{background:#232A4D}
+:focus-visible{outline:2px solid var(--glacier);outline-offset:3px}
+section{padding:120px 0}
+.dark{background:var(--night);color:var(--on-night)}
+.dark h2,.dark h3{color:var(--frost)}
+.light h2,.light h3{color:var(--ink)}.light p{color:var(--ink-2)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:64px}
+.head h2{font-size:clamp(32px,4vw,46px);margin-top:16px}
+.head p{font-size:18px;max-width:440px;justify-self:end}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(18,22,43,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-0.05em;color:var(--frost);text-decoration:none}
+.logo span{color:var(--glacier)}
+.nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.nav ul a{font-size:14px;font-weight:500;color:var(--on-night);text-decoration:none;transition:color .2s}
+.nav ul a:hover{color:var(--frost)}
+.nav .phone{font-family:var(--mono);font-size:13px;padding:10px 18px;font-weight:500}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;padding:160px 0 120px}
+.fluid{position:absolute;inset:0;z-index:0;pointer-events:none}
+.fluid canvas{width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(18,22,43,.2) 0%,rgba(18,22,43,0) 40%,rgba(18,22,43,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(44px,7vw,88px);color:var(--frost);max-width:12ch;margin-top:26px}
+.hero h1 .accent{color:var(--glacier)}
+.hero .lede{max-width:520px;margin:32px 0 40px;font-size:19px;color:var(--on-night)}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.proofs{display:flex;gap:40px;flex-wrap:wrap;margin-top:88px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;font-weight:500;color:var(--frost)}
+.proofs span{display:flex;align-items:center;gap:10px}
+.proofs svg{width:18px;height:18px;stroke:var(--glacier);fill:none;stroke-width:1.8}
+.shape{position:absolute;z-index:2;pointer-events:none;border-radius:50%;will-change:transform}
+.sphere{width:64px;height:64px;right:14%;top:26%;
+  background:radial-gradient(circle at 32% 30%,#fff 0%,#E9EDF5 38%,#B8C0D2 72%,#8A93AA 100%);
+  box-shadow:0 40px 50px -20px rgba(0,0,0,.6);animation:float 10s ease-in-out infinite}
+.torus{width:160px;height:160px;right:9%;top:52%;transform:rotate(-16deg) scaleY(.6);
+  background:radial-gradient(circle,transparent 0 33%,#8A93AA 34%,#F4F6FA 46%,#fff 58%,#C9D0DE 78%,#8A93AA 100%);
+  box-shadow:0 46px 60px -24px rgba(0,0,0,.65);animation:float 13s ease-in-out infinite reverse}
+.spark{width:8px;height:8px;left:52%;top:22%;background:var(--glacier);animation:pulse 4s ease-in-out infinite}
+@keyframes float{0%,100%{margin-top:0}50%{margin-top:-16px}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(143,216,232,.5)}60%{box-shadow:0 0 0 16px rgba(143,216,232,0)}}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--mist-2);border:1px solid var(--mist-2);border-radius:20px;overflow:hidden}
+.svc{background:var(--frost);padding:44px 36px;position:relative;transition:background .3s}
+.svc:hover{background:#fff}
+.svc .tag{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.svc svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.5;margin-top:36px}
+.svc h3{font-size:24px;margin:20px 0 12px;letter-spacing:-0.025em}
+.svc p{font-size:16px}
+.svc ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px;font-size:14px;color:var(--ink-2)}
+.svc li::before{content:"—";color:var(--glacier-deep);margin-right:10px}
+
+/* Method + prices */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start}
+.two h2{font-size:clamp(28px,3.4vw,38px);margin-top:16px}
+.steps{list-style:none;margin:40px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line);color:var(--frost);font-size:18px;font-family:var(--display);font-weight:700;letter-spacing:-0.01em}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li span{font-family:var(--mono);font-size:12px;color:var(--glacier);font-weight:500;padding-top:6px}
+.steps li small{display:block;font-family:var(--body);font-weight:400;font-size:15px;color:var(--on-night);margin-top:4px;letter-spacing:0}
+.prices{display:grid;gap:14px;margin-top:40px}
+.price{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 26px;border:1px solid var(--line);border-radius:16px;background:var(--night-2);transition:border-color .3s,transform .35s var(--ease)}
+.price:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.price.feat{border-color:var(--glacier-ink)}
+.price strong{font-family:var(--display);font-weight:700;color:var(--frost);font-size:17px}
+.price small{display:block;font-weight:400;font-family:var(--body);color:var(--on-night);font-size:14px;margin-top:4px}
+.price em{font-family:var(--mono);font-style:normal;font-size:13px;color:var(--glacier);white-space:nowrap}
+.note{font-size:14px;color:var(--on-night-2);margin-top:18px}
+
+/* About */
+.about{display:grid;grid-template-columns:420px 1fr;gap:88px;align-items:center}
+.photo{position:relative;aspect-ratio:4/5;border-radius:20px;background:var(--mist-2);display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-size:14px;text-align:center;padding:20px}
+.photo::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--glacier-deep);border-radius:20px;z-index:-1}
+.about h2{font-size:clamp(30px,3.6vw,42px);margin-top:16px}
+.about p{margin-top:20px;font-size:18px}
+.quote{margin-top:28px;padding-left:20px;border-left:2px solid var(--glacier-deep);font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);letter-spacing:-0.01em}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.tags span{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink);padding:8px 14px;border:1px solid var(--mist-2);border-radius:999px;background:var(--frost)}
+.tags svg{width:15px;height:15px;stroke:var(--glacier-deep);fill:none;stroke-width:1.8}
+
+/* Engagements */
+.engage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.engage div{border-top:1px solid var(--line);padding-top:24px}
+.engage .n{font-family:var(--mono);font-size:12px;color:var(--glacier);margin-bottom:22px}
+.engage h3{font-size:19px;margin-bottom:10px;letter-spacing:-0.02em}
+.engage p{font-size:15px}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+.contact h2{font-size:clamp(32px,4vw,46px);margin-top:16px}
+.contact .direct{font-family:var(--mono);font-size:14px;margin-top:28px;color:var(--ink);display:grid;gap:6px}
+.contact .direct a{text-decoration:none}
+.contact .direct a:hover{color:var(--glacier-deep)}
+form{display:grid;gap:12px;background:var(--frost);padding:36px;border-radius:20px;border:1px solid var(--mist-2)}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:15px 16px;border:1px solid var(--mist-2);border-radius:10px;background:#fff;color:var(--ink);transition:border-color .2s}
+input:focus,textarea:focus{border-color:var(--glacier-deep);outline:none}
+textarea{min-height:130px;resize:vertical}
+::placeholder{color:#8B93AB}
+form .btn{justify-content:center;margin-top:6px}
+form small{font-size:13px;color:var(--ink-2);text-align:center}
+.sr{position:absolute;left:-9999px}
+
+/* Footer */
+.foot{position:relative;overflow:hidden;padding:160px 0 40px;text-align:center}
+.foot .fluid{opacity:.85}
+.foot::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--night) 0%,rgba(18,22,43,0) 45%,rgba(18,22,43,.5) 100%)}
+.foot .wrap{position:relative;z-index:2}
+.foot h2{font-size:clamp(34px,5vw,60px);max-width:720px;margin:0 auto}
+.foot h2 em{font-style:normal;color:var(--glacier)}
+.foot .btn{margin-top:40px}
+.footbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:140px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:var(--on-night-2);text-align:left}
+.footbar .logo{font-size:18px}
+.footbar a{text-decoration:none}
+
+
+/* Sous le capot */
+.stack{display:grid;gap:0;border-top:1px solid var(--line)}
+.stack .row{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.stack .row h3{font-size:18px;letter-spacing:-0.02em;margin-bottom:6px}
+.stack .row p{font-size:14px;color:var(--on-night-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;color:var(--frost);padding:7px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--night-2);transition:border-color .25s,color .25s}
+.chip:hover{border-color:var(--glacier);color:var(--glacier)}
+.chip.dim{color:var(--on-night-2);border-style:dashed}
+.stack-note{margin-top:28px;font-size:14px;color:var(--on-night-2);max-width:620px}
+/* Détail technique repliable */
+.svc details{margin-top:22px;border-top:1px solid var(--mist-2);padding-top:14px}
+.svc summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--glacier-deep);display:flex;align-items:center;gap:8px}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary::after{content:"+";font-size:14px;margin-left:auto;transition:transform .3s var(--ease)}
+.svc details[open] summary::after{transform:rotate(45deg)}
+.svc details p{font-size:14px;color:var(--ink-2);margin-top:12px;line-height:1.6}
+.svc details code{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--mist);padding:1px 6px;border-radius:4px}
+/* Facts */
+.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:28px;border-top:1px solid var(--mist-2)}
+.facts div{padding:16px 28px 0 0;margin-right:28px;border-right:1px solid var(--mist-2)}
+.facts div:last-child{border:0}
+.facts strong{display:block;font-family:var(--display);font-size:26px;letter-spacing:-0.03em;color:var(--ink)}
+.facts span{font-size:13px;color:var(--ink-2)}
+@media (max-width:960px){.stack .row{grid-template-columns:1fr;gap:12px}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.services .reveal:nth-child(2){transition-delay:.1s}.services .reveal:nth-child(3){transition-delay:.2s}
+.engage .reveal:nth-child(2){transition-delay:.08s}.engage .reveal:nth-child(3){transition-delay:.16s}.engage .reveal:nth-child(4){transition-delay:.24s}
+.hero .reveal{transition-duration:1.2s}
+.hero .reveal:nth-child(2){transition-delay:.1s}.hero .reveal:nth-child(3){transition-delay:.25s}.hero .reveal:nth-child(4){transition-delay:.4s}.hero .reveal:nth-child(5){transition-delay:.6s}
+
+@media (prefers-reduced-motion:reduce){
+  .shape{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}
+}
+@media (max-width:960px){
+  .services,.two,.about,.contact,.head{grid-template-columns:1fr}
+  .engage{grid-template-columns:1fr 1fr;gap:28px}
+  .two,.about,.contact{gap:56px}.head{gap:16px;margin-bottom:40px}.head p{justify-self:start}
+  .about{max-width:560px}.photo::before{display:none}
+  .nav ul{display:none}
+  .hero{padding:130px 0 90px;min-height:auto}
+  .sphere{width:40px;height:40px;right:8%;top:18%}.torus{width:96px;height:96px;right:4%;top:66%}
+  section{padding:80px 0}.wrap{padding:0 22px}
+  .proofs{gap:16px;margin-top:56px}
+  form{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#">hyve<span>rr</span></a>
+    <ul>
+      <li><a href="#services">Ce que je règle</a></li>
+      <li><a href="#outils">Outils</a></li>
+      <li><a href="#methode">Comment ça se passe</a></li>
+      <li><a href="#apropos">Qui je suis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-ghost phone" href="tel:+33123456789">01 23 45 67 89</a>
+  </div>
+</header>
+
+<section class="hero dark">
+  <div class="fluid" aria-hidden="true"><canvas data-fluid data-intensity="1"></canvas></div>
+  <span class="shape spark" aria-hidden="true"></span>
+  <span class="shape sphere" data-depth="20" aria-hidden="true"></span>
+  <span class="shape torus" data-depth="-30" aria-hidden="true"></span>
+  <div class="wrap">
+    <p class="eyebrow reveal">Prestataire informatique · Seine-et-Marne et Est parisien</p>
+    <h1 class="reveal"><span class="accent">Quand ça bloque, vous m'appelez.</span><br>Pas un standard.</h1>
+    <p class="lede reveal">Je m'occupe de l'informatique des petites entreprises de Seine-et-Marne et de l'Est parisien pour qu'elle ne soit plus un sujet. Vous m'appelez, je règle, vous continuez à travailler.</p>
+    <div class="actions reveal">
+      <a class="btn btn-primary" href="#contact">Me raconter ce qui coince <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#methode">Voir comment ça se passe</a>
+    </div>
+    <div class="proofs reveal">
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Vous m'avez au téléphone, pas un ticket</span>
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Réponse le jour même, intervention sous 48 h</span>
+      <span><svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg>Le prix est annoncé avant, jamais après</span>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Ce que je règle pour vous</p><h2>Trois phrases que j'entends chaque semaine.</h2></div>
+      <p>Derrière chacune, je sais exactement quoi faire. Et je vous l'explique en français, pas en informatique.</p>
+    </div>
+    <div class="services">
+      <article class="svc reveal">
+        <span class="tag">Au quotidien</span>
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L13 18l-3-3 6.7-8.7zM4 20l4-4"/></svg>
+        <h3>« Le PC de l'accueil ne démarre plus. »</h3>
+        <p>Je viens, ou je prends la main à distance, selon l'urgence. Et entre deux pannes, j'entretiens vos postes pour qu'il y en ait moins.</p>
+        <ul><li>Dépannage sur site et à distance</li><li>Entretien des postes, de la messagerie et du réseau</li><li>Installation et remplacement du matériel</li></ul>
+        <details><summary>Le détail technique</summary><p>Prise en main à distance sécurisée, supervision des postes avec alertes (disque, mises à jour, antivirus), maintenance planifiée hors de vos heures d'ouverture. Parc Windows 11 et macOS, messagerie <code>Microsoft 365</code> ou <code>Google Workspace</code>, réseau <code>Ubiquiti</code>.</p></details>
+      </article>
+      <article class="svc reveal">
+        <span class="tag">Sécurité</span>
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>« Si je perds le serveur, je perds tout. »</h3>
+        <p>Vos fichiers sont sauvegardés ailleurs, et je vérifie qu'ils se restaurent vraiment. Vos comptes sont protégés. Votre équipe sait reconnaître un mail piégé.</p>
+        <ul><li>Sauvegardes testées chaque mois</li><li>Protection des postes et des accès</li><li>Sensibilisation de l'équipe, une heure suffit</li></ul>
+        <details><summary>Le détail technique</summary><p>Sauvegarde 3-2-1 : une copie locale sur <code>NAS Synology</code>, une copie hors site chiffrée, test de restauration mensuel documenté. <code>MFA</code> sur tous les comptes, gestionnaire de mots de passe <code>Bitwarden</code>, protection des postes par <code>EDR</code>, filtrage des mails entrants.</p></details>
+      </article>
+      <article class="svc reveal">
+        <span class="tag">Automatisation</span>
+        <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        <h3>« Je passe mes soirées à refaire les mêmes tableaux. »</h3>
+        <p>Je fais faire ce travail par vos outils, ou par un outil que je vous construis. Ce qui se répète peut se faire sans vous.</p>
+        <ul><li>Devis et relances générés seuls</li><li>Vos logiciels qui se parlent enfin</li><li>Un tableau de bord à jour sans ressaisie</li></ul>
+        <details><summary>Le détail technique</summary><p>Automatisations construites avec <code>n8n</code> ou <code>Make</code>, scripts <code>Python</code> quand il faut aller plus loin, connexion à vos outils par API (facturation, CRM, messagerie). IA via les API <code>Claude</code> et <code>OpenAI</code>, hébergée en Europe, sans que vos données servent à entraîner quoi que ce soit.</p></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="outils">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Sous le capot</p><h2>Des outils reconnus, choisis pour vous.</h2></div>
+      <p>Je ne vends pas de licence. Je sélectionne ce qui tient dans votre budget et dans votre existant, et je vous explique pourquoi.</p>
+    </div>
+    <div class="stack reveal">
+      <div class="row"><div><h3>Postes et bureautique</h3><p>Ce que votre équipe utilise chaque jour.</p></div><div class="chips"><span class="chip">Windows 11</span><span class="chip">macOS</span><span class="chip">Microsoft 365</span><span class="chip">Google Workspace</span><span class="chip">Intune</span></div></div>
+      <div class="row"><div><h3>Réseau et infrastructure</h3><p>Ce qui fait tourner l'entreprise sans qu'on le voie.</p></div><div class="chips"><span class="chip">Ubiquiti</span><span class="chip">pfSense</span><span class="chip">Proxmox</span><span class="chip">Windows Server</span><span class="chip">Linux Debian</span><span class="chip">Docker</span></div></div>
+      <div class="row"><div><h3>Sauvegarde et sécurité</h3><p>Ce qui vous permet de dormir.</p></div><div class="chips"><span class="chip">Synology</span><span class="chip">Veeam</span><span class="chip">Bitwarden</span><span class="chip">MFA</span><span class="chip">EDR</span><span class="chip">Cloudflare</span></div></div>
+      <div class="row"><div><h3>Automatisation et IA</h3><p>Ce qui fait le travail répétitif à votre place.</p></div><div class="chips"><span class="chip">n8n</span><span class="chip">Make</span><span class="chip">Python</span><span class="chip">API Claude</span><span class="chip">API OpenAI</span><span class="chip">Power Automate</span></div></div>
+      <div class="row"><div><h3>Web et hébergement</h3><p>Votre site et vos services en ligne, chez un hébergeur français.</p></div><div class="chips"><span class="chip">OVHcloud</span><span class="chip">Scaleway</span><span class="chip">Astro</span><span class="chip">WordPress</span><span class="chip dim">Next.js</span></div></div>
+    </div>
+    <p class="stack-note reveal">Cette liste bouge. Un outil qui n'y figure pas n'est pas un problème : je travaille d'abord avec ce que vous avez déjà.</p>
+  </div>
+</section>
+
+<section class="dark" id="methode">
+  <div class="wrap two">
+    <div class="reveal">
+      <p class="eyebrow">Comment ça se passe</p>
+      <h2>Quatre étapes, et vous n'avez presque rien à faire.</h2>
+      <ol class="steps">
+        <li><span>Étape 1</span><div>Vingt minutes au téléphone.<small>Vous me racontez, je pose trois questions. Ça suffit pour savoir si je peux vous aider.</small></div></li>
+        <li><span>Étape 2</span><div>Une demi-journée chez vous, offerte.<small>Je regarde ce qui tourne, ce qui dort et ce qui risque. Vous repartez avec un état des lieux écrit, même si on s'arrête là.</small></div></li>
+        <li><span>Étape 3</span><div>Une proposition sur une page.<small>Ce que je fais, dans quel ordre, pour combien. Les options sont expliquées, pas imposées.</small></div></li>
+        <li><span>Étape 4</span><div>Je mets en place, je reste joignable.<small>Vous recevez la documentation et tous les accès. Et mon numéro ne change pas.</small></div></li>
+      </ol>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Tarifs</p>
+      <h2>Vous savez ce que ça coûte avant que je commence.</h2>
+      <div class="prices">
+        <div class="price"><strong>Intervention ponctuelle<small>Un problème, une intervention, un prix donné avant.</small></strong><em>dès 90 € la 1<sup>re</sup> heure</em></div>
+        <div class="price feat"><strong>Maintenance mensuelle<small>Entretien, mises à jour et assistance comprise. Sans engagement, vous arrêtez quand vous voulez.</small></strong><em>dès 49 €/mois par poste</em></div>
+        <div class="price"><strong>Projet au forfait<small>Réseau, migration, automatisation, outil sur mesure. Un prix fixe, pas un compteur.</small></strong><em>cadrage offert</em></div>
+      </div>
+      <p class="note">Ces montants sont des repères, confirmés après le diagnostic. Je ne facture jamais une intervention que vous n'avez pas validée.</p>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="apropos">
+  <div class="wrap about">
+    <div class="photo reveal">Photo réelle<br>(vous, en intervention chez un client)</div>
+    <div class="reveal">
+      <p class="eyebrow">Qui je suis</p>
+      <h2>[Prénom], fondateur de hyverr.</h2>
+      <p>J'ai passé [X] années en infrastructure et en développement, souvent chez des prestataires qui facturaient des services que leurs clients ne comprenaient pas. Les petites entreprises étaient les moins bien servies : trop petites pour compter, trop occupées pour se plaindre.</p>
+      <p>J'ai créé hyverr pour faire l'inverse. Je travaille seul, en direct, avec un nombre de clients que je peux vraiment suivre. Vous avez mon numéro, pas un ticket.</p>
+      <p class="quote">Je ne suis pas une entreprise de services informatiques. Je suis la personne qui s'occupe de la vôtre.</p>
+      <div class="facts">
+        <div><strong>[X] ans</strong><span>en infrastructure et développement</span></div>
+        <div><strong>[Certif.]</strong><span>Microsoft, Cisco, SecNumacadémie…</span></div>
+        <div><strong>100 %</strong><span>des interventions documentées</span></div>
+      </div>
+      <div class="tags">
+        <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Seine-et-Marne et Est parisien</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>À distance partout en France</span>
+        <span><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Confidentialité, accord signé si vous le souhaitez</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Mes engagements</p><h2>Quatre règles que je m'impose.</h2></div>
+    </div>
+    <div class="engage">
+      <div class="reveal"><div class="n">Réponse</div><h3>Je réponds moi-même.</h3><p>Pas de standard, pas de sous-traitant. La personne qui décroche est celle qui intervient.</p></div>
+      <div class="reveal"><div class="n">Prix</div><h3>J'explique avant de facturer.</h3><p>Ce que je fais, pourquoi, et combien. Si vous ne comprenez pas, c'est à moi de mieux expliquer.</p></div>
+      <div class="reveal"><div class="n">Accès</div><h3>Je rends les clés en partant.</h3><p>Accès limités au nécessaire pendant l'intervention, restitués après. Vos données restent chez vous.</p></div>
+      <div class="reveal"><div class="n">Outils</div><h3>Je ne vends que ce que vous utiliserez.</h3><p>Je choisis selon votre besoin et votre budget. Je ne touche aucune commission sur les logiciels que je recommande.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Dites-moi ce qui coince.</h2>
+      <p style="margin-top:20px;font-size:18px">Pas besoin de tout expliquer. Vingt minutes au téléphone, sans engagement, et vous saurez si je peux vous aider.</p>
+      <p class="direct"><a href="tel:+33123456789">01 23 45 67 89</a><a href="mailto:contact@hyverr.fr">contact@hyverr.fr</a></p>
+    </div>
+    <form class="reveal" action="#" method="post">
+      <label class="sr" for="nom">Nom et société</label>
+      <input id="nom" name="nom" placeholder="Votre nom et votre société" required>
+      <label class="sr" for="tel">Téléphone ou e-mail</label>
+      <input id="tel" name="contact" placeholder="Téléphone ou e-mail" required>
+      <label class="sr" for="besoin">Votre besoin</label>
+      <textarea id="besoin" name="besoin" placeholder="Ce qui coince, en une phrase"></textarea>
+      <button class="btn btn-ink" type="submit">Me faire rappeler</button>
+      <small>Je vous rappelle, je ne vous inscris à rien.</small>
+    </form>
+  </div>
+</section>
+
+<footer class="foot dark">
+  <div class="fluid" aria-hidden="true"><canvas data-fluid data-intensity=".7"></canvas></div>
+  <div class="wrap">
+    <h2 class="reveal">Une informatique qui tourne, <em>et quelqu'un qui décroche.</em></h2>
+    <a class="btn btn-primary reveal" href="#contact">Demander le diagnostic offert <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="footbar">
+      <a class="logo" href="#">hyve<span>rr</span></a>
+      <span>Seine-et-Marne · Est parisien · SIREN 107 541 039</span>
+      <span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var frag=`
+  precision highp float;
+  uniform float uTime,uInt;uniform vec2 uRes,uMouse;
+  uniform vec3 uNight,uNight2,uGlacier,uDeep;
+  vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+  vec2 mod289(vec2 x){return x-floor(x*(1./289.))*289.;}
+  vec3 permute(vec3 x){return mod289(((x*34.)+1.)*x);}
+  float snoise(vec2 v){
+    const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
+    vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);
+    vec2 i1=(x0.x>x0.y)?vec2(1.,0.):vec2(0.,1.);
+    vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod289(i);
+    vec3 p=permute(permute(i.y+vec3(0.,i1.y,1.))+i.x+vec3(0.,i1.x,1.));
+    vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m=m*m;m=m*m;
+    vec3 x=2.*fract(p*C.www)-1.;vec3 h=abs(x)-.5;vec3 ox=floor(x+.5);vec3 a0=x-ox;
+    m*=1.79284291400159-.85373472095314*(a0*a0+h*h);
+    vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;
+    return 130.*dot(m,g);
+  }
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*snoise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){
+    vec2 uv=gl_FragCoord.xy/uRes;vec2 p=uv;p.x*=uRes.x/uRes.y;
+    float t=uTime*.045;
+    vec2 m=(uMouse-.5)*vec2(uRes.x/uRes.y,1.);
+    float md=exp(-length(p-vec2(uRes.x/uRes.y*.5,.5)-m*.9)*2.2);
+    vec2 q=vec2(fbm(p*1.1+t),fbm(p*1.1-t*.8+vec2(5.2,1.3)));
+    vec2 r=vec2(fbm(p*1.3+q*1.4+t*.6+vec2(1.7,9.2)),fbm(p*1.3+q*1.4-t*.5+vec2(8.3,2.8)));
+    float f=fbm(p*1.2+r*1.2+md*.35)*.5+.5;
+    vec3 col=mix(uNight,uNight2,smoothstep(.25,.85,f));
+    float vein=smoothstep(.62,.9,f)*(.55+.45*md);
+    col=mix(col,uDeep,vein*.9*uInt);
+    col=mix(col,uGlacier,(smoothstep(.86,.98,f)*.35+md*.08)*uInt);
+    float vig=smoothstep(1.35,.35,length(uv-.5));
+    gl_FragColor=vec4(mix(uNight,col,vig),1.);
+  }`;
+  function mount(canvas){
+    if(!window.THREE)return;
+    var host=canvas.closest('section,footer');
+    var renderer;try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:false,alpha:false,powerPreference:'low-power'});}catch(e){return;}
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+    var scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+    var u={uTime:{value:0},uInt:{value:parseFloat(canvas.dataset.intensity||'1')},
+      uRes:{value:new THREE.Vector2(1,1)},uMouse:{value:new THREE.Vector2(.5,.5)},
+      uNight:{value:new THREE.Color('#12162B')},uNight2:{value:new THREE.Color('#1D2550')},
+      uGlacier:{value:new THREE.Color('#8FD8E8')},uDeep:{value:new THREE.Color('#2F6F84')}};
+    scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:u,fragmentShader:frag,vertexShader:'void main(){gl_Position=vec4(position,1.);}'})));
+    function resize(){renderer.setSize(host.clientWidth,host.clientHeight,false);u.uRes.value.set(renderer.domElement.width,renderer.domElement.height);}
+    resize();window.addEventListener('resize',resize);
+    var tm=new THREE.Vector2(.5,.5);
+    host.addEventListener('pointermove',function(e){var r=host.getBoundingClientRect();tm.set((e.clientX-r.left)/r.width,1.-(e.clientY-r.top)/r.height);});
+    var start=performance.now(),visible=true;
+    new IntersectionObserver(function(en){visible=en[0].isIntersecting;}).observe(host);
+    (function frame(now){
+      if(visible){u.uTime.value=(now-start)/1000;u.uMouse.value.lerp(tm,.05);renderer.render(scene,cam);}
+      if(!reduce)requestAnimationFrame(frame);
+    })(performance.now());
+  }
+  document.querySelectorAll('canvas[data-fluid]').forEach(mount);
+
+  var els=document.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});}
+
+  var header=document.getElementById('top');
+  function onScroll(){header.classList.toggle('solid',window.scrollY>40);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  if(reduce)return;
+  var hero=document.querySelector('.hero'),shapes=hero.querySelectorAll('[data-depth]'),tx=0,ty=0,cx=0,cy=0;
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
+  hero.addEventListener('pointerleave',function(){tx=0;ty=0;});
+  (function loop(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;var sy=window.scrollY*.12;
+    shapes.forEach(function(s){var d=parseFloat(s.dataset.depth);s.style.translate=(cx*d)+'px '+(cy*d+sy*(d>0?1:-.6))+'px';});
+    requestAnimationFrame(loop);})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+---
+/** Liste d'étapes à filets : numéro mono, titre display, précision en dessous. */
+interface Props {
+  steps: { label: string; title: string; text: string }[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="steps">
+  {
+    steps.map((step) => (
+      <li>
+        <span>{step.label}</span>
+        <div>
+          {step.title}
+          <small>{step.text}</small>
+        </div>
+      </li>
+    ))
+  }
+</ol>

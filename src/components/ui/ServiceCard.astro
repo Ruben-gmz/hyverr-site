@@ -1,0 +1,35 @@
+---
+/**
+ * Carte de service : le titre parle au dirigeant, le « détail technique »
+ * repliable parle au technicien. Les deux publics sur la même carte.
+ */
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props {
+  tag: string;
+  icon: IconName;
+  title: string;
+  items: string[];
+  delay?: number;
+}
+
+const { tag, icon, title, items, delay = 0 } = Astro.props;
+const style = delay ? `--reveal-delay:${delay}s` : undefined;
+---
+
+<article class="svc reveal" style={style}>
+  <span class="tag">{tag}</span>
+  <Icon name={icon} />
+  <h3>{title}</h3>
+  <p><slot /></p>
+  <ul>{items.map((item) => <li>{item}</li>)}</ul>
+  {
+    Astro.slots.has('detail') && (
+      <details>
+        <summary>Le détail technique</summary>
+        <slot name="detail" />
+      </details>
+    )
+  }
+</article>

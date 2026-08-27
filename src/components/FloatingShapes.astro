@@ -1,0 +1,16 @@
+---
+/**
+ * Les deux objets 3D givrés (sphère et anneau) et le point glacier.
+ * `data-depth` porte l'amplitude de parallaxe : positif suit la souris,
+ * négatif la contrarie. Le parent doit porter `data-parallax`.
+ */
+---
+
+<span class="shape spark" aria-hidden="true"></span>
+<span class="shape sphere" data-depth="20" aria-hidden="true"></span>
+<span class="shape torus" data-depth="-30" aria-hidden="true"></span>
+
+<script>
+  import { initParallax } from '../scripts/ui';
+  initParallax();
+</script>

@@ -1,0 +1,21 @@
+---
+/** En-tête de section : surtitre + titre à gauche, chapô facultatif à droite. */
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  delay?: number;
+}
+
+const { eyebrow, title, delay = 0 } = Astro.props;
+const style = delay ? `--reveal-delay:${delay}s` : undefined;
+---
+
+<div class="head reveal" style={style}>
+  <div>
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h2 set:html={title} />
+  </div>
+  {Astro.slots.has('default') && <p><slot /></p>}
+</div>

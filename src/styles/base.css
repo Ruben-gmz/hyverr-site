@@ -1,0 +1,144 @@
+/*
+ * Base : reset, typographie, rythme des sections, utilitaires partagés.
+ * Ces règles sont globales parce que le système repose sur des sélecteurs
+ * d'ancêtre (.dark / .light) qui doivent traverser les composants.
+ */
+
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--mist);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
+  font-weight: 800;
+}
+p { margin: 0 }
+a { color: inherit }
+
+:focus-visible { outline: 2px solid var(--glacier); outline-offset: 3px }
+
+/* Grille */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) }
+section { padding: 120px 0 }
+
+/* Sections sombres / claires */
+.dark { background: var(--night); color: var(--on-night) }
+.dark h2, .dark h3 { color: var(--frost) }
+.light h2, .light h3 { color: var(--ink) }
+.light p { color: var(--ink-2) }
+
+/* Eyebrow */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--glacier-deep);
+}
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor }
+.dark .eyebrow { color: var(--glacier) }
+
+/* En-tête de section : titre à gauche, chapô à droite */
+.head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 64px;
+}
+.head h2 { font-size: clamp(32px, 4vw, 46px); margin-top: 16px }
+.head p { font-size: 18px; max-width: 440px; justify-self: end }
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 24px;
+  border-radius: var(--r-pill);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .35s var(--ease), background .25s, border-color .25s;
+}
+.btn svg {
+  width: 16px; height: 16px;
+  stroke: currentColor; fill: none; stroke-width: 2;
+  transition: transform .35s var(--ease);
+}
+.btn:hover { transform: translateY(-2px) }
+.btn:hover svg { transform: translateX(4px) }
+.btn-primary { background: var(--glacier); color: var(--night) }
+.btn-primary:hover { background: #A9E3F0 }
+.btn-ghost { border-color: var(--line-2); color: var(--frost) }
+.btn-ghost:hover { border-color: var(--glacier); background: rgba(143, 216, 232, .06) }
+.btn-ink { background: var(--night); color: var(--frost) }
+.btn-ink:hover { background: #232A4D }
+.btn[disabled], .btn[aria-disabled="true"] {
+  opacity: .45; pointer-events: none;
+}
+
+/* Étiquette lisible uniquement par les lecteurs d'écran */
+.sr { position: absolute; left: -9999px }
+
+/* Apparitions au défilement.
+   Le décalage se règle par --reveal-delay (prop `delay` des composants),
+   plutôt que par des :nth-child fragiles. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--reveal-duration, .9s) var(--ease),
+    transform var(--reveal-duration, .9s) var(--ease);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.reveal.in { opacity: 1; transform: none }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .reveal { opacity: 1; transform: none; transition: none }
+}
+
+@media (max-width: 960px) {
+  section { padding: 80px 0 }
+  .wrap { padding: 0 var(--gutter-sm) }
+  .head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px }
+  .head p { justify-self: start }
+}
+
+/* Lien d'évitement : premier élément focusable, caché tant qu'il ne l'est pas. */
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 30;
+  padding: 12px 20px;
+  border-radius: var(--r-pill);
+  background: var(--glacier);
+  color: var(--night);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform .2s var(--ease);
+}
+.skip:focus-visible { transform: none }

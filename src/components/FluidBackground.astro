@@ -1,0 +1,22 @@
+---
+/**
+ * Fond fluide animé (shader de bruit) — signature visuelle de hyverr.
+ * Le dégradé CSS sous le canvas sert de repli : il reste visible le temps de
+ * l'initialisation, et définitivement si WebGL n'est pas disponible.
+ */
+interface Props {
+  /** Intensité des crêtes glacier : 1 sur le hero, plus bas ailleurs. */
+  intensity?: number;
+}
+const { intensity = 1 } = Astro.props;
+---
+
+<div class="fluid" aria-hidden="true">
+  <div class="fluid-fallback"></div>
+  <canvas data-fluid data-intensity={String(intensity)}></canvas>
+</div>
+
+<script>
+  import { initFluid } from '../scripts/fluid';
+  initFluid();
+</script>

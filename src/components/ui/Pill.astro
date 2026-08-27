@@ -1,0 +1,10 @@
+---
+/** Pastille d'information avec icône, sur fond clair. */
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props { icon: IconName }
+const { icon } = Astro.props;
+---
+
+<span><Icon name={icon} /><slot /></span>

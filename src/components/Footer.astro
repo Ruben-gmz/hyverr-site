@@ -1,0 +1,47 @@
+---
+/**
+ * Pied de page : rappel de l'accroche sur fond fluide, puis quatre colonnes
+ * de liens et la barre légale.
+ */
+import FluidBackground from './FluidBackground.astro';
+import Logo from './Logo.astro';
+import Button from './ui/Button.astro';
+import Reveal from './ui/Reveal.astro';
+import { footerColumns } from '../data/nav';
+import { site } from '../data/site';
+---
+
+<footer class="foot dark">
+  <FluidBackground intensity={0.7} />
+  <div class="wrap">
+    <Reveal as="h2">
+      Une informatique qui tourne, <em>et quelqu'un qui décroche.</em>
+    </Reveal>
+    <Button href="/contact/" variant="primary" arrow class="reveal">
+      Demander le diagnostic offert
+    </Button>
+
+    <nav class="footcols" aria-label="Pied de page">
+      {
+        footerColumns.map((column) => (
+          <div>
+            <h3>{column.title}</h3>
+            <ul>
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+
+    <div class="footbar">
+      <Logo />
+      <span>{site.zone} · SIREN {site.siren}</span>
+      <span><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></span>
+    </div>
+  </div>
+</footer>

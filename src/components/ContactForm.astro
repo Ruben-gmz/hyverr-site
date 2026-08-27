@@ -1,0 +1,28 @@
+---
+/**
+ * Formulaire de rappel. `action` reste à brancher sur le service d'envoi
+ * choisi au déploiement (RUB-120).
+ */
+import Button from './ui/Button.astro';
+
+interface Props {
+  action?: string;
+  delay?: number;
+}
+const { action = '#', delay = 0 } = Astro.props;
+const style = delay ? `--reveal-delay:${delay}s` : undefined;
+---
+
+<form class="reveal" style={style} action={action} method="post">
+  <label class="sr" for="nom">Nom et société</label>
+  <input id="nom" name="nom" placeholder="Votre nom et votre société" autocomplete="organization" required />
+
+  <label class="sr" for="contact">Téléphone ou e-mail</label>
+  <input id="contact" name="contact" placeholder="Téléphone ou e-mail" autocomplete="email" required />
+
+  <label class="sr" for="besoin">Votre besoin</label>
+  <textarea id="besoin" name="besoin" placeholder="Ce qui coince, en une phrase"></textarea>
+
+  <Button variant="ink" type="submit">Me faire rappeler</Button>
+  <small>Je vous rappelle, je ne vous inscris à rien.</small>
+</form>

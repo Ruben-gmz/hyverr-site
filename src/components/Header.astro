@@ -1,0 +1,56 @@
+---
+/**
+ * Header fixe, transparent puis vitré après 40 px.
+ * Le téléphone est un bouton : c'est la promesse du site.
+ */
+import Logo from './Logo.astro';
+import Button from './ui/Button.astro';
+import Icon from './ui/Icon.astro';
+import { mainNav } from '../data/nav';
+import { site } from '../data/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href;
+---
+
+<header class="site-header" data-header>
+  <div class="wrap nav">
+    <Logo />
+    <ul>
+      {
+        mainNav.map((item) =>
+          item.children ? (
+            <li class="has-menu" data-menu>
+              <button type="button" aria-expanded="false">
+                {item.label}
+                <Icon name="chevron" />
+              </button>
+              <ul class="submenu">
+                {item.children.map((child) => (
+                  <li>
+                    <a href={child.href} aria-current={isCurrent(child.href) ? 'page' : undefined}>
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ),
+        )
+      }
+    </ul>
+    <Button href={site.phoneHref} variant="ghost" class="phone">{site.phone}</Button>
+  </div>
+</header>
+
+<script>
+  import { initHeader, initMenus } from '../scripts/ui';
+  initHeader();
+  initMenus();
+</script>

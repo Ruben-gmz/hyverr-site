@@ -1,0 +1,49 @@
+/*
+ * hyverr — jetons de design
+ * Source de vérité : reference/hyverr-accueil-v4.html + prompt-claude-design-hyverr.md
+ * Un seul accent (glacier). Pas d'orange, pas de violet, pas de dégradé coloré.
+ */
+:root {
+  /* Fonds sombres et surfaces */
+  --night: #12162B;
+  --night-2: #181D38;
+
+  /* Filets sur fond sombre */
+  --line: #2B3252;
+  --line-2: #3C4468;
+
+  /* Accent unique */
+  --glacier: #8FD8E8;
+  --glacier-deep: #4FB3C9;
+  --glacier-ink: #2F6F84;
+
+  /* Fonds clairs */
+  --frost: #F4F6FA;
+  --mist: #E3E7EF;
+  --mist-2: #CBD2E0;
+
+  /* Texte sur clair */
+  --ink: #1B2038;
+  --ink-2: #4A5270;
+
+  /* Texte sur sombre */
+  --on-night: #AEB6CC;
+  --on-night-2: #7C86A6;
+
+  /* Typographie */
+  --display: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --body: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Grille et mouvement */
+  --max: 1160px;
+  --gutter: 32px;
+  --gutter-sm: 22px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Rayons */
+  --r-pill: 999px;
+  --r-card: 20px;
+  --r-card-sm: 16px;
+  --r-field: 10px;
+}

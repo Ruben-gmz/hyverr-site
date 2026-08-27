@@ -1,0 +1,7 @@
+---
+/** Surtitre mono, précédé d'un trait. La couleur suit .dark / .light. */
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+
+<p class:list={['eyebrow', className]}><slot /></p>

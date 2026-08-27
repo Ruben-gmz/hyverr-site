@@ -1,0 +1,10 @@
+---
+/**
+ * Étiquette mono d'outil. `dim` (pointillé) signale une maîtrise de surface —
+ * c'est la variante à utiliser plutôt que de gonfler la liste.
+ */
+interface Props { dim?: boolean }
+const { dim = false } = Astro.props;
+---
+
+<span class:list={['chip', { dim }]}><slot /></span>
