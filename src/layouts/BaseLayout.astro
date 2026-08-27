@@ -21,6 +21,8 @@ interface Props {
   image?: string;
   /** Sortir la page de l'index : utile pour les pages en construction. */
   noindex?: boolean;
+  /** `simple` : pied de page sans le rappel d'accroche, pour les pages intérieures. */
+  footer?: 'full' | 'simple';
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   description = defaultMeta.description,
   image,
   noindex = false,
+  footer = 'full',
 } = Astro.props;
 
 const base = Astro.site ?? new URL(site.url);
@@ -56,6 +59,8 @@ const ogImage = image ? new URL(image, base) : undefined;
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#12162B" />
+
+    <slot name="head" />
   </head>
 
   <body>
@@ -64,7 +69,7 @@ const ogImage = image ? new URL(image, base) : undefined;
     <main id="contenu">
       <slot />
     </main>
-    <Footer />
+    <Footer variant={footer} />
 
     <script>
       import { initReveal } from '../scripts/ui';

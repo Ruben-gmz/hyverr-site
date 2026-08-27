@@ -1,0 +1,11 @@
+---
+/** Sommaire en pastilles, ancré sur les sections de la page. */
+interface Props {
+  items: readonly { label: string; href: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="toc reveal" aria-label="Sommaire">
+  {items.map((item) => <a href={item.href}>{item.label}</a>)}
+</nav>

@@ -1,0 +1,28 @@
+---
+/**
+ * Passerelles vers l'autre étage du site. Deux liens contextuels au plus :
+ * c'est ce qui relie « je répare » et « je construis ».
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  items: readonly { text: string; label: string; href: string }[];
+}
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <div class="bridges reveal">
+      {items.map((bridge) => (
+        <div>
+          <p>{bridge.text}</p>
+          <a href={bridge.href}>
+            {bridge.label}
+            <Icon name="arrow" />
+          </a>
+        </div>
+      ))}
+    </div>
+  )
+}

@@ -1,7 +1,9 @@
 ---
 /**
- * Pied de page : rappel de l'accroche sur fond fluide, puis quatre colonnes
- * de liens et la barre légale.
+ * Pied de page, deux variantes :
+ * - `full` (accueil) : rappel de l'accroche sur fond fluide, puis les colonnes
+ * - `simple` (pages intérieures) : les colonnes seules, la page a déjà sa
+ *   bande de contact et ne doit pas redemander deux fois la même chose
  */
 import FluidBackground from './FluidBackground.astro';
 import Logo from './Logo.astro';
@@ -9,17 +11,27 @@ import Button from './ui/Button.astro';
 import Reveal from './ui/Reveal.astro';
 import { footerColumns } from '../data/nav';
 import { site } from '../data/site';
+
+interface Props { variant?: 'full' | 'simple' }
+const { variant = 'full' } = Astro.props;
+const full = variant === 'full';
 ---
 
-<footer class="foot dark">
-  <FluidBackground intensity={0.7} />
+<footer class:list={['foot', 'dark', { 'foot--simple': !full }]}>
+  {full && <FluidBackground intensity={0.7} />}
   <div class="wrap">
-    <Reveal as="h2">
-      Une informatique qui tourne, <em>et quelqu'un qui décroche.</em>
-    </Reveal>
-    <Button href="/contact/" variant="primary" arrow class="reveal">
-      Demander le diagnostic offert
-    </Button>
+    {
+      full && (
+        <>
+          <Reveal as="h2">
+            Une informatique qui tourne, <em>et quelqu'un qui décroche.</em>
+          </Reveal>
+          <Button href="/contact/" variant="primary" arrow class="reveal">
+            Demander le diagnostic offert
+          </Button>
+        </>
+      )
+    }
 
     <nav class="footcols" aria-label="Pied de page">
       {

@@ -1,0 +1,188 @@
+---
+/**
+ * Gabarit de page prestation — les huit blocs décrits dans le document projet.
+ * Tout le contenu vient du frontmatter de la collection `prestations` : cette
+ * page ne décide de rien, elle met en forme.
+ */
+import type { CollectionEntry } from 'astro:content';
+
+import BaseLayout from './BaseLayout.astro';
+import FluidBackground from '../components/FluidBackground.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Bridges from '../components/ui/Bridges.astro';
+import Button from '../components/ui/Button.astro';
+import CardGrid from '../components/ui/CardGrid.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Faq from '../components/ui/Faq.astro';
+import Formulas from '../components/ui/Formulas.astro';
+import Reassurance from '../components/ui/Reassurance.astro';
+import Reveal from '../components/ui/Reveal.astro';
+import Scenes from '../components/ui/Scenes.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import StackRow from '../components/ui/StackRow.astro';
+import Steps from '../components/ui/Steps.astro';
+import Toc from '../components/ui/Toc.astro';
+import { site } from '../data/site';
+
+interface Props {
+  prestation: CollectionEntry<'prestations'>['data'];
+}
+
+const { prestation: p } = Astro.props;
+
+// L'étage projet a une page parente ; le socle est seul, donc pas de maillon
+// intermédiaire qui pointerait vers la page courante.
+const crumbs = [
+  { label: 'Accueil', href: '/' },
+  ...(p.etage === 'projet' ? [{ label: 'Projets sur mesure', href: '/projets/' }] : []),
+  { label: p.title },
+];
+
+const toc = [
+  { label: 'Pour qui', href: '#pour-qui' },
+  { label: 'Ce que je fais', href: '#ce-que-je-fais' },
+  { label: 'Comment ça se passe', href: '#deroule' },
+  { label: 'Outils', href: '#outils' },
+  { label: 'Tarifs', href: '#tarifs' },
+  { label: 'Questions', href: '#faq' },
+];
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? new URL(site.url)).href;
+
+// Données structurées. Les montants restent en texte : les tarifs ne sont pas
+// encore confirmés (RUB-121), et publier un prix lisible par machine engage plus
+// qu'une fourchette écrite dans une carte.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${canonical}#service`,
+      name: p.title,
+      description: p.description,
+      serviceType: p.title,
+      url: canonical,
+      areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+      provider: {
+        '@type': 'ProfessionalService',
+        name: site.name,
+        url: site.url,
+        telephone: site.phone,
+        email: site.email,
+      },
+      offers: p.tarifs.formules.map((formule) => ({
+        '@type': 'Offer',
+        name: formule.title,
+        description: `${formule.amount} ${formule.unit}`,
+        priceCurrency: 'EUR',
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: p.faq.items.map((entry) => ({
+        '@type': 'Question',
+        name: entry.question,
+        acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={p.seoTitle ?? `${p.title} — ${site.name}`} description={p.description} footer="simple">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+
+  {/* 1. En-tête */}
+  <section class="sub dark">
+    <FluidBackground intensity={0.8} />
+    <div class="wrap">
+      <Breadcrumb items={crumbs} />
+      <Reveal as="p" class="eyebrow" delay={0.05}>{p.eyebrow}</Reveal>
+      <Reveal as="h1" delay={0.1}>{p.title}</Reveal>
+      <Reveal as="p" class="lede" delay={0.2}>{p.lede}</Reveal>
+      <Reveal class="actions" delay={0.3}>
+        <Button href={p.actions.primary.href} variant="primary" arrow>{p.actions.primary.label}</Button>
+        <Button href={p.actions.secondary.href} variant="ghost">{p.actions.secondary.label}</Button>
+      </Reveal>
+      <Toc items={toc} />
+    </div>
+  </section>
+
+  {/* 2. Vous vous reconnaissez ? */}
+  <section class="light" id="scenes">
+    <div class="wrap">
+      <SectionHead eyebrow={p.scenes.eyebrow} title={p.scenes.title} />
+      <Scenes items={p.scenes.items} outro={p.scenes.outro} />
+    </div>
+  </section>
+
+  {/* 3. Pour qui */}
+  <section class="light flush-top" id="pour-qui">
+    <div class="wrap">
+      <SectionHead eyebrow={p.profils.eyebrow} title={p.profils.title}>{p.profils.intro}</SectionHead>
+      <CardGrid items={p.profils.items} />
+    </div>
+  </section>
+
+  {/* 4. Ce que je fais */}
+  <section class="dark" id="ce-que-je-fais">
+    <div class="wrap two">
+      <Reveal>
+        <Eyebrow>{p.prestations.eyebrow}</Eyebrow>
+        <h2>{p.prestations.title}</h2>
+        <div class="prose" style="margin-top:24px">
+          {p.prestations.prose.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </Reveal>
+      <Reveal>
+        <Steps steps={p.prestations.items} flush />
+      </Reveal>
+    </div>
+  </section>
+
+  {/* 5. Comment ça se passe */}
+  <section class="light" id="deroule">
+    <div class="wrap">
+      <SectionHead eyebrow={p.deroule.eyebrow} title={p.deroule.title}>{p.deroule.intro}</SectionHead>
+      <CardGrid items={p.deroule.items} />
+    </div>
+  </section>
+
+  {/* 6. Sous le capot */}
+  <section class="dark" id="outils">
+    <div class="wrap">
+      <SectionHead eyebrow={p.outils.eyebrow} title={p.outils.title}>{p.outils.intro}</SectionHead>
+      <Reveal class="stack">
+        {p.outils.rows.map((row) => <StackRow title={row.title} text={row.text} tools={row.tools} />)}
+      </Reveal>
+      {p.outils.note && <Reveal as="p" class="stack-note">{p.outils.note}</Reveal>}
+      <Reassurance items={p.outils.reassurance} />
+    </div>
+  </section>
+
+  {/* 7. Tarifs */}
+  <section class="light" id="tarifs">
+    <div class="wrap">
+      <SectionHead eyebrow={p.tarifs.eyebrow} title={p.tarifs.title}>{p.tarifs.intro}</SectionHead>
+      <Formulas items={p.tarifs.formules} />
+      {p.tarifs.note && <Reveal as="p" class="note">{p.tarifs.note}</Reveal>}
+    </div>
+  </section>
+
+  {/* 8. FAQ, passerelles et bande de contact */}
+  <section class="light flush-top" id="faq">
+    <div class="wrap">
+      <SectionHead eyebrow={p.faq.eyebrow} title={p.faq.title} />
+      <Faq items={p.faq.items} />
+      <Bridges items={p.passerelles} />
+    </div>
+  </section>
+
+  <section class="light flush-top" id="contact">
+    <div class="wrap">
+      <CtaBand title={p.cta.title} text={p.cta.text} />
+    </div>
+  </section>
+</BaseLayout>

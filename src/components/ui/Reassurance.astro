@@ -1,0 +1,21 @@
+---
+/**
+ * Les trois blocs de réassurance sous « Sous le capot ».
+ * C'est là qu'on répond à « et si vous n'êtes plus là ».
+ */
+interface Props {
+  items: readonly { title: string; text: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="reassure">
+  {
+    items.map((block, index) => (
+      <div class="reveal" style={index ? `--reveal-delay:${index * 0.08}s` : undefined}>
+        <h3>{block.title}</h3>
+        <p>{block.text}</p>
+      </div>
+    ))
+  }
+</div>

@@ -1,0 +1,28 @@
+---
+/** Formules de tarif côte à côte. Une seule mise en avant par écran. */
+interface Props {
+  items: readonly {
+    title: string;
+    amount: string;
+    unit: string;
+    items: readonly string[];
+    featured?: boolean;
+  }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="formulas reveal">
+  {
+    items.map((formule) => (
+      <div class:list={['formula', { feat: formule.featured }]}>
+        <h3>{formule.title}</h3>
+        <p class="amount">
+          {formule.amount}
+          <span> {formule.unit}</span>
+        </p>
+        <ul>{formule.items.map((line) => <li>{line}</li>)}</ul>
+      </div>
+    ))
+  }
+</div>

@@ -21,10 +21,19 @@ reference/          Maquettes HTML et textes produits en amont. Lecture seule :
 src/styles/         tokens.css (couleurs, typo, grille) → base.css → components.css
 src/components/     Header, Footer, FluidBackground, FloatingShapes, ContactForm
 src/components/ui/  Boutons, eyebrow, cartes, étapes, tarifs, étiquettes, icônes
-src/layouts/        BaseLayout (métadonnées, polices, header, pied de page)
+src/layouts/        BaseLayout, PrestationLayout (les huit blocs)
+src/content.config.ts   Schéma de la collection `prestations`
+src/content/prestations/   Une prestation = un fichier Markdown, tout en frontmatter
 src/scripts/        fluid.ts (shader WebGL), ui.ts (header, reveal, parallaxe, menu)
 src/data/           site.ts (coordonnées), nav.ts (arborescence)
 ```
+
+## Ajouter une prestation
+
+Créer `src/content/prestations/<slug>.md` : le schéma de `src/content.config.ts`
+impose les huit blocs, donc rien ne peut être oublié en silence. Puis brancher la
+route (`src/pages/projets/[slug].astro` pour l'étage projet). Le gabarit ne décide
+de rien, il met en forme : tout le contenu vient du frontmatter.
 
 ## Règles du projet
 

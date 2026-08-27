@@ -1,12 +1,14 @@
 ---
 /** Liste d'étapes à filets : numéro mono, titre display, précision en dessous. */
 interface Props {
-  steps: { label: string; title: string; text: string }[];
+  steps: readonly { label: string; title: string; text: string }[];
+  /** Colle la liste en haut, quand elle n'est pas précédée d'un titre. */
+  flush?: boolean;
 }
-const { steps } = Astro.props;
+const { steps, flush = false } = Astro.props;
 ---
 
-<ol class="steps">
+<ol class="steps" style={flush ? 'margin-top:0' : undefined}>
   {
     steps.map((step) => (
       <li>

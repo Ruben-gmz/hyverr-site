@@ -1,0 +1,18 @@
+---
+/** FAQ en accordéon. Les réponses restent dans le HTML, donc indexables. */
+interface Props {
+  items: readonly { question: string; answer: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="faq reveal">
+  {
+    items.map((entry) => (
+      <details>
+        <summary>{entry.question}</summary>
+        <p>{entry.answer}</p>
+      </details>
+    ))
+  }
+</div>

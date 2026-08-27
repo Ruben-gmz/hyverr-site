@@ -1,0 +1,24 @@
+---
+/**
+ * Grille de trois cartes sur fond clair. L'étiquette `label` sert au déroulé
+ * (« Dans l'heure », « Sous 48 h ») et reste absente pour les profils.
+ */
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  items: readonly { label?: string; title: string; text: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="pb">
+  {
+    items.map((card, index) => (
+      <div class="reveal" style={index ? `--reveal-delay:${index * 0.08}s` : undefined}>
+        {card.label && <Eyebrow>{card.label}</Eyebrow>}
+        <h3>{card.title}</h3>
+        <p>{card.text}</p>
+      </div>
+    ))
+  }
+</div>

@@ -1,0 +1,14 @@
+---
+/**
+ * « Vous vous reconnaissez ? » — les scènes vécues.
+ * Trois à cinq phrases au présent, puis la phrase qui retourne la situation.
+ */
+interface Props {
+  items: readonly string[];
+  outro: string;
+}
+const { items, outro } = Astro.props;
+---
+
+<ul class="scenes reveal">{items.map((scene) => <li>{scene}</li>)}</ul>
+<p class="scenes-outro reveal">{outro}</p>

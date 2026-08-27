@@ -1,0 +1,10 @@
+---
+/** Étage 2 du site : le socle, vendu en abonnement mensuel à prix visible. */
+import { getEntry } from 'astro:content';
+import PrestationLayout from '../../layouts/PrestationLayout.astro';
+
+const entry = await getEntry('prestations', 'assistance-maintenance');
+if (!entry) throw new Error('Contenu manquant : src/content/prestations/assistance-maintenance.md');
+---
+
+<PrestationLayout prestation={entry.data} />

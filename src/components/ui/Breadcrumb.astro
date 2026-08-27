@@ -1,0 +1,18 @@
+---
+/** Fil d'Ariane. Le dernier maillon est la page courante, sans lien. */
+interface Props {
+  items: readonly { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="crumb reveal" aria-label="Fil d'Ariane">
+  {
+    items.map((item, index) => (
+      <>
+        {index > 0 && ' / '}
+        {item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+      </>
+    ))
+  }
+</nav>
