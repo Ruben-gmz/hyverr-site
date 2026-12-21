@@ -1,8 +1,76 @@
 ---
-/** En-tête fixe : logo animé, ancres de la page d'accueil, bouton audit. */
+/**
+ * En-tête fixe : logo, navigation principale (menu Services déroulant sur
+ * ordinateur, menu replié sur mobile) et bouton audit.
+ * Le menu Services s'ouvre au survol et au focus clavier (:focus-within),
+ * le menu mobile repose sur <details> : les deux fonctionnent sans JavaScript.
+ */
+const path = Astro.url.pathname;
+
+const services = [
+  { href: '/automatisation/', label: 'Automatisation', desc: 'Devis, factures, relances, saisies' },
+  { href: '/outils-internes/', label: 'Outils internes', desc: 'Applications et tableaux de bord sur mesure' },
+  { href: '/migration-infrastructure/', label: 'Migration et infrastructure', desc: 'Microsoft 365, messagerie, réseau' },
+  { href: '/assistance-maintenance/', label: 'Assistance et maintenance', desc: 'Dépannage, support, sauvegardes' },
+];
+const links = [
+  { href: '/#diagnostic', label: 'Diagnostic' },
+  { href: '/#exemples', label: 'Exemples' },
+  { href: '/ressources/', label: 'Guides' },
+  { href: '/#faq', label: 'FAQ' },
+];
+const zone = { href: '/informatique-entreprise-seine-et-marne/', label: 'Intervention en Seine-et-Marne' };
+
+const current = (href: string) => (path === href ? 'page' : undefined);
+const inServices = services.some((s) => s.href === path);
+const arrow = '<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 ---
 <header><div class="in">
-  <a class="logo" href="/" aria-label="hyverr"><svg viewBox="0 0 20 20" fill="#fff"><path d="M8 0h4v8h8v4h-8v8H8v-8H0V8h8z"/></svg><span class="wm">hyverr</span></a>
-  <nav><a href="/#apropos">Approche</a><a href="/#offre">Offre</a><a href="/#diagnostic">Diagnostic</a><a href="/#outils">Outils</a><a href="/#regles">Règles</a><a href="/#exemples">Exemples</a><a href="/#tarifs">Devis</a><a href="/#faq">FAQ</a></nav>
-  <div class="hb"><a class="btn p" href="/#contact">Audit offert <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></div>
+  <a class="logo" href="/" aria-label="hyverr, accueil"><svg viewBox="0 0 20 20" fill="#fff"><path d="M8 0h4v8h8v4h-8v8H8v-8H0V8h8z"/></svg><span class="wm">hyverr</span></a>
+
+  <nav class="mainnav" aria-label="Navigation principale">
+    <div class="dd">
+      <a href="/#offre" class:list={['ddt', { on: inServices }]} aria-haspopup="true">Services<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a>
+      <div class="ddm">
+        <ul>
+          {services.map((s) => (
+            <li><a href={s.href} aria-current={current(s.href)}><b>{s.label}</b><small>{s.desc}</small></a></li>
+          ))}
+        </ul>
+        <a class="ddz" href={zone.href} aria-current={current(zone.href)}>{zone.label} →</a>
+      </div>
+    </div>
+    {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+  </nav>
+
+  <div class="hb">
+    <a class="btn p" href="/#contact">Audit offert <i aria-hidden="true" set:html={arrow} /></a>
+    <details class="mnav">
+      <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
+      <nav class="mpanel" aria-label="Navigation mobile">
+        <small>SERVICES</small>
+        {services.map((s) => <a href={s.href} aria-current={current(s.href)}>{s.label}</a>)}
+        <a href={zone.href} aria-current={current(zone.href)}>{zone.label}</a>
+        <small>HYVERR</small>
+        {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+        <a href="/#contact">Demander un audit offert</a>
+      </nav>
+    </details>
+  </div>
 </div></header>
+
+<script>
+  // Referme le menu mobile après un clic (utile pour les ancres de l'accueil) ou avec Échap.
+  const m = document.querySelector<HTMLDetailsElement>('header .mnav');
+  if (m) {
+    m.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) m.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && m.open) {
+        m.open = false;
+        m.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
