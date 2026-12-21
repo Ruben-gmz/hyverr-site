@@ -135,7 +135,7 @@ const faqLd = {
   </div>
   <div class="cform" id="contact">
     <form class="cf" name="contact" method="post" action="/contact.php">
-      <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <p hidden aria-hidden="true"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore="true"></label></p>
       <fieldset class="need"><legend>Objet de la demande</legend>
         <label><input type="radio" name="objet" value="Intervention ponctuelle" checked><span>Intervention ponctuelle</span></label>
         <label><input type="radio" name="objet" value="Accompagnement"><span>Accompagnement</span></label>

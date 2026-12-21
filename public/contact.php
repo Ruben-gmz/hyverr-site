@@ -12,7 +12,7 @@
 
 const CONTACT_TO   = 'contact@hyverr.fr';
 const MAIL_FROM    = 'contact@hyverr.fr'; // o2switch exige une boîte existante comme expéditeur
-const MAX_PER_HOUR = 5;
+const MAX_PER_HOUR = 10;
 
 $wantsJson = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
 
@@ -28,6 +28,12 @@ function reply(bool $ok, string $message, int $code = 200): void {
     exit;
 }
 
+/* Journal technique hors du dossier public (aucune donnée personnelle complète). */
+function journal(string $etat, string $detail = ''): void {
+    $ligne = date('Y-m-d H:i:s') . "\t" . $etat . "\t" . $detail . "\n";
+    @file_put_contents(dirname(__DIR__) . '/contact-log.txt', $ligne, FILE_APPEND | LOCK_EX);
+}
+
 function field(string $name, int $max = 200): string {
     $v = trim((string)($_POST[$name] ?? ''));
     $v = str_replace(["\r", "\0"], '', $v);
@@ -41,6 +47,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 // Pot de miel : un humain ne remplit pas ce champ caché.
 if (field('bot-field') !== '') {
+    journal('pot-de-miel', 'champ caché rempli, message ignoré');
     reply(true, 'Demande envoyée.');
 }
 
@@ -52,6 +59,7 @@ $hits = array_filter(
     fn($t) => $t > time() - 3600
 );
 if (count($hits) >= MAX_PER_HOUR) {
+    journal('limite', 'trop de demandes depuis la même connexion');
     reply(false, 'Trop de demandes envoyées depuis votre connexion. Réessayez dans une heure.', 429);
 }
 
@@ -100,9 +108,12 @@ $sent = mail(
     '-f' . MAIL_FROM
 );
 
+$domaine = substr(strrchr($email, '@') ?: '', 1);
 if (!$sent) {
+    journal('echec', 'mail() a refusé l\'envoi · visiteur @' . $domaine);
     reply(false, "L'envoi a échoué.", 500);
 }
+journal('envoye', 'remis au serveur de messagerie · visiteur @' . $domaine);
 
 $hits[] = time();
 @file_put_contents($bucket, json_encode(array_values($hits)));
