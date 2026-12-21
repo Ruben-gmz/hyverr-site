@@ -4,64 +4,26 @@
  * Sources vérifiées le 21 déc. 2026 : FAQ impots.gouv.fr « Je découvre la facturation électronique ».
  * Pas de montant de sanction cité : la FAQ officielle n'en donne pas.
  */
-import SiteLayout from '../../../layouts/SiteLayout.astro';
-import { site } from '../../../data/site';
-
-const url = `${site.url}/ressources/facture-electronique-2027/`;
-const title = 'Facture électronique obligatoire en 2027 : ce que doit préparer une TPE';
-const published = '2026-12-21';
-
-const faq: [string, string][] = [
-  ['Une micro-entreprise est-elle concernée par la facture électronique ?', "Oui. Toutes les entreprises établies en France doivent pouvoir recevoir des factures électroniques depuis le 1er septembre 2026. L'obligation d'émettre s'applique aux micro-entreprises, TPE et PME au plus tard le 1er septembre 2027."],
-  ['Une facture PDF envoyée par e-mail est-elle une facture électronique ?', "Non. Un simple PDF n'est pas une facture électronique au sens de la réforme. La facture doit être émise dans un format structuré et transiter par une plateforme agréée."],
-  ['Faut-il changer de logiciel de facturation ?', "Pas forcément. Beaucoup de logiciels se connectent à une plateforme agréée. Il faut vérifier que le vôtre le fait, ou prévoir une passerelle."],
-  ['Qu\'est-ce que le e-reporting ?', "C'est la transmission à l'administration des données des opérations qui ne passent pas par une facture électronique entre entreprises françaises, par exemple les ventes aux particuliers. Il suit le même calendrier que l'émission."],
-];
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: title,
-    datePublished: published,
-    dateModified: published,
-    inLanguage: 'fr-FR',
-    mainEntityOfPage: url,
-    author: { '@type': 'Person', name: 'Ruben Gomez', worksFor: { '@id': `${site.url}/#entreprise` } },
-    publisher: { '@id': `${site.url}/#entreprise` },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${site.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'Ressources', item: `${site.url}/ressources/` },
-      { '@type': 'ListItem', position: 3, name: 'Facture électronique 2027', item: url },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-  },
-];
+import GuideLayout from '../../../layouts/GuideLayout.astro';
 ---
 
-<SiteLayout
+<GuideLayout
+  path="/ressources/facture-electronique-2027/"
   title="Facture électronique 2027 : guide pour les TPE · hyverr"
   description="Calendrier, obligations, plateforme agréée et étapes concrètes : ce que les TPE, PME et micro-entreprises doivent préparer avant le 1er septembre 2027."
-  jsonLd={jsonLd}
+  h1="Facture électronique obligatoire en 2027 : ce que doit préparer une TPE"
+  crumb="Facture électronique 2027"
+  tag="GUIDE · FACTURATION"
+  published="2026-12-21"
+  lead="Depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques. Au plus tard le 1er septembre 2027, les TPE, PME et micro-entreprises devront aussi les émettre. Voici ce que cela change concrètement, et comment s'y préparer sans précipitation."
+  faq={[
+    ['Une micro-entreprise est-elle concernée par la facture électronique ?', "Oui. Toutes les entreprises établies en France doivent pouvoir recevoir des factures électroniques depuis le 1er septembre 2026. L'obligation d'émettre s'applique aux micro-entreprises, TPE et PME au plus tard le 1er septembre 2027."],
+    ['Une facture PDF envoyée par e-mail est-elle une facture électronique ?', "Non. Un simple PDF n'est pas une facture électronique au sens de la réforme. La facture doit être émise dans un format structuré et transiter par une plateforme agréée."],
+    ['Faut-il changer de logiciel de facturation ?', "Pas forcément. Beaucoup de logiciels se connectent à une plateforme agréée. Il faut vérifier que le vôtre le fait, ou prévoir une passerelle."],
+    ["Qu'est-ce que le e-reporting ?", "C'est la transmission à l'administration des données des opérations qui ne passent pas par une facture électronique entre entreprises françaises, par exemple les ventes aux particuliers. Il suit le même calendrier que l'émission."],
+  ]}
+  cta="J'accompagne les TPE et PME de Seine-et-Marne et d'Île-de-France : inventaire de l'existant, choix des outils, paramétrage et automatisation."
 >
-<main id="contenu">
-<div class="wrap">
-<article class="pad svc-top article">
-  <nav class="svc-crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/ressources/">Ressources</a><span aria-hidden="true">/</span><span aria-current="page">Facture électronique 2027</span></nav>
-  <span class="tag">GUIDE · FACTURATION</span>
-  <h1>{title}</h1>
-  <p class="meta">Mis à jour le 21 décembre 2026 · Ruben Gomez, hyverr</p>
-
-  <p class="lead" style="margin-top:28px">Depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques. Au plus tard le 1er septembre 2027, les TPE, PME et micro-entreprises devront aussi les émettre. Voici ce que cela change concrètement, et comment s'y préparer sans précipitation.</p>
-
   <h2>Le calendrier</h2>
   <ul>
     <li><strong>Depuis le 1er septembre 2026</strong> : toutes les entreprises doivent être en mesure de recevoir des factures électroniques, par l'intermédiaire d'une plateforme agréée. Les grandes entreprises et les ETI doivent également les émettre.</li>
@@ -92,17 +54,5 @@ const jsonLd = [
   <h2>Une occasion d'automatiser</h2>
   <p>Puisque les factures deviennent des données structurées, la réforme est le bon moment pour supprimer les ressaisies : factures fournisseurs intégrées automatiquement en comptabilité, relances des impayés programmées, devis transformés en facture en un clic. C'est ce que je mets en place dans le cadre de mes <a href="/automatisation/">projets d'automatisation</a>.</p>
 
-  <h2>Questions fréquentes</h2>
-  {faq.map(([q, a]) => (
-    <details><summary>{q}</summary><p>{a}</p></details>
-  ))}
-
-  <div class="box">
-    <p><strong>Besoin d'aide pour vous préparer ?</strong> J'accompagne les TPE et PME de Seine-et-Marne et d'Île-de-France : inventaire de l'existant, choix des outils, paramétrage et automatisation. <a href="/#contact">Décrivez votre situation</a> pour un audit offert de 30 minutes.</p>
-  </div>
-
-  <p class="meta">Source : <a href="https://www.impots.gouv.fr/foire-aux-questions-je-decouvre-la-facturation-electronique" rel="noopener">impots.gouv.fr, « Je découvre la facturation électronique »</a>. Ce guide est informatif et ne remplace pas le conseil de votre expert-comptable.</p>
-</article>
-</div>
-</main>
-</SiteLayout>
+  <p class="meta" slot="sources">Source : <a href="https://www.impots.gouv.fr/foire-aux-questions-je-decouvre-la-facturation-electronique" rel="noopener">impots.gouv.fr, « Je découvre la facturation électronique »</a>. Ce guide est informatif et ne remplace pas le conseil de votre expert-comptable.</p>
+</GuideLayout>

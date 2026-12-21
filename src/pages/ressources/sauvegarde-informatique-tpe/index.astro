@@ -1,0 +1,63 @@
+---
+/** Guide : sauvegarde informatique d'une TPE. */
+import GuideLayout from '../../../layouts/GuideLayout.astro';
+---
+
+<GuideLayout
+  path="/ressources/sauvegarde-informatique-tpe/"
+  title="Sauvegarde informatique d'une TPE : la méthode · hyverr"
+  description="Quoi sauvegarder, la règle 3-2-1, NAS ou cloud, Microsoft 365 et tests de restauration : la méthode pour qu'une TPE ne perde jamais ses données."
+  h1="Sauvegarde informatique d'une TPE : la méthode pour ne rien perdre"
+  crumb="Sauvegarde d'une TPE"
+  tag="GUIDE · SÉCURITÉ"
+  published="2026-12-21"
+  lead="Un disque qui lâche, un ordinateur volé, un rançongiciel : dans une petite entreprise, la perte des données peut arrêter l'activité pendant des jours. Une sauvegarde bien conçue ne coûte pas cher. Une sauvegarde jamais testée, elle, ne protège de rien."
+  faq={[
+    ['Une clé USB ou un disque externe suffit-il ?', "C'est mieux que rien, mais insuffisant seul : le disque reste au bureau, souvent branché en permanence, et peut être chiffré par un rançongiciel ou disparaître avec le reste du matériel. Il faut au moins une copie hors des locaux."],
+    ['Microsoft 365 sauvegarde-t-il mes données ?', "Microsoft assure la disponibilité de son service et conserve les éléments supprimés pendant une durée limitée. Il ne remplace pas une sauvegarde indépendante qui permet de revenir à l'état d'une date précise, par exemple après une suppression massive."],
+    ['À quelle fréquence faut-il sauvegarder ?', "Au minimum chaque jour pour les données de travail. La bonne question est : combien d'heures de travail pouvez-vous accepter de perdre ? La fréquence en découle."],
+    ['Où mes sauvegardes sont-elles stockées ?', "De préférence chez un hébergeur situé en France ou dans l'Union européenne, avec des données chiffrées, pour rester en conformité avec le RGPD."],
+  ]}
+  cta="Je mets en place et je surveille les sauvegardes des TPE et PME de Seine-et-Marne et d'Île-de-France, avec un test de restauration régulier."
+>
+  <h2>Ce qu'il faut sauvegarder</h2>
+  <ul>
+    <li><strong>Les fichiers partagés</strong> : serveur, NAS ou espace en ligne de l'équipe.</li>
+    <li><strong>Les postes de travail</strong> : tout ce qui est enregistré sur le bureau ou dans « Documents » et nulle part ailleurs.</li>
+    <li><strong>La messagerie et les espaces Microsoft 365 ou Google Workspace</strong> : e-mails, OneDrive, SharePoint ou Google Drive.</li>
+    <li><strong>Les logiciels métier</strong> : base de données de la comptabilité, de la gestion commerciale ou du logiciel de caisse.</li>
+    <li><strong>La configuration</strong> : accès, mots de passe d'administration, paramètres du réseau, conservés dans un coffre-fort numérique.</li>
+  </ul>
+
+  <h2>La règle 3-2-1</h2>
+  <p>C'est la référence, quelle que soit la taille de l'entreprise :</p>
+  <ul>
+    <li><strong>3 copies</strong> de vos données (l'original et deux sauvegardes) ;</li>
+    <li>sur <strong>2 supports différents</strong>, par exemple un NAS au bureau et un stockage en ligne ;</li>
+    <li>dont <strong>1 copie hors des locaux</strong>, pour résister à un vol, un incendie ou un dégât des eaux.</li>
+  </ul>
+  <p>Face aux rançongiciels, on ajoute une exigence : qu'au moins une copie soit <strong>non modifiable</strong> pendant une durée définie, pour qu'un logiciel malveillant ne puisse pas la chiffrer ou l'effacer.</p>
+
+  <h2>NAS, cloud ou les deux</h2>
+  <p>Le NAS au bureau permet des restaurations rapides : un fichier effacé par erreur revient en quelques secondes. Le stockage en ligne protège contre les sinistres. Pour une TPE, la combinaison des deux est le plus souvent la bonne réponse, avec une sauvegarde automatique du NAS vers un hébergeur européen chaque nuit.</p>
+
+  <div class="box">
+    <p><strong>À retenir</strong> : une sauvegarde n'existe que si sa restauration a été testée. Je recommande un test au moins une fois par trimestre, sur un fichier, une boîte e-mail et un poste complet.</p>
+  </div>
+
+  <h2>Tester la restauration</h2>
+  <p>C'est l'étape la plus négligée. Beaucoup d'entreprises découvrent le jour de la panne que la sauvegarde s'est arrêtée depuis des mois, ou qu'elle ne contient pas le bon dossier. Un test régulier consiste à restaurer un élément choisi au hasard, à vérifier qu'il s'ouvre correctement et à noter le temps nécessaire.</p>
+
+  <h2>Surveiller au quotidien</h2>
+  <p>Une sauvegarde qui échoue doit déclencher une alerte, lue par quelqu'un. C'est l'intérêt d'une supervision : chaque matin, l'état des sauvegardes de la nuit est vérifié, et toute anomalie est traitée avant qu'elle ne devienne un problème. Cette surveillance fait partie de mes <a href="/assistance-maintenance/">contrats d'assistance et de maintenance</a>.</p>
+
+  <h2>La liste de contrôle</h2>
+  <ul>
+    <li>Toutes les données de l'entreprise sont identifiées et couvertes.</li>
+    <li>Au moins une copie est hors des locaux, et une copie est non modifiable.</li>
+    <li>Les sauvegardes sont automatiques, au moins quotidiennes.</li>
+    <li>Un échec de sauvegarde déclenche une alerte.</li>
+    <li>Une restauration est testée au moins chaque trimestre.</li>
+    <li>La procédure de restauration est écrite et accessible même si le serveur est hors service.</li>
+  </ul>
+</GuideLayout>
