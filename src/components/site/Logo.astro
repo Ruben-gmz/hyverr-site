@@ -1,0 +1,5 @@
+---
+interface Props { label?: string }
+const { label = 'hyverr' } = Astro.props;
+---
+<a class="logo" href="/" aria-label={label}><span class="logo-nom">hyverr</span><span class="logo-course" aria-hidden="true"><span class="logo-croix"><svg viewBox="0 0 20 20"><path d="M8 0h4v8h8v4h-8v8H8v-8H0V8h8z"/></svg></span></span></a>

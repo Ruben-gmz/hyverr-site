@@ -29,14 +29,21 @@ p{margin:0}
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:20;background:#010101ee;border-bottom:1px solid var(--line)}
 header .in{max-width:1240px;margin:0 auto;height:60px;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,3vw,32px)}
-.logo{display:flex;align-items:center;gap:9px;font:500 22px/1 var(--sans);letter-spacing:-.03em}
-.logo svg{width:20px;height:20px}
-.logo{gap:0;position:relative;width:90px;height:22px}
-.logo svg{position:absolute;left:0;top:1px;transform-origin:50% 50%;animation:lroll 10s infinite}
-.logo .wm{position:absolute;left:29px;top:0;white-space:nowrap;animation:lwipe 10s infinite}
-@keyframes lroll{0%,20%{transform:translateX(0) rotate(0)}38%{transform:translateX(70px) rotate(360deg)}44%{transform:translateX(70px) rotate(450deg)}50%{transform:translateX(70px) rotate(540deg)}68%,100%{transform:translateX(0) rotate(180deg)}}
-@keyframes lwipe{0%,20%{clip-path:inset(0 -2px 0 0)}38%,50%{clip-path:inset(0 -2px 0 61px)}68%,100%{clip-path:inset(0 -2px 0 0)}}
-.logo svg,.logo .wm{animation-timing-function:cubic-bezier(.55,0,.45,1)}
+/* logo : croix et nom en Syne 700. Boucle de 10 s : la croix roule sur le nom, l'efface, revient,
+   puis un reflet arc-en-ciel traverse le logo blanc (« éclat de soleil », choisi en déc. 2026) */
+.logo{--croix:.833em;--eclat:linear-gradient(115deg,#ffffff 10%,#fefeff 18%,#f9fefe 25%,#eaffe7 32%,#f9f3b9 39%,#ff9ca7 46%,#e889f6 54%,#c0c8ff 61%,#e5fdf9 68%,#fafff9 75%,#fffffe 82%,#ffffff 90%);position:relative;display:inline-block;font:700 24px/1.1 'Syne',var(--sans);letter-spacing:-.04em;white-space:nowrap;color:#fff}
+.logo-nom{display:block;padding:0 .05em 0 calc(var(--croix) + .275em);background:var(--eclat) -3em 50%/3em 1.2em no-repeat #fff;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:lwipe 10s cubic-bezier(.55,0,.45,1) infinite,lsun 10s linear -3.2s infinite}
+.logo-course{position:absolute;inset:-.023em 0 .023em;display:flex;align-items:center;animation:lrun 10s cubic-bezier(.55,0,.45,1) infinite}
+.logo-croix{position:relative;flex:none;width:var(--croix);height:var(--croix);animation:lroll 10s cubic-bezier(.55,0,.45,1) infinite}
+.logo-croix svg{display:block;width:100%;height:100%;fill:#fff}
+.logo-croix::after{content:"";position:absolute;inset:0;clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);background:var(--eclat) var(--croix) 50%/3em 1.2em no-repeat;animation:lsunx 10s linear -3.2s infinite}
+@keyframes lrun{0%,20%,68%,100%{transform:none}38%,50%{transform:translateX(calc(100% - var(--croix)))}}
+@keyframes lroll{0%,20%{transform:rotate(0)}38%{transform:rotate(360deg)}44%{transform:rotate(450deg)}50%{transform:rotate(540deg)}68%,100%{transform:rotate(180deg)}}
+/* marges négatives : la découpe ne doit pas rogner la queue du « y » */
+@keyframes lwipe{0%,20%,68%,100%{clip-path:inset(-.3em -.1em -.3em 0)}38%,50%{clip-path:inset(-.3em 0 -.3em 100%)}}
+@keyframes lsun{0%{background-position:-3em 50%}50%,100%{background-position:5em 50%}}
+/* la croix a fait un demi-tour quand le reflet passe : il y est posé à l'envers */
+@keyframes lsunx{0%{background-position:var(--croix) 50%}50%,100%{background-position:calc(var(--croix) - 8em) 50%}}
 .mainnav{display:flex;align-items:center;gap:24px;margin:0 auto;font-size:14px;color:#c9cad0}
 .mainnav>a,.ddt{display:inline-flex;align-items:center;gap:5px;height:60px}
 .mainnav a:hover,.mainnav a[aria-current=page],.ddt.on{color:#fff}
@@ -469,7 +476,7 @@ footer{background:linear-gradient(#010101,#020b33 18%,#010101 55%);border-top:1p
 .fcols{display:grid;grid-template-columns:1.2fr repeat(4,minmax(0,1fr));gap:28px;padding:56px clamp(20px,4vw,48px);font-size:14px}
 .fcols h5{margin:0 0 14px;font-weight:500;font-size:14px}
 .fcols a{display:block;color:var(--mute);padding:4px 0}
-.fcols a:hover{color:#fff}.fcols .logo{display:flex;color:#fff}
+.fcols a:hover{color:#fff}.fcols .logo{display:inline-block;font-size:24px;color:#fff}
 @media(max-width:800px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;padding:16px clamp(20px,4vw,48px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
 .status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:#d4d6dc}

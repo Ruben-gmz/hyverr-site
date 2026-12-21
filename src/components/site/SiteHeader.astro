@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 /**
  * En-tête fixe : logo, navigation principale (menu Services déroulant sur
  * ordinateur, menu replié sur mobile) et bouton audit.
@@ -26,7 +27,7 @@ const inServices = services.some((s) => s.href === path);
 const arrow = '<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 ---
 <header><div class="in">
-  <a class="logo" href="/" aria-label="hyverr, accueil"><svg viewBox="0 0 20 20" fill="#fff"><path d="M8 0h4v8h8v4h-8v8H8v-8H0V8h8z"/></svg><span class="wm">hyverr</span></a>
+  <Logo label="hyverr, accueil" />
 
   <nav class="mainnav" aria-label="Navigation principale">
     <div class="dd">

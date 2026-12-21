@@ -1,10 +1,11 @@
 ---
+import Logo from './Logo.astro';
 /** Pied de page : colonnes de liens, mentions, wordmark et faisceaux. */
 const year = new Date().getFullYear();
 ---
 <footer><div class="wrap">
   <div class="fcols">
-    <div><a class="logo" href="/" aria-label="hyverr"><svg viewBox="0 0 20 20" fill="#fff"><path d="M8 0h4v8h8v4h-8v8H8v-8H0V8h8z"/></svg><span class="wm">hyverr</span></a></div>
+    <div><Logo /></div>
     <div><h5>Projets</h5><a href="/automatisation/">Automatisation</a><a href="/outils-internes/">Outils internes</a><a href="/migration-infrastructure/">Migration et infrastructure</a></div>
     <div><h5>Au quotidien</h5><a href="/assistance-maintenance/">Assistance et maintenance</a><a href="/#tarifs">Devis sur mesure</a><a href="/#diagnostic">Diagnostic offert</a></div>
     <div><h5>Zones</h5><a href="/informatique-entreprise-seine-et-marne/">Seine-et-Marne</a><span class="zn">Val-de-Marne</span><span class="zn">Seine-Saint-Denis</span><span class="zn">Paris</span><span class="zn">Toute l'Île-de-France</span></div>
