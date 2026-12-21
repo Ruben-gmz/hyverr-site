@@ -14,7 +14,7 @@ export const site = {
   phoneHref: 'tel:+33123456789',
   email: 'contact@hyverr.fr',
 
-  /** À confirmer — SIREN de démonstration issu des maquettes. */
+  /** SIREN réel de l'EI (avis de situation, juin 2026). */
   siren: '107 541 039',
 
   zone: 'Seine-et-Marne · Est parisien',
@@ -25,9 +25,9 @@ export const site = {
 
 /** Métadonnées par défaut de la nouvelle direction artistique (déc. 2026). */
 export const seo = {
-  title: 'hyverr · Automatisation, outils métier et infogérance pour TPE et PME en Île-de-France',
+  title: 'Prestataire informatique TPE et PME · Seine-et-Marne · hyverr',
   description:
-    "Automatisation des processus, agents IA, outils internes, migrations et assistance informatique pour les TPE et PME d'Île-de-France. Un interlocuteur unique, audit offert, devis sous 48 h.",
+    "Automatisation, outils internes, migrations et maintenance informatique pour les TPE et PME de Seine-et-Marne et d'Île-de-France. Audit offert.",
 } as const;
 
 export const defaultMeta = {
