@@ -1,15 +1,20 @@
 /* Glow de la barre, étapes après demande, champ du hero. */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const D=6400;
-function loop(t){document.querySelectorAll('.dist').forEach(d=>{let g=d.querySelector('.glw');if(!g){g=document.createElement('i');g.className='glw';d.appendChild(g)}
-const W=d.clientWidth;if(!W)return;const p=(t%D)/D,u=p<.5?p*2:2-p*2,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,x=e*W;g.style.transform=`translateX(${x-60}px)`;
-for(const s of d.querySelectorAll(':scope>div')){if(x>=s.offsetLeft-2&&x<=s.offsetLeft+s.offsetWidth+2){const c=getComputedStyle(s).color;if(g.style.color!==c)g.style.color=c;break}}});requestAnimationFrame(loop)}
+/* positions et couleurs des segments mises en cache : aucune lecture de mise en page pendant l'animation */
+const L=[...document.querySelectorAll('.dist')].map(d=>{const g=document.createElement('i');g.className='glw';d.appendChild(g);return{d,g,W:0,S:[],c:'',vis:false}});if(!L.length)return;
+const measure=()=>L.forEach(o=>{o.W=o.d.clientWidth;o.S=[...o.d.querySelectorAll(':scope>div')].map(s=>[s.offsetLeft-2,s.offsetLeft+s.offsetWidth+2,getComputedStyle(s).color])});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const o=L.find(o=>o.d===e.target);o.vis=e.isIntersecting;if(o.vis)measure()}));L.forEach(o=>io.observe(o.d));
+new ResizeObserver(measure).observe(document.body);
+function loop(t){for(const o of L){if(!o.vis||!o.W)continue;const p=(t%D)/D,u=p<.5?p*2:2-p*2,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,x=e*o.W;o.g.style.transform=`translate3d(${x-60}px,0,0)`;
+for(const s of o.S){if(x>=s[0]&&x<=s[1]){if(o.c!==s[2]){o.c=s[2];o.g.style.color=s[2]}break}}}requestAnimationFrame(loop)}
 requestAnimationFrame(loop)})();
 (()=>{const ol=document.querySelector('.next ol');if(!ol)return;const li=[...ol.children];const f=document.createElement('i');f.className='fill';ol.appendChild(f);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){li.forEach(l=>l.classList.add('on'));f.style.height='calc(100% - 28px)';return}
-const D=6500;let vis=false,t0=null;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&t0===null)t0=performance.now()},{threshold:.3}).observe(ol);
-function loop(t){if(vis&&t0!==null){const top=6,H=ol.clientHeight-top-22,p=((t-t0)%D)/D,g=Math.min(1,p/.62),e=g<.5?2*g*g:1-Math.pow(-2*g+2,2)/2,h=e*H;
+let OT=[],OH=0;const om=()=>{OT=li.map(l=>l.offsetTop);OH=ol.clientHeight};
+const D=6500;let vis=false,t0=null;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)om();if(vis&&t0===null)t0=performance.now()},{threshold:.3}).observe(ol);
+function loop(t){if(vis&&t0!==null){const top=6,H=OH-top-22,p=((t-t0)%D)/D,g=Math.min(1,p/.62),e=g<.5?2*g*g:1-Math.pow(-2*g+2,2)/2,h=e*H;
   const fade=p>.88?1-(p-.88)/.12:1;f.style.height=h+'px';f.style.opacity=fade;f.style.setProperty('--hd',g<1?1:0);
-  li.forEach((l,i)=>l.classList.toggle('on',p<.9&&(i===0?p>.02:l.offsetTop+3-top<=h+1)))}requestAnimationFrame(loop)}requestAnimationFrame(loop)})();
+  li.forEach((l,i)=>l.classList.toggle('on',p<.9&&(i===0?p>.02:OT[i]+3-top<=h+1)))}requestAnimationFrame(loop)}requestAnimationFrame(loop)})();
 (()=>{const f=document.getElementById('ask');if(!f)return;const inp=f.querySelector('input');
 document.querySelectorAll('.askx button').forEach(b=>b.addEventListener('click',()=>{inp.value=b.textContent;inp.focus()}));
 f.addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();if(!v){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');inp.focus();return}

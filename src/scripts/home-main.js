@@ -8,11 +8,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* hero wave of particles */
 const cv=$('#wave'),cx=cv.getContext('2d');
 let W,H,dpr;
-function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const NX=110,NZ=46;
+/* points regroupés par couleur et opacité (20 lots) : 20 remplissages par image au lieu de 5 000 */
+const WB=Array.from({length:20},()=>[]);
 function wave(t){
-  cx.clearRect(0,0,W,H);
+  cx.clearRect(0,0,W,H);for(const b of WB)b.length=0;
   const cxm=W*.62,horizon=H*.08;
   for(let j=0;j<NZ;j++){
     const z=j/NZ, depth=1/(0.35+z*1.6);
@@ -24,10 +26,12 @@ function wave(t){
       const a=Math.max(0,Math.min(1,(.25+y)*1.3))*(1-z*.35);
       if(a<.04)continue;
       const r=(.6+depth*.55)*(.7+a*.6);
-      cx.fillStyle=a>.75?`rgba(200,215,255,${a})`:`rgba(70,105,255,${a*.9})`;
-      cx.fillRect(sx,sy,r,r);
+      WB[(a>.75?10:0)+Math.min(9,a*10|0)].push(sx,sy,r);
     }
   }
+  for(let k=0;k<20;k++){const b=WB[k];if(!b.length)continue;const a=((k%10)+.5)/10;
+    cx.fillStyle=k>=10?`rgba(200,215,255,${a})`:`rgba(70,105,255,${a*.9})`;cx.beginPath();
+    for(let q=0;q<b.length;q+=3)cx.rect(b[q],b[q+1],b[q+2],b[q+2]);cx.fill()}
 }
 let t0=performance.now(),run=true;
 new IntersectionObserver(e=>{run=e[0].isIntersecting}).observe(cv);
@@ -46,14 +50,19 @@ function globe(t){gx.clearRect(0,0,GS,GS);const c=GS/2,Rg=GS*.32,rot=t*.09+2.2,t
   const hg=gx.createRadialGradient(c,c,Rg*.9,c,c,Rg*1.35);hg.addColorStop(0,'rgba(44,76,253,.22)');hg.addColorStop(1,'rgba(44,76,253,0)');gx.fillStyle=hg;gx.beginPath();gx.arc(c,c,Rg*1.35,0,7);gx.fill();
   /* graticule */
   gx.lineWidth=1;
-  const seg=(pts)=>{for(let i=1;i<pts.length;i++){const p0=pts[i-1],p1=pts[i];if(p0[2]<0&&p1[2]<0)continue;gx.strokeStyle=`rgba(44,76,253,${.12+Math.max(0,(p0[2]+p1[2])/2)*.4})`;gx.beginPath();gx.moveTo(p0[0],p0[1]);gx.lineTo(p1[0],p1[1]);gx.stroke()}};
+  const LB=Array.from({length:8},()=>[]);
+  const seg=(pts)=>{for(let i=1;i<pts.length;i++){const p0=pts[i-1],p1=pts[i];if(p0[2]<0&&p1[2]<0)continue;LB[Math.min(7,Math.max(0,(p0[2]+p1[2])/2)*8|0)].push(p0[0],p0[1],p1[0],p1[1])}};
+  const flush=(B,col)=>{B.forEach((b,k)=>{if(!b.length)return;gx.strokeStyle=col((k+.5)/B.length);gx.beginPath();for(let q=0;q<b.length;q+=4){gx.moveTo(b[q],b[q+1]);gx.lineTo(b[q+2],b[q+3])}gx.stroke();b.length=0})};
   for(let la=-60;la<=60;la+=30){const pts=[];for(let lo=0;lo<=360;lo+=8){const A=lo*Math.PI/180,B=la*Math.PI/180;pts.push(P(Math.cos(B)*Math.cos(A),Math.sin(B),Math.cos(B)*Math.sin(A),Rg*1.003))}seg(pts)}
   for(let lo=0;lo<360;lo+=30){const pts=[];for(let la=-90;la<=90;la+=6){const A=lo*Math.PI/180,B=la*Math.PI/180;pts.push(P(Math.cos(B)*Math.cos(A),Math.sin(B),Math.cos(B)*Math.sin(A),Rg*1.003))}seg(pts)}
+  flush(LB,z=>`rgba(44,76,253,${.12+z*.4})`);
   /* dotted sphere */
-  for(const[x,y,z]of PTS){const[px,py,pz]=P(x,y,z,Rg);if(pz<-.05)continue;const lum=.12+pz*.55;gx.fillStyle=`rgba(200,208,228,${lum})`;gx.fillRect(px,py,1.6,1.6)}
+  const DB=Array.from({length:10},()=>[]);
+  for(const[x,y,z]of PTS){const[px,py,pz]=P(x,y,z,Rg);if(pz<-.05)continue;DB[Math.min(9,Math.max(0,pz)*10|0)].push(px,py)}
+  DB.forEach((b,k)=>{if(!b.length)return;gx.fillStyle=`rgba(200,208,228,${.12+(k+.5)/10*.55})`;gx.beginPath();for(let q=0;q<b.length;q+=2)gx.rect(b[q],b[q+1],1.6,1.6);gx.fill()});
   /* arcs */
   for(const A of GA){const n=48,pts=[];for(let i=0;i<=n;i++){const s=i/n,v=slerp(A.a,A.b,s),h=1+.22*Math.sin(Math.PI*s);pts.push(P(v[0]*h,v[1]*h,v[2]*h,Rg))}
-    gx.lineWidth=1;for(let i=1;i<=n;i++){const p0=pts[i-1],p1=pts[i],z=(p0[2]+p1[2])/2;if(z<-.25)continue;gx.strokeStyle=`rgba(132,168,255,${.08+Math.max(0,z+.25)*.28})`;gx.beginPath();gx.moveTo(p0[0],p0[1]);gx.lineTo(p1[0],p1[1]);gx.stroke()}
+    gx.lineWidth=1;for(let i=1;i<=n;i++){const p0=pts[i-1],p1=pts[i],z=(p0[2]+p1[2])/2;if(z<-.25)continue;LB[Math.min(7,Math.max(0,z+.25)/1.25*8|0)].push(p0[0],p0[1],p1[0],p1[1])}flush(LB,z=>`rgba(132,168,255,${.08+z*1.25*.28})`);
     const hd=(t*A.sp+A.o)%1,tail=.22;for(let k=0;k<14;k++){const s=hd-tail*k/14;if(s<0)break;const i=Math.min(n,Math.round(s*n)),q=pts[i];if(q[2]<-.25)continue;const f=1-k/14;gx.fillStyle=`rgba(${k?'132,168,255':'255,255,255'},${f*.95})`;const r=k?2.2*f+.4:2.8;gx.beginPath();gx.arc(q[0],q[1],r,0,7);gx.fill()}
     if(hd<.04||hd>.985){const q=pts[n];if(q[2]>0){gx.fillStyle='rgba(255,255,255,.5)';gx.beginPath();gx.arc(q[0],q[1],5,0,7);gx.fill()}}}
   /* nodes */

@@ -26,7 +26,7 @@ p{margin:0}
 .btn.s::before{background:#2c4cfd}.btn.s i{color:#fff}.btn.s:hover,.btn.s:focus-visible{color:#fff}
 .btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 /* header */
-header{position:fixed;inset:0 0 auto;z-index:20;background:#010101cc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header{position:fixed;inset:0 0 auto;z-index:20;background:#010101ee;border-bottom:1px solid var(--line)}
 header .in{max-width:1240px;margin:0 auto;height:60px;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,3vw,32px)}
 .logo{display:flex;align-items:center;gap:9px;font:500 22px/1 var(--sans);letter-spacing:-.03em}
 .logo svg{width:20px;height:20px}
@@ -49,7 +49,7 @@ nav a:hover{color:#fff}
 .pill b{font:500 10px/1 var(--mono);background:var(--blue);padding:4px 5px;border-radius:3px}
 .hero p.lead{margin:22px 0 30px;color:#c7c9d1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.ask{position:relative;display:flex;align-items:center;gap:8px;max-width:620px;padding:6px 6px 6px 16px;border-radius:9px;background:#0b0d16cc;border:1px solid #ffffff26;backdrop-filter:blur(10px);box-shadow:0 0 0 1px #2c4cfd22,0 12px 40px #0008;transition:border-color .25s,box-shadow .25s}
+.ask{position:relative;display:flex;align-items:center;gap:8px;max-width:620px;padding:6px 6px 6px 16px;border-radius:9px;background:#0b0d16f2;border:1px solid #ffffff26;box-shadow:0 0 0 1px #2c4cfd22,0 12px 40px #0008;transition:border-color .25s,box-shadow .25s}
 .ask:focus-within{border-color:#84a8ffaa;box-shadow:0 0 0 3px #2c4cfd44,0 0 40px #2c4cfd44}
 .ask .ai{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 10px var(--blue);flex:none;animation:blink 1.6s infinite}
 .ask input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:16px var(--sans);height:40px}
@@ -61,7 +61,7 @@ nav a:hover{color:#fff}
 .askx span{font:11px var(--mono);color:var(--dim);margin-right:4px}
 .askx button{all:unset;cursor:pointer;font-size:12.5px;color:#c5c7cf;padding:5px 10px;border-radius:999px;border:1px solid #ffffff1f;background:#ffffff08;transition:.2s}
 .askx button:hover,.askx button:focus-visible{border-color:#84a8ff88;color:#fff;background:#2c4cfd22}
-@media(max-width:560px){.ask{flex-wrap:wrap;padding:10px}.ask .btn{width:100%;justify-content:center}}
+@media(max-width:560px){.ask{padding:6px 6px 6px 14px}.ask input{min-width:0}.ask .btn{width:40px;padding:0;font-size:0;flex:none}.ask .btn::before{width:32px!important}}
 .ctas{display:flex;gap:10px;flex-wrap:wrap}
 .proof{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:44px;font:13px var(--mono);color:#a9b4e6}
 .proof span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sky);margin-right:9px;vertical-align:1px;box-shadow:0 0 8px var(--sky)}
