@@ -466,3 +466,10 @@ footer{background:linear-gradient(#010101,#020b33 18%,#010101 55%);border-top:1p
 .legal a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
 .legal .todo{color:var(--warn);font-family:var(--mono);font-size:13px}
 .fcols .zn{display:block;color:var(--mute);padding:4px 0}
+.fld .fe,.rgpd .fe{display:flex;align-items:center;gap:8px;margin-top:8px;font:12px/1.4 var(--mono);color:#ffb3a3;animation:pup .25s both}
+.fld .fe::before,.rgpd .fe::before{content:"!";flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#ff6b4a2a;border:1px solid #ff6b4a88;color:#ffb3a3;font:600 10px/1 var(--mono)}
+.fld.bad input,.fld.bad textarea{border-color:#ff6b4a99}
+.fld.bad input:focus,.fld.bad textarea:focus{border-color:#ff6b4a;box-shadow:0 0 0 3px #ff6b4a26}
+.rgpd.bad{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px}.rgpd .fe{grid-column:2;margin-top:6px}
+.rgpd.bad input{outline:1px solid #ff6b4a;outline-offset:1px}
+.fld input::placeholder{color:#4b4f5c}
