@@ -16,15 +16,17 @@ p{margin:0}
 .tag{display:inline-block;font:500 12px/1 var(--mono);color:#cfd6ff;background:#2c4cfd33;border:1px solid #2c4cfd66;padding:5px 7px;border-radius:3px;margin-bottom:22px}
 .lead{color:var(--mute);font-size:17px;max-width:60ch}
 .center{text-align:center}.center .lead{margin:20px auto 0}
-.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;font:500 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.01em;padding:0 50px 0 18px;height:40px;border-radius:999px;border:1px solid #fff3;cursor:pointer;transition:color .5s ease-in-out,box-shadow .3s}
-.btn::before{content:"";position:absolute;z-index:-1;right:3px;top:3px;bottom:3px;width:32px;border-radius:999px;background:#fff;transition:width .5s ease-in-out}
-.btn i{position:absolute;right:3px;top:3px;width:32px;height:32px;display:grid;place-items:center;color:#2c4cfd;z-index:1}
-.btn i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.btn:hover::before,.btn:focus-visible::before{width:calc(100% - 6px)}
-.btn.p{background:linear-gradient(180deg,#4562ff,#2c4cfd);color:#fff;border-color:#7d93ff;box-shadow:0 0 24px #2c4cfd55,inset 0 1px #ffffff40}
-.btn.p:hover,.btn.p:focus-visible{color:#2c4cfd}
-.btn.s{background:linear-gradient(#fff,#e9e9ee);color:#1a2bb8}
-.btn.s::before{background:#2c4cfd}.btn.s i{color:#fff}.btn.s:hover,.btn.s:focus-visible{color:#fff}
+/* bouton : cellule de la grille, flèche dans sa case. Le principal (.p) a la case bleue et un contour où
+   circule le reflet arc-en-ciel du logo ; les autres gardent un filet simple. */
+.btn{--fond:#0a0b10;position:relative;display:inline-flex;align-items:center;gap:16px;height:40px;padding:0 0 0 16px;border:1px solid #ffffff59;border-radius:0;background:var(--fond);color:#fff;font:500 15px/1 var(--sans);letter-spacing:-.005em;white-space:nowrap;cursor:pointer;transition:border-color .25s}
+.btn i{display:grid;place-items:center;align-self:stretch;flex:none;width:39px;border-left:1px solid #ffffff59;transition:width .3s,background .25s}
+.btn i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover,.btn:focus-visible{--fond:#171922}
+.btn:hover i,.btn:focus-visible i{background:#ffffff1f}
+.btn.p{--iris:linear-gradient(100deg,#ffffff59 0%,#ffffff59 28%,#f9f3b9 38%,#ff9ca7 45%,#e889f6 53%,#c0c8ff 60%,#ffffff59 72%,#ffffff59 100%);border-color:transparent;background:linear-gradient(var(--fond),var(--fond)) padding-box,var(--iris) 50% 0/300% 100% border-box;animation:iris 6s linear infinite}
+.btn.p i,.btn.p:hover i,.btn.p:focus-visible i{background:var(--blue)}
+.btn.p:hover i,.btn.p:focus-visible i{width:52px}
+@keyframes iris{0%{background-position:0 0,100% 0}70%,100%{background-position:0 0,0 0}}
 .btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:20;background:#010101ee;border-bottom:1px solid var(--line)}
@@ -73,7 +75,7 @@ header .in{max-width:1240px;margin:0 auto;height:60px;display:flex;align-items:c
 .mpanel a[aria-current=page]{color:var(--sky)}
 .mpanel a:last-child{margin-top:24px;border:0;color:var(--sky);font-family:var(--mono);font-size:14px}
 @media(max-width:980px){.mainnav{display:none}.mnav{display:block}.hb .s{display:none}header .in{justify-content:space-between}}
-@media(max-width:420px){.hb .btn.p{padding-left:12px;font-size:12px}}
+@media(max-width:420px){.hb .btn{padding-left:12px;gap:12px;font-size:14px}}
 /* hero */
 .hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(90% 60% at 50% 100%,#2c4cfd66 0%,transparent 70%),linear-gradient(180deg,transparent 25%,#0b3596 78%,#123fb0 100%)}
 .fade{height:640px;margin-bottom:-640px;background:linear-gradient(180deg,#123fb0 0%,#0b3596 22%,#061d5c 55%,#010101 100%)}
@@ -95,7 +97,7 @@ header .in{max-width:1240px;margin:0 auto;height:60px;display:flex;align-items:c
 .askx span{font:11px var(--mono);color:var(--dim);margin-right:4px}
 .askx button{all:unset;cursor:pointer;font-size:12.5px;color:#c5c7cf;padding:5px 10px;border-radius:999px;border:1px solid #ffffff1f;background:#ffffff08;transition:.2s}
 .askx button:hover,.askx button:focus-visible{border-color:#84a8ff88;color:#fff;background:#2c4cfd22}
-@media(max-width:560px){.ask{padding:6px 6px 6px 14px}.ask input{min-width:0}.ask .btn{width:40px;padding:0;font-size:0;flex:none}.ask .btn::before{width:32px!important}}
+@media(max-width:560px){.ask{padding:6px 6px 6px 14px}.ask input{min-width:0}.ask .btn{padding:0;gap:0;font-size:0}.ask .btn i{border-left:0}}
 .ctas{display:flex;gap:10px;flex-wrap:wrap}
 .proof{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:44px;font:13px var(--mono);color:#a9b4e6}
 .proof span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sky);margin-right:9px;vertical-align:1px;box-shadow:0 0 8px var(--sky)}
