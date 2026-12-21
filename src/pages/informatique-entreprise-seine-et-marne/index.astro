@@ -1,0 +1,59 @@
+---
+/** Page de zone : Seine-et-Marne (gabarit ServiceLayout). */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/informatique-entreprise-seine-et-marne/"
+  title="Prestataire informatique en Seine-et-Marne (77) · hyverr"
+  description="Maintenance, dépannage, automatisation et migrations pour les entreprises de Seine-et-Marne : Marne-la-Vallée, Chelles, Meaux, Torcy, Lagny. Audit offert."
+  name="Informatique d'entreprise en Seine-et-Marne"
+  serviceType="Services informatiques aux entreprises"
+  tag="SEINE-ET-MARNE · 77"
+  h1="Votre prestataire informatique en Seine-et-Marne"
+  lead="hyverr accompagne les TPE et PME de Seine-et-Marne, du secteur de Marne-la-Vallée au pays de Meaux. Un interlocuteur unique pour le dépannage, la maintenance, les migrations et l'automatisation, à distance et sur site."
+  proof={['Intervention sur site dans le 77', 'Prise en charge le jour même', 'Audit offert de 30 minutes']}
+  audience={{
+    tag: 'POURQUOI UN PRESTATAIRE LOCAL',
+    title: 'La proximité change la qualité du service',
+    items: [
+      { b: 'DÉPLACEMENTS COURTS', text: 'Lorsque le problème ne se règle pas à distance, je me déplace dans votre entreprise sans délai de plusieurs jours.' },
+      { b: 'CONNAISSANCE DU TERRAIN', text: 'Les zones d\'activité, les contraintes de fibre et les opérateurs disponibles dans le département me sont familiers.' },
+      { b: 'RELATION DIRECTE', text: 'Vous connaissez la personne qui intervient. Elle connaît votre parc, vos logiciels et votre équipe.' },
+    ],
+  }}
+  cards={{
+    tag: 'SERVICES',
+    title: 'Ce que je fais pour les entreprises du 77',
+    items: [
+      { num: '01 · AU QUOTIDIEN', title: 'Assistance et maintenance', text: 'Dépannage à distance et sur site, support aux utilisateurs, maintenance préventive, sauvegardes et sécurité de votre parc.', items: ['Dépannage sur site', 'Contrat de maintenance', 'Sauvegardes testées'], href: '/assistance-maintenance/', more: 'Assistance et maintenance' },
+      { num: '02 · PROJET', title: 'Automatisation', text: 'Devis, factures, relances, saisies et reporting : les tâches répétitives se font sans ressaisie, avec les logiciels que vous utilisez déjà.', items: ['Devis et factures', 'Relances automatiques', 'Tableaux de bord'], href: '/automatisation/', more: 'Automatisation' },
+      { num: '03 · PROJET', title: 'Outils internes sur mesure', text: 'Applications métier, tableaux de bord et espaces clients lorsque les tableurs partagés atteignent leurs limites.', items: ['Applications métier', 'Intégrations', 'Portails clients'], href: '/outils-internes/', more: 'Outils internes' },
+      { num: '04 · PROJET', title: 'Migration et infrastructure', text: 'Messagerie vers Microsoft 365 ou Google Workspace, réseau et Wi-Fi, serveurs, déménagements de bureaux.', items: ['Migration de messagerie', 'Réseau et Wi-Fi', 'Serveurs et sauvegardes'], href: '/migration-infrastructure/', more: 'Migration et infrastructure' },
+    ],
+  }}
+  steps={{
+    tag: 'DÉROULÉ',
+    title: 'Comment démarrer',
+    items: [
+      { b: '01 · DEMANDE', text: 'Vous décrivez votre besoin dans le formulaire. Je vous réponds sous 24 h ouvrées.' },
+      { b: '02 · AUDIT OFFERT', text: '30 minutes, dans vos locaux en Seine-et-Marne ou en visioconférence, pour comprendre votre environnement.' },
+      { b: '03 · DEVIS', text: 'Une proposition chiffrée sous 48 h, au montant ferme, sans engagement de votre part.' },
+    ],
+  }}
+  zone={{
+    tag: 'COMMUNES',
+    title: 'Où j\'interviens en Seine-et-Marne',
+    lead: "Marne-la-Vallée (Torcy, Lognes, Noisiel, Champs-sur-Marne, Bussy-Saint-Georges, Serris, Chessy), Chelles, Lagny-sur-Marne, Meaux, Claye-Souilly, Pontault-Combault, Roissy-en-Brie, Ozoir-la-Ferrière, ainsi que le reste du département sur rendez-vous. J'interviens également dans le Val-de-Marne, en Seine-Saint-Denis et à Paris.",
+  }}
+  links={[
+    { text: 'Facture électronique obligatoire en 2027 : ce que doit préparer une TPE.', label: 'Lire le guide', href: '/ressources/facture-electronique-2027/' },
+  ]}
+  faq={[
+    ['Vous déplacez-vous partout en Seine-et-Marne ?', "Oui. Le nord-ouest du département, de Marne-la-Vallée à Meaux, est couvert en priorité. Pour le reste du 77, les interventions sur site sont planifiées sur rendez-vous."],
+    ['Les déplacements sont-ils facturés ?', 'Les conditions de déplacement sont précisées dans le devis, avant toute intervention. Il n\'y a aucun frais découvert après coup.'],
+    ['Pouvez-vous intervenir en urgence ?', "La prise en charge à distance a lieu le jour même. Si un déplacement est nécessaire, il est organisé dans les meilleurs délais selon l'urgence."],
+    ['Travaillez-vous avec les associations et les professions libérales ?', 'Oui. Cabinets, professions libérales, associations et commerces font partie des structures que j\'accompagne, quel que soit leur effectif.'],
+    ['Comment sont établis les tarifs ?', "Chaque prestation fait l'objet d'un devis gratuit après un audit offert de 30 minutes. Le montant annoncé est ferme, sans frais cachés."],
+  ]}
+/>

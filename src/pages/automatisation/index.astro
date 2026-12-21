@@ -1,0 +1,71 @@
+---
+/** Automatisation — page de service (gabarit ServiceLayout). Source : reference/hyverr-page-automatisation.md */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/automatisation/"
+  title="Automatisation des tâches pour TPE et PME · hyverr"
+  description="Devis, factures, relances, saisies et reporting : j'automatise les tâches répétitives des TPE et PME d'Île-de-France. Audit offert, devis ferme."
+  name="Automatisation"
+  serviceType="Automatisation des processus métier"
+  tag="AUTOMATISATION"
+  h1="Automatiser les tâches répétitives de votre entreprise"
+  lead="Je connecte les logiciels que vous utilisez déjà pour que les tâches répétitives se fassent sans vous : devis, factures, relances, saisies, suivi client et reporting. Pour les TPE et PME de Seine-et-Marne et d'Île-de-France, sur site ou à distance."
+  proof={['Sans changer vos logiciels', 'Hébergé et maintenu', 'Documentation remise au client']}
+  scenes={{
+    tag: 'CONSTAT',
+    title: 'Vous vous reconnaissez ?',
+    items: [
+      'Vous ressaisissez dans votre logiciel de facturation ce que le client a déjà écrit dans le formulaire.',
+      'Les relances de factures impayées partent quand quelqu\'un y pense, donc rarement au bon moment.',
+      'Le vendredi, il faut consolider trois fichiers Excel pour savoir où en est le mois.',
+      "Chaque nouveau client demande de créer son dossier, d'envoyer un e-mail de bienvenue et de prévenir l'équipe, à la main.",
+      'Votre logiciel métier ne communique pas avec votre messagerie, et un tableur sert de passerelle.',
+    ],
+    after: "Ce n'est pas un manque d'organisation. Vos outils n'ont simplement jamais été reliés entre eux. C'est précisément ce que je fais.",
+  }}
+  cards={{
+    tag: 'CE QUE J\'AUTOMATISE',
+    title: 'Des processus, pas des outils',
+    lead: 'Chaque automatisation part de votre façon de travailler, pas d\'un catalogue. Voici les besoins les plus fréquents.',
+    items: [
+      { num: '01 · ADMINISTRATIF', title: 'Devis, factures et relances', text: 'Devis générés depuis un formulaire, factures créées à la validation, relances envoyées aux bonnes échéances, pièces jointes classées au bon endroit.', items: ['Devis et factures automatiques', 'Relances des impayés', 'Classement des documents'] },
+      { num: '02 · COMMERCIAL', title: 'Suivi client et prospection', text: 'Demandes entrantes centralisées, dossier client créé dès la signature, confirmations et rappels de rendez-vous, e-mails de suivi après intervention.', items: ['Formulaires reliés à votre CRM', 'Rappels et confirmations', 'Accueil des nouveaux clients'] },
+      { num: '03 · FINANCE', title: 'Saisie et rapprochements', text: 'Factures fournisseurs lues et saisies automatiquement, notes de frais centralisées, rapprochements préparés pour votre expert-comptable.', items: ['Lecture des factures assistée par IA', 'Export comptable', 'Préparation à la facture électronique'] },
+      { num: '04 · PILOTAGE', title: 'Tableaux de bord et alertes', text: 'Un tableau de bord alimenté automatiquement depuis vos ventes, votre comptabilité et votre agenda, avec des alertes lorsqu\'un seuil est franchi.', items: ['Rapport hebdomadaire automatique', 'Alertes stock ou retard de paiement', 'Indicateurs sans ressaisie'] },
+    ],
+  }}
+  steps={{
+    tag: 'MÉTHODE',
+    title: 'Comment se déroule un projet',
+    items: [
+      { b: '01 · AUDIT OFFERT', text: "30 minutes pour comprendre comment vous travaillez réellement et repérer ce qui se répète. Si l'automatisation n'est pas la bonne réponse, je vous le dis." },
+      { b: '02 · FEUILLE DE ROUTE', text: 'Sous 48 h, une liste courte des automatisations utiles, classées par temps gagné, avec un montant ferme pour chacune.' },
+      { b: '03 · MISE EN PLACE', text: 'Je construis, je teste avec vos données réelles, vous validez. En général une à trois semaines.' },
+      { b: '04 · PRISE EN MAIN', text: 'Une session de présentation, la documentation en français, puis un suivi dans le cadre de la maintenance si vous le souhaitez.' },
+    ],
+  }}
+  assurance={{
+    tag: 'ENGAGEMENTS',
+    title: 'Ce qui vous est garanti',
+    items: [
+      { b: 'CE QUE VOUS RECEVEZ', text: 'Une automatisation en service, testée, documentée en français, avec une session de prise en main.' },
+      { b: 'OÙ ELLE FONCTIONNE', text: "Sur votre infrastructure ou sur la mienne, chez un hébergeur français ou européen. Pas d'abonnement indexé sur l'usage lorsque c'est possible." },
+      { b: 'CE QUI VOUS APPARTIENT', text: "Tout : les accès, les scénarios et la documentation. Vous pouvez les modifier ou les confier à un autre prestataire." },
+    ],
+  }}
+  links={[
+    { text: 'Une automatisation ne suffit pas, il vous faut un outil avec ses écrans et ses utilisateurs ?', label: 'Outils internes sur mesure', href: '/outils-internes/' },
+    { text: 'Vos postes, votre réseau ou vos sauvegardes doivent d\'abord être fiabilisés ?', label: 'Assistance et maintenance', href: '/assistance-maintenance/' },
+    { text: 'Facture électronique obligatoire en 2027 : ce que doit préparer une TPE.', label: 'Lire le guide', href: '/ressources/facture-electronique-2027/' },
+  ]}
+  faq={[
+    ['Faut-il changer mes logiciels ?', "Non. Le principe est de relier ceux que vous utilisez déjà. Si un outil est réellement bloquant, je vous le signale lors de l'audit, mais ce n'est pas le point de départ."],
+    ['Faut-il des compétences techniques ?', "Non. Une fois en place, l'automatisation fonctionne sans intervention. La session de prise en main sert à comprendre ce qui se passe, pas à apprendre à programmer."],
+    ["Que se passe-t-il si un logiciel évolue et que l'automatisation s'arrête ?", 'Les éditeurs modifient régulièrement leurs services. La supervision prévue dans la maintenance me permet d\'être alerté avant vous et de corriger. Sans maintenance, la correction fait l\'objet d\'un devis.'],
+    ['Où sont traitées mes données ?', "Sur votre infrastructure ou chez un hébergeur français ou européen. Les services d'IA sont configurés pour ne pas réutiliser vos données, et un accord de confidentialité peut être signé."],
+    ['Utilisez-vous l\'intelligence artificielle ?', "Lorsqu'elle apporte un vrai gain, par exemple pour lire une facture fournisseur ou trier des e-mails. Chaque traitement reste vérifiable, et rien n'est envoyé à un client sans règle définie avec vous."],
+    ['Comment sont établis les tarifs ?', "Chaque automatisation est chiffrée au forfait à partir de la feuille de route, avant de commencer. Le montant dépend du nombre d'outils à relier et de la logique à mettre en place."],
+  ]}
+/>

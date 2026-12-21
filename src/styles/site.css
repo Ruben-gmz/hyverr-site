@@ -484,3 +484,25 @@ footer{background:linear-gradient(#010101,#020b33 18%,#010101 55%);border-top:1p
 .trio.svc-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:560px){.trio.svc-two{grid-template-columns:minmax(0,1fr)}}
 .offer .more{display:inline-block;margin-top:18px;font:500 12.5px var(--mono);color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.svc-crumb{display:flex;gap:10px;font:12px var(--mono);color:var(--dim);margin-bottom:26px}
+.svc-crumb a{color:var(--mute)}
+.svc-crumb a:hover{color:#fff}
+.svc-scenes{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line);max-width:860px}
+.svc-scenes li{padding:16px 0 16px 28px;border-bottom:1px solid var(--line);color:#d9dbe2;font-size:16px;position:relative}
+.svc-scenes li::before{content:"";position:absolute;left:4px;top:25px;width:6px;height:6px;border-radius:50%;background:var(--sky);box-shadow:0 0 8px var(--sky)}
+.trio.svc-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.trio.svc-four{grid-template-columns:repeat(2,minmax(0,1fr))}.trio.svc-four div:nth-child(3){border-left:0}.trio.svc-four div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.trio.svc-four{grid-template-columns:minmax(0,1fr)}.trio.svc-four div{border-left:0;border-top:1px solid var(--line)}.trio.svc-four div:first-child{border-top:0}}
+.svc-links{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:12px;max-width:860px}
+.svc-links li{color:var(--mute);font-size:15px}
+.svc-links a,.svc-inline{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.article{max-width:760px}
+.article h2{font-size:clamp(24px,3vw,30px);margin:48px 0 14px}
+.article p,.article li{color:var(--mute);font-size:16.5px;line-height:1.7}
+.article p+p{margin-top:14px}
+.article ul{padding-left:20px;margin:12px 0}
+.article li{margin:6px 0}
+.article strong{color:#fff;font-weight:500}
+.article a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.article .meta{font:12px var(--mono);color:var(--dim);margin-top:18px}
+.article .box{border:1px solid var(--line);padding:22px 24px;margin:32px 0;background:#ffffff05}

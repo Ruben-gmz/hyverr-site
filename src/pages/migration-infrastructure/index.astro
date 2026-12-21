@@ -1,0 +1,59 @@
+---
+/** Migration et infrastructure — page de service (gabarit ServiceLayout). */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/migration-infrastructure/"
+  title="Migration Microsoft 365 et réseau pour TPE et PME · hyverr"
+  description="Migration de messagerie vers Microsoft 365 ou Google Workspace, réseau, Wi-Fi, serveurs et sauvegardes pour les TPE et PME d'Île-de-France."
+  name="Migration et infrastructure"
+  serviceType="Migration informatique et infrastructure"
+  tag="MIGRATION ET INFRASTRUCTURE"
+  h1="Migrer votre messagerie et votre infrastructure sans interrompre l'activité"
+  lead="Changement de messagerie, déménagement, serveur en fin de vie ou réseau à reprendre : chaque opération est planifiée, testée et réalisée avec une date de bascule connue à l'avance, pour préserver vos données et votre activité."
+  proof={['Date de bascule annoncée', 'Aucune donnée perdue', 'Documentation remise au client']}
+  scenes={{
+    tag: 'CONSTAT',
+    title: 'Vous vous reconnaissez ?',
+    items: [
+      'La messagerie est encore chez un hébergeur historique, avec des boîtes pleines et des comptes partagés.',
+      'Le serveur dans le placard fonctionne, mais plus personne n\'ose y toucher.',
+      'Le Wi-Fi décroche dans la moitié des bureaux et les visiteurs utilisent le même réseau que l\'équipe.',
+      'Les fichiers sont répartis entre un serveur, des clés USB et plusieurs comptes de stockage personnels.',
+      'Un déménagement approche et personne ne sait ce qu\'il faut prévoir côté informatique.',
+    ],
+  }}
+  cards={{
+    tag: 'CE QUE JE PRENDS EN CHARGE',
+    title: 'Des opérations planifiées, des bascules maîtrisées',
+    items: [
+      { num: '01 · MESSAGERIE', title: 'Migration de messagerie', text: 'Vers Microsoft 365 ou Google Workspace, ou entre les deux : e-mails, calendriers, contacts et domaine, avec une bascule planifiée et sans perte de messages.', items: ['Microsoft 365 et Google Workspace', 'Reprise de l\'historique complet', 'Configuration des postes et téléphones'] },
+      { num: '02 · FICHIERS', title: 'Fichiers et stockage', text: 'Regroupement des fichiers dispersés dans un espace partagé unique, avec des droits clairs par équipe et un historique des versions.', items: ['SharePoint, OneDrive ou Google Drive', 'Droits par dossier', 'Fin des clés USB'] },
+      { num: '03 · RÉSEAU', title: 'Réseau, Wi-Fi et pare-feu', text: 'Un réseau stable et segmenté : Wi-Fi couvrant tous les bureaux, accès invités séparé, pare-feu configuré et accès à distance sécurisé.', items: ['Wi-Fi professionnel', 'Réseau invités séparé', 'VPN pour le télétravail'] },
+      { num: '04 · SERVEURS ET SAUVEGARDES', title: 'Serveurs et sauvegardes', text: 'Remplacement ou virtualisation du serveur vieillissant, passage au cloud lorsque c\'est pertinent, sauvegardes externalisées et testées.', items: ['NAS et sauvegarde externalisée', 'Virtualisation', 'Plan de reprise documenté'] },
+    ],
+  }}
+  steps={{
+    tag: 'MÉTHODE',
+    title: 'Comment se déroule une migration',
+    items: [
+      { b: '01 · AUDIT OFFERT', text: '30 minutes pour faire l\'inventaire de l\'existant : comptes, volumes, logiciels dépendants et contraintes de calendrier.' },
+      { b: '02 · PLAN DE BASCULE', text: 'Un plan écrit avec la date de bascule, les étapes, le retour arrière prévu et ce que chaque utilisateur doit savoir.' },
+      { b: '03 · BASCULE', text: "La migration est réalisée de préférence en dehors des heures d'activité, puis vérifiée poste par poste." },
+      { b: '04 · ACCOMPAGNEMENT', text: 'Présence le premier jour, réponses aux questions des utilisateurs, documentation des nouveaux accès.' },
+    ],
+  }}
+  links={[
+    { text: 'Une fois la migration terminée, qui veille au bon fonctionnement au quotidien ?', label: 'Assistance et maintenance', href: '/assistance-maintenance/' },
+    { text: 'Profiter de la migration pour supprimer les doubles saisies ?', label: 'Automatisation', href: '/automatisation/' },
+  ]}
+  faq={[
+    ['Vais-je perdre des e-mails pendant la migration ?', "Non. L'historique est copié avant la bascule, puis une synchronisation finale récupère les messages arrivés entre-temps. Le changement de domaine est fait au moment où l'interruption est la plus courte."],
+    ['Combien de temps dure une migration de messagerie ?', 'Pour une TPE, la préparation prend quelques jours et la bascule elle-même se fait en général sur une soirée ou un week-end. La date est fixée avec vous à l\'avance.'],
+    ['Faut-il choisir Microsoft 365 ou Google Workspace ?', "Cela dépend de vos logiciels, de vos habitudes et de vos partenaires. Je vous présente les deux options lors de l'audit, sans commission sur l'une ou l'autre."],
+    ['Qui achète les licences ?', 'Les abonnements sont souscrits directement à votre nom, auprès de l\'éditeur. Vous en gardez la propriété et la maîtrise, je facture uniquement la prestation.'],
+    ['Pouvez-vous accompagner un déménagement ?', 'Oui : inventaire, commande des lignes internet, câblage et Wi-Fi des nouveaux locaux, déplacement et remise en service des postes.'],
+    ['Comment sont établis les tarifs ?', "Chaque migration est chiffrée au forfait après l'audit offert, selon le nombre de comptes et les volumes à transférer. Le montant annoncé est ferme."],
+  ]}
+/>

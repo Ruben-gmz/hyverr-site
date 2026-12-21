@@ -1,190 +1,70 @@
 ---
-/**
- * Assistance et maintenance — page migrée vers la DA « électrique » (déc. 2026).
- * Aucun prix ni numéro de téléphone affiché : tout passe par le devis et le
- * formulaire de l'accueil (décisions de Ruben, 21 déc. 2026).
- * Pas de classe .rv ici : l'animation d'apparition dépend des scripts de l'accueil.
- */
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import { site } from '../../data/site';
-
-const url = `${site.url}/assistance-maintenance/`;
-
-const prestations = [
-  {
-    num: '01 · DÉPANNAGE',
-    title: 'Dépannage à distance et sur site',
-    text: "Postes, imprimantes, messagerie, réseau et logiciels métier. Je diagnostique avant de remplacer, et je règle à distance chaque fois que c'est possible.",
-    items: ['Prise en main à distance sécurisée', 'Intervention sur site en Île-de-France', 'Windows, macOS et parcs mixtes'],
-  },
-  {
-    num: '02 · SUPPORT',
-    title: 'Assistance aux utilisateurs',
-    text: "Mot de passe oublié, fichier introuvable, logiciel qui se comporte de façon inhabituelle : vos collaborateurs s'adressent directement à la personne qui intervient.",
-    items: ['Interlocuteur unique', 'Pas de file d\'attente', 'Compte rendu après chaque intervention'],
-  },
-  {
-    num: '03 · ENTRETIEN',
-    title: 'Maintenance préventive',
-    text: 'Mises à jour planifiées hors de vos horaires, surveillance des disques et des alertes, remplacement du matériel avant la panne.',
-    items: ['Mises à jour et correctifs', 'Supervision du parc', 'Inventaire tenu à jour'],
-  },
-  {
-    num: '04 · SÉCURITÉ',
-    title: 'Sauvegardes et sécurité',
-    text: "Des sauvegardes vérifiées et testées, une authentification renforcée sur les comptes, une protection adaptée à la taille de votre structure.",
-    items: ['Sauvegardes testées', 'Authentification multifacteur', 'Antivirus et pare-feu'],
-  },
-  {
-    num: '05 · MATÉRIEL',
-    title: 'Installation et renouvellement',
-    text: "Choix, commande, installation et transfert des données. Un poste prêt le jour de l'arrivée d'un collaborateur, l'ancien matériel recyclé.",
-    items: ['Conseil d\'achat indépendant', 'Préparation des postes', 'Transfert des données'],
-  },
-  {
-    num: '06 · ACCÈS',
-    title: 'Arrivées et départs',
-    text: "Création et suppression des comptes, récupération des données, restitution du matériel. Aucun accès ne reste ouvert après un départ.",
-    items: ['Comptes Microsoft 365 et Google Workspace', 'Droits sur les dossiers partagés', 'Gestionnaire de mots de passe'],
-  },
-];
-
-const faq: [string, string][] = [
-  [
-    'Intervenez-vous en dehors des horaires de bureau ?',
-    "À distance, oui, pour les urgences qui bloquent l'activité. Sur site, les interventions ont lieu aux horaires de bureau, sauf accord préalable, par exemple pour un commerce ouvert le samedi.",
-  ],
-  [
-    "J'ai déjà un prestataire. Comment se passe la reprise ?",
-    "Je récupère les accès et la documentation, je réalise un état des lieux et je reprends la suite sans interruption de service. La transition se fait en général en une semaine.",
-  ],
-  [
-    'Travaillez-vous avec les Mac ?',
-    'Oui, ainsi qu\'avec les parcs mixtes. Il est fréquent qu\'une direction travaille sur Mac et le reste de l\'équipe sur Windows : cela ne pose aucune difficulté.',
-  ],
-  [
-    'Comment sont établis les tarifs ?',
-    "Chaque prestation fait l'objet d'un devis gratuit, établi après un audit offert de 30 minutes. Le montant annoncé est ferme, sans frais cachés.",
-  ],
-  [
-    'Que se passe-t-il si vous êtes indisponible ?',
-    "L'ensemble des interventions est documenté et vos accès vous appartiennent. Je préviens de mes absences à l'avance, et la continuité de service est prévue dans le contrat de maintenance.",
-  ],
-  [
-    'Quelle zone couvrez-vous ?',
-    "J'interviens sur site en Seine-et-Marne, dans le Val-de-Marne, en Seine-Saint-Denis et à Paris. L'assistance à distance est disponible partout.",
-  ],
-];
-
-const villes = [
-  'Marne-la-Vallée', 'Chelles', 'Torcy', 'Lagny-sur-Marne', 'Bussy-Saint-Georges', 'Serris',
-  'Meaux', 'Pontault-Combault', 'Noisy-le-Grand', 'Champigny-sur-Marne', 'Montreuil', 'Paris',
-];
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': `${url}#service`,
-    name: 'Assistance et maintenance informatique',
-    serviceType: 'Maintenance informatique pour entreprises',
-    url,
-    provider: { '@id': `${site.url}/#entreprise` },
-    areaServed: site.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name })),
-    audience: { '@type': 'BusinessAudience', name: 'TPE et PME' },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${site.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'Assistance et maintenance', item: url },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.map(([q, a]) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a },
-    })),
-  },
-];
+/** Assistance et maintenance — page de service (gabarit ServiceLayout). */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
 ---
 
-<SiteLayout
+<ServiceLayout
+  path="/assistance-maintenance/"
   title="Maintenance informatique pour TPE et PME · Seine-et-Marne · hyverr"
   description="Dépannage, support, maintenance préventive et sauvegardes pour les TPE et PME de Seine-et-Marne et de l'Est parisien. Audit offert, devis gratuit."
-  jsonLd={jsonLd}
->
-<main id="contenu">
-<div class="wrap">
-
-<section class="pad svc-top">
-  <span class="tag">ASSISTANCE ET MAINTENANCE</span>
-  <h1>Assistance et maintenance informatique pour les TPE et PME de Seine-et-Marne</h1>
-  <p class="lead">Le poste qui ne démarre plus, l'imprimante qui ne répond pas, la messagerie qui bloque un devis. Je règle le problème à distance ou sur site, puis j'entretiens votre parc pour que cela se reproduise moins souvent.</p>
-  <div class="ctas"><a class="btn p" href="/#contact">Demander un audit offert <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a><a class="btn" href="#prestations">Voir les prestations <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></i></a></div>
-  <div class="proof"><span>Prise en charge le jour même</span><span>Interlocuteur unique</span><span>Accès et documentation remis au client</span></div>
-</section>
-<div class="gut"></div>
-
-<section class="pad" id="pour-qui">
-  <span class="tag">POUR QUI</span>
-  <h2>Les entreprises sans service informatique</h2>
-  <p class="lead" style="margin-top:22px">De 1 à 30 postes, pas de technicien en interne, et souvent un dirigeant qui assure lui-même le support le soir. C'est précisément là que j'interviens.</p>
-  <div class="trio"><div><b>CABINETS ET AGENCES</b>Experts-comptables, avocats, architectes, agences immobilières : la messagerie et les dossiers partagés ne peuvent pas s'arrêter.</div><div><b>COMMERCES ET ATELIERS</b>Caisse, imprimante d'étiquettes, poste d'accueil : lorsqu'un équipement tombe, l'activité s'arrête avec lui.</div><div><b>ÉQUIPES EN CROISSANCE</b>Chaque recrutement demande un poste prêt le premier jour, avec les bons accès, et un départ géré proprement.</div></div>
-</section>
-<div class="gut"></div>
-
-<section id="prestations">
-  <div class="pad" style="padding-bottom:48px">
-    <span class="tag">PRESTATIONS</span>
-    <h2>Réparer rapidement, puis prévenir les pannes</h2>
-    <p class="lead" style="margin-top:22px">Le dépannage est indispensable, mais un poste qui tombe en panne trois fois par mois signale un défaut d'entretien. Je travaille donc sur les deux plans : l'urgence, puis le fond.</p>
-  </div>
-  <div class="offer">
-    {prestations.map((p) => (
-      <div><div class="num">{p.num}</div><h3>{p.title}</h3><p>{p.text}</p><ul>{p.items.map((i) => <li>{i}</li>)}</ul></div>
-    ))}
-  </div>
-</section>
-<div class="gut"></div>
-
-<section class="pad" id="deroule">
-  <span class="tag">DÉROULÉ</span>
-  <h2>Ce qui se passe lorsque vous me sollicitez</h2>
-  <p class="lead" style="margin-top:22px">Pas de ticket anonyme ni de file d'attente : la personne qui vous répond est celle qui intervient.</p>
-  <div class="trio"><div><b>01 · À DISTANCE</b>Vous ouvrez un lien, je vois votre écran et nous réglons le problème ensemble. La majorité des incidents se résolvent ainsi.</div><div><b>02 · SUR SITE</b>Matériel à remplacer, réseau à reprendre ou problème invisible à distance : je me déplace dans votre entreprise.</div><div><b>03 · COMPTE RENDU</b>Ce qui s'est passé, ce qui a été fait et ce qui pourrait se reproduire, en quelques lignes claires.</div></div>
-</section>
-<div class="gut"></div>
-
-<section class="pad" id="modalites">
-  <span class="tag">MODALITÉS</span>
-  <h2>Deux façons de travailler ensemble</h2>
-  <p class="lead" style="margin-top:22px">Une intervention ponctuelle lorsqu'un problème survient, ou un contrat de maintenance pour qu'ils surviennent moins souvent. Dans les deux cas, un devis gratuit et ferme, établi après l'audit offert.</p>
-  <div class="trio svc-two"><div><b>INTERVENTION PONCTUELLE</b>Un dépannage, une installation ou un audit, à distance ou sur site. Le montant est annoncé avant de commencer.</div><div><b>CONTRAT DE MAINTENANCE</b>Assistance à distance, mises à jour, supervision et sauvegardes vérifiées, avec des déplacements prévus au contrat. Sans engagement de durée.</div></div>
-</section>
-<div class="gut"></div>
-
-<section class="pad" id="zone">
-  <span class="tag">ZONE D'INTERVENTION</span>
-  <h2>Seine-et-Marne, Est parisien et Paris</h2>
-  <p class="lead" style="margin-top:22px">J'interviens sur site en Seine-et-Marne, dans le Val-de-Marne, en Seine-Saint-Denis et à Paris, notamment à {villes.slice(0, -1).join(', ')} et {villes[villes.length - 1]}. L'assistance à distance est disponible partout en France.</p>
-</section>
-<div class="gut"></div>
-
-<section class="faq" id="faq">
-  <div><span class="tag">FAQ</span><h2>Questions,<br />réponses.</h2><p>Une autre question ? <a href="/#contact" style="color:var(--sky);text-decoration:underline;text-underline-offset:3px">Décrivez votre besoin</a>, je vous réponds sous 24 h ouvrées.</p></div>
-  <div>
-    {faq.map(([q, a]) => (
-      <details><summary>{q}</summary><p>{a}</p></details>
-    ))}
-  </div>
-</section>
-
-</div>
-</main>
-</SiteLayout>
-
+  name="Assistance et maintenance"
+  serviceType="Maintenance informatique pour entreprises"
+  tag="ASSISTANCE ET MAINTENANCE"
+  h1="Assistance et maintenance informatique pour les TPE et PME de Seine-et-Marne"
+  lead="Le poste qui ne démarre plus, l'imprimante qui ne répond pas, la messagerie qui bloque un devis. Je règle le problème à distance ou sur site, puis j'entretiens votre parc pour que cela se reproduise moins souvent."
+  proof={['Prise en charge le jour même', 'Interlocuteur unique', 'Accès et documentation remis au client']}
+  audience={{
+    tag: 'POUR QUI',
+    title: 'Les entreprises sans service informatique',
+    lead: "De 1 à 30 postes, pas de technicien en interne, et souvent un dirigeant qui assure lui-même le support le soir. C'est précisément là que j'interviens.",
+    items: [
+      { b: 'CABINETS ET AGENCES', text: "Experts-comptables, avocats, architectes, agences immobilières : la messagerie et les dossiers partagés ne peuvent pas s'arrêter." },
+      { b: 'COMMERCES ET ATELIERS', text: "Caisse, imprimante d'étiquettes, poste d'accueil : lorsqu'un équipement tombe, l'activité s'arrête avec lui." },
+      { b: 'ÉQUIPES EN CROISSANCE', text: 'Chaque recrutement demande un poste prêt le premier jour, avec les bons accès, et un départ géré proprement.' },
+    ],
+  }}
+  cards={{
+    tag: 'PRESTATIONS',
+    title: 'Réparer rapidement, puis prévenir les pannes',
+    lead: "Le dépannage est indispensable, mais un poste qui tombe en panne trois fois par mois signale un défaut d'entretien. Je travaille donc sur les deux plans : l'urgence, puis le fond.",
+    items: [
+      { num: '01 · DÉPANNAGE', title: 'Dépannage à distance et sur site', text: "Postes, imprimantes, messagerie, réseau et logiciels métier. Je diagnostique avant de remplacer, et je règle à distance chaque fois que c'est possible.", items: ['Prise en main à distance sécurisée', 'Intervention sur site en Île-de-France', 'Windows, macOS et parcs mixtes'] },
+      { num: '02 · SUPPORT', title: 'Assistance aux utilisateurs', text: "Mot de passe oublié, fichier introuvable, logiciel qui se comporte de façon inhabituelle : vos collaborateurs s'adressent directement à la personne qui intervient.", items: ['Interlocuteur unique', "Pas de file d'attente", 'Compte rendu après chaque intervention'] },
+      { num: '03 · ENTRETIEN', title: 'Maintenance préventive', text: 'Mises à jour planifiées hors de vos horaires, surveillance des disques et des alertes, remplacement du matériel avant la panne.', items: ['Mises à jour et correctifs', 'Supervision du parc', 'Inventaire tenu à jour'] },
+      { num: '04 · SÉCURITÉ', title: 'Sauvegardes et sécurité', text: 'Des sauvegardes vérifiées et testées, une authentification renforcée sur les comptes, une protection adaptée à la taille de votre structure.', items: ['Sauvegardes testées', 'Authentification multifacteur', 'Antivirus et pare-feu'] },
+      { num: '05 · MATÉRIEL', title: 'Installation et renouvellement', text: "Choix, commande, installation et transfert des données. Un poste prêt le jour de l'arrivée d'un collaborateur, l'ancien matériel recyclé.", items: ["Conseil d'achat indépendant", 'Préparation des postes', 'Transfert des données'] },
+      { num: '06 · ACCÈS', title: 'Arrivées et départs', text: 'Création et suppression des comptes, récupération des données, restitution du matériel. Aucun accès ne reste ouvert après un départ.', items: ['Comptes Microsoft 365 et Google Workspace', 'Droits sur les dossiers partagés', 'Gestionnaire de mots de passe'] },
+    ],
+  }}
+  steps={{
+    tag: 'DÉROULÉ',
+    title: 'Ce qui se passe lorsque vous me sollicitez',
+    lead: "Pas de ticket anonyme ni de file d'attente : la personne qui vous répond est celle qui intervient.",
+    items: [
+      { b: '01 · À DISTANCE', text: 'Vous ouvrez un lien, je vois votre écran et nous réglons le problème ensemble. La majorité des incidents se résolvent ainsi.' },
+      { b: '02 · SUR SITE', text: 'Matériel à remplacer, réseau à reprendre ou problème invisible à distance : je me déplace dans votre entreprise.' },
+      { b: '03 · COMPTE RENDU', text: "Ce qui s'est passé, ce qui a été fait et ce qui pourrait se reproduire, en quelques lignes claires." },
+    ],
+  }}
+  assurance={{
+    tag: 'MODALITÉS',
+    title: 'Deux façons de travailler ensemble',
+    lead: "Une intervention ponctuelle lorsqu'un problème survient, ou un contrat de maintenance pour qu'ils surviennent moins souvent. Dans les deux cas, un devis gratuit et ferme, établi après l'audit offert.",
+    items: [
+      { b: 'INTERVENTION PONCTUELLE', text: 'Un dépannage, une installation ou un audit, à distance ou sur site. Le montant est annoncé avant de commencer.' },
+      { b: 'CONTRAT DE MAINTENANCE', text: 'Assistance à distance, mises à jour, supervision et sauvegardes vérifiées, avec des déplacements prévus au contrat. Sans engagement de durée.' },
+    ],
+  }}
+  links={[
+    { text: 'Votre messagerie ou votre serveur arrive en fin de vie ?', label: 'Migration et infrastructure', href: '/migration-infrastructure/' },
+    { text: 'Votre équipe refait les mêmes saisies chaque semaine ?', label: 'Automatisation', href: '/automatisation/' },
+  ]}
+  faq={[
+    ['Intervenez-vous en dehors des horaires de bureau ?', "À distance, oui, pour les urgences qui bloquent l'activité. Sur site, les interventions ont lieu aux horaires de bureau, sauf accord préalable, par exemple pour un commerce ouvert le samedi."],
+    ["J'ai déjà un prestataire. Comment se passe la reprise ?", 'Je récupère les accès et la documentation, je réalise un état des lieux et je reprends la suite sans interruption de service. La transition se fait en général en une semaine.'],
+    ['Travaillez-vous avec les Mac ?', "Oui, ainsi qu'avec les parcs mixtes. Il est fréquent qu'une direction travaille sur Mac et le reste de l'équipe sur Windows : cela ne pose aucune difficulté."],
+    ['Comment sont établis les tarifs ?', "Chaque prestation fait l'objet d'un devis gratuit, établi après un audit offert de 30 minutes. Le montant annoncé est ferme, sans frais cachés."],
+    ['Que se passe-t-il si vous êtes indisponible ?', "L'ensemble des interventions est documenté et vos accès vous appartiennent. Je préviens de mes absences à l'avance, et la continuité de service est prévue dans le contrat de maintenance."],
+    ['Quelle zone couvrez-vous ?', "J'interviens sur site en Seine-et-Marne, dans le Val-de-Marne, en Seine-Saint-Denis et à Paris. L'assistance à distance est disponible partout."],
+  ]}
+/>
