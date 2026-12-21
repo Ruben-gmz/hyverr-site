@@ -1,0 +1,70 @@
+---
+/** Outils internes et développement — page de service (gabarit ServiceLayout). */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/outils-internes/"
+  title="Outils internes sur mesure pour TPE et PME · hyverr"
+  description="Applications métier, tableaux de bord et intégrations sur mesure pour remplacer les tableurs qui atteignent leurs limites. TPE et PME d'Île-de-France."
+  name="Outils internes sur mesure"
+  serviceType="Développement de logiciels sur mesure"
+  tag="OUTILS INTERNES ET DÉVELOPPEMENT"
+  h1="Des outils internes sur mesure, quand le tableur ne suffit plus"
+  lead="Lorsque le fichier Excel partagé devient le cœur de votre activité, il devient aussi son point faible. Je conçois des applications simples, adaptées à vos processus et à vos utilisateurs, que vous gardez en pleine propriété."
+  proof={['Code source remis au client', 'Hébergement en France ou en Europe', 'Formation des utilisateurs incluse']}
+  scenes={{
+    tag: 'CONSTAT',
+    title: 'Vous vous reconnaissez ?',
+    items: [
+      'Le fichier Excel partagé se bloque dès que deux personnes travaillent dessus.',
+      'Personne ne sait quelle version du planning ou du suivi de chantier est la bonne.',
+      "Une formule cassée par erreur fausse les chiffres pendant des semaines sans que personne ne s'en aperçoive.",
+      'Les informations d\'un client sont réparties entre la messagerie, un tableur et un logiciel métier.',
+      'Le logiciel du marché couvre 70 % du besoin, et le reste se fait à la main.',
+    ],
+    after: "Ces bricolages ont rendu service. Ils atteignent simplement leurs limites lorsque l'activité grandit.",
+  }}
+  cards={{
+    tag: 'CE QUE JE DÉVELOPPE',
+    title: 'Des applications à la taille de votre entreprise',
+    lead: 'Pas de projet de plusieurs mois ni de cahier des charges de cent pages : des outils ciblés, livrés par étapes et utilisés dès les premières semaines.',
+    items: [
+      { num: '01 · APPLICATIONS', title: 'Applications métier', text: 'Suivi de chantiers, de dossiers, de commandes ou d\'interventions : une application web accessible depuis un ordinateur ou un téléphone, avec les droits adaptés à chaque utilisateur.', items: ['Saisie depuis le terrain', 'Droits par utilisateur', 'Historique des modifications'] },
+      { num: '02 · PILOTAGE', title: 'Tableaux de bord', text: 'Les indicateurs qui comptent pour vous, alimentés automatiquement depuis vos logiciels, consultables à tout moment sans ressaisie.', items: ['Chiffre d\'affaires et marges', 'Activité et délais', 'Alertes personnalisées'] },
+      { num: '03 · INTÉGRATIONS', title: 'Connexions entre logiciels', text: 'Votre logiciel métier, votre comptabilité et votre messagerie échangent leurs données automatiquement, par API ou par import programmé.', items: ['Intégrations par API', 'Synchronisation des données', 'Fin des doubles saisies'] },
+      { num: '04 · PORTAILS', title: 'Espaces clients et formulaires', text: 'Un espace où vos clients déposent leurs documents, suivent leur dossier ou formulent une demande, relié directement à vos outils internes.', items: ['Dépôt de documents', 'Suivi de dossier', 'Formulaires intelligents'] },
+    ],
+  }}
+  steps={{
+    tag: 'MÉTHODE',
+    title: 'Comment se déroule un projet',
+    items: [
+      { b: '01 · AUDIT OFFERT', text: "30 minutes pour comprendre le besoin, les utilisateurs et les données existantes. Je vous dis si un logiciel du marché suffit." },
+      { b: '02 · MAQUETTE', text: "Une maquette cliquable des écrans principaux, validée avec vous avant d'écrire la moindre ligne de code." },
+      { b: '03 · DÉVELOPPEMENT', text: 'Une première version utilisable en quelques semaines, puis des améliorations par étapes, au rythme de vos retours.' },
+      { b: '04 · MISE EN SERVICE', text: 'Reprise de vos données, formation des utilisateurs, documentation, puis maintenance et évolutions si vous le souhaitez.' },
+    ],
+  }}
+  assurance={{
+    tag: 'ENGAGEMENTS',
+    title: 'Un outil qui vous appartient',
+    items: [
+      { b: 'PROPRIÉTÉ', text: 'Le code source, les données et les accès vous sont remis. Aucun abonnement imposé pour continuer à utiliser votre outil.' },
+      { b: 'HÉBERGEMENT', text: 'Sur votre infrastructure ou chez un hébergeur français ou européen, avec des sauvegardes vérifiées.' },
+      { b: 'CONTINUITÉ', text: 'Une documentation complète qui permet à tout développeur de reprendre le projet si nécessaire.' },
+    ],
+  }}
+  links={[
+    { text: 'Votre besoin se limite à relier des logiciels existants ?', label: 'Automatisation', href: '/automatisation/' },
+    { text: 'Vos données doivent d\'abord être migrées vers un nouvel environnement ?', label: 'Migration et infrastructure', href: '/migration-infrastructure/' },
+  ]}
+  faq={[
+    ['Pourquoi ne pas utiliser un logiciel du marché ?', "C'est souvent la bonne réponse, et je vous le dis lors de l'audit. Le sur-mesure se justifie lorsque votre façon de travailler est un avantage que les logiciels standards ne permettent pas de conserver."],
+    ['Combien de temps faut-il pour obtenir un premier outil ?', 'Une première version utilisable est en général livrée en quelques semaines, puis enrichie par étapes. Le planning précis figure dans le devis.'],
+    ['Que se passe-t-il pour mes données Excel actuelles ?', 'Elles sont reprises dans le nouvel outil lors de la mise en service. Vous pouvez continuer à exporter vos données vers Excel à tout moment.'],
+    ['Mon outil sera-t-il accessible sur téléphone ?', 'Oui. Les applications sont conçues pour fonctionner sur ordinateur, tablette et téléphone, notamment pour la saisie depuis le terrain.'],
+    ['Qui assure la maintenance après la livraison ?', 'Je peux assurer la maintenance, les mises à jour de sécurité et les évolutions. La documentation remise permet aussi de confier le projet à un autre prestataire.'],
+    ['Comment sont établis les tarifs ?', 'Chaque projet est chiffré au forfait après la maquette, avec un montant ferme par étape. Vous gardez la maîtrise du budget à chaque palier.'],
+  ]}
+/>
