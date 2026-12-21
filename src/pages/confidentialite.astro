@@ -1,0 +1,46 @@
+---
+/** Politique de confidentialité (RGPD) pour le formulaire de contact. */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { site } from '../data/site';
+---
+
+<SiteLayout title="Politique de confidentialité · hyverr" description="Utilisation des données transmises via le formulaire de contact de hyverr.fr.">
+  <main id="contenu" class="legal">
+    <span class="tag">DONNÉES PERSONNELLES</span>
+    <h1>Politique de confidentialité</h1>
+
+    <h2>Responsable du traitement</h2>
+    <p>hyverr, entreprise individuelle. Contact : <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+    <h2>Données collectées</h2>
+    <p>
+      Via le formulaire de contact : nom, entreprise, adresse e-mail, téléphone (facultatif), taille
+      de l'équipe, délai souhaité et description du besoin. Aucune donnée n'est collectée à votre insu.
+    </p>
+
+    <h2>Finalité et base légale</h2>
+    <p>
+      Ces informations servent uniquement à répondre à votre demande et, le cas échéant, à établir
+      un devis. Le traitement repose sur votre consentement, recueilli par la case à cocher du formulaire.
+    </p>
+
+    <h2>Durée de conservation</h2>
+    <p>Les demandes sans suite sont supprimées au plus tard trois ans après le dernier contact.</p>
+
+    <h2>Destinataires</h2>
+    <p>
+      Les données ne sont ni vendues ni cédées. Elles transitent par l'hébergeur du site (o2switch, France)
+      et sont reçues dans la messagerie professionnelle de hyverr.
+    </p>
+
+    <h2>Cookies et mesure d'audience</h2>
+    <p>Le site n'utilise aucun cookie publicitaire ni outil de suivi. Les polices sont hébergées sur le site lui-même.</p>
+
+    <h2>Vos droits</h2>
+    <p>
+      Vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de limitation.
+      Pour l'exercer, écrivez à <a href={`mailto:${site.email}`}>{site.email}</a>. Vous pouvez également
+      adresser une réclamation à la <a href="https://www.cnil.fr" rel="noopener">CNIL</a>.
+    </p>
+  </main>
+</SiteLayout>

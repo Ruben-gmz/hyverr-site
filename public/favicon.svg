@@ -1,10 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="hyverr">
-  <!-- Favicon hyverr : le double « rr » du wordmark, glacier sur night. -->
-  <rect width="64" height="64" rx="14" fill="#12162B"/>
-  <g fill="none" stroke="#8FD8E8" stroke-width="6" stroke-linecap="round">
-    <path d="M17 20v25"/>
-    <path d="M17 31a8 8 0 0 1 8-8"/>
-    <path d="M38 20v25"/>
-    <path d="M38 31a8 8 0 0 1 8-8"/>
-  </g>
+  <!-- Favicon hyverr : le « + » du logo, blanc sur bleu électrique. -->
+  <rect width="64" height="64" rx="14" fill="#2C4CFD"/>
+  <path fill="#fff" d="M28 14h8v14h14v8H36v14h-8V36H14v-8h14z"/>
 </svg>

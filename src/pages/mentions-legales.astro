@@ -1,0 +1,42 @@
+---
+/**
+ * Mentions légales (LCEN, art. 6). Les champs « À compléter » doivent être
+ * renseignés avant la mise en ligne.
+ */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { site } from '../data/site';
+---
+
+<SiteLayout title="Mentions légales · hyverr" description="Mentions légales du site hyverr.fr : éditeur, hébergeur et propriété intellectuelle.">
+  <main id="contenu" class="legal">
+    <span class="tag">INFORMATIONS LÉGALES</span>
+    <h1>Mentions légales</h1>
+
+    <h2>Éditeur du site</h2>
+    <p>
+      hyverr, entreprise individuelle exploitée par <span class="todo">[À COMPLÉTER : prénom et nom]</span>.<br />
+      SIREN : <span class="todo">[À COMPLÉTER]</span><br />
+      Siège : <span class="todo">[À COMPLÉTER : adresse de domiciliation]</span><br />
+      TVA : <span class="todo">[À COMPLÉTER : numéro de TVA, ou « TVA non applicable, art. 293 B du CGI »]</span><br />
+      Contact : <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+    <p>Directeur de la publication : <span class="todo">[À COMPLÉTER : prénom et nom]</span>.</p>
+
+    <h2>Hébergeur</h2>
+    <p>
+      o2switch, SAS<br />
+      222-224 boulevard Gustave Flaubert, 63000 Clermont-Ferrand, France<br />
+      Site : <a href="https://www.o2switch.fr" rel="noopener">o2switch.fr</a>
+    </p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>
+      L'ensemble des contenus de ce site (textes, visuels, logo, code) est la propriété de hyverr,
+      sauf mention contraire. Toute reproduction sans autorisation préalable est interdite.
+      Les marques et logos d'éditeurs tiers cités restent la propriété de leurs titulaires.
+    </p>
+
+    <h2>Données personnelles</h2>
+    <p>Le traitement des informations transmises via le formulaire de contact est décrit dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+  </main>
+</SiteLayout>

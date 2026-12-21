@@ -1,321 +1,186 @@
 ---
 /**
- * Page d'accueil — portage à l'identique de la maquette v4.
- * L'accroche à deux étages (« Vous avez un projet » / « Vous avez besoin
- * d'aide maintenant ») arrive avec RUB-115.
+ * Page d'accueil — direction artistique « électrique » (déc. 2026).
+ * Le contenu dynamique (outils, règles, exemples, FAQ, tableau d'audit)
+ * est rendu par les scripts de src/scripts/home-*.js.
+ * L'ancienne accueil v4 (DA Night/Glacier) reste dans l'historique git (commit e59b2fc).
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import FluidBackground from '../components/FluidBackground.astro';
-import FloatingShapes from '../components/FloatingShapes.astro';
-import ContactForm from '../components/ContactForm.astro';
-import Button from '../components/ui/Button.astro';
-import Eyebrow from '../components/ui/Eyebrow.astro';
-import Icon from '../components/ui/Icon.astro';
-import PriceCard from '../components/ui/PriceCard.astro';
-import Reveal from '../components/ui/Reveal.astro';
-import SectionHead from '../components/ui/SectionHead.astro';
-import ServiceCard from '../components/ui/ServiceCard.astro';
-import StackRow from '../components/ui/StackRow.astro';
-import Steps from '../components/ui/Steps.astro';
-import Pill from '../components/ui/Pill.astro';
-import { site } from '../data/site';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { F } from '../data/faq.js';
 
-const proofs = [
-  { icon: 'user' as const, text: "Vous m'avez au téléphone, pas un ticket" },
-  { icon: 'clock' as const, text: 'Réponse le jour même, intervention sous 48 h' },
-  { icon: 'devis' as const, text: 'Le prix est annoncé avant, jamais après' },
-];
-
-const etapes = [
-  {
-    label: 'Étape 1',
-    title: 'Vingt minutes au téléphone.',
-    text: 'Vous me racontez, je pose trois questions. Ça suffit pour savoir si je peux vous aider.',
-  },
-  {
-    label: 'Étape 2',
-    title: 'Une demi-journée chez vous, offerte.',
-    text: "Je regarde ce qui tourne, ce qui dort et ce qui risque. Vous repartez avec un état des lieux écrit, même si on s'arrête là.",
-  },
-  {
-    label: 'Étape 3',
-    title: 'Une proposition sur une page.',
-    text: 'Ce que je fais, dans quel ordre, pour combien. Les options sont expliquées, pas imposées.',
-  },
-  {
-    label: 'Étape 4',
-    title: 'Je mets en place, je reste joignable.',
-    text: 'Vous recevez la documentation et tous les accès. Et mon numéro ne change pas.',
-  },
-];
-
-// Liste à confirmer par Ruben avant mise en ligne (RUB-121).
-const stack = [
-  {
-    title: 'Postes et bureautique',
-    text: 'Ce que votre équipe utilise chaque jour.',
-    tools: ['Windows 11', 'macOS', 'Microsoft 365', 'Google Workspace', 'Intune'],
-  },
-  {
-    title: 'Réseau et infrastructure',
-    text: "Ce qui fait tourner l'entreprise sans qu'on le voie.",
-    tools: ['Ubiquiti', 'pfSense', 'Proxmox', 'Windows Server', 'Linux Debian', 'Docker'],
-  },
-  {
-    title: 'Sauvegarde et sécurité',
-    text: 'Ce qui vous permet de dormir.',
-    tools: ['Synology', 'Veeam', 'Bitwarden', 'MFA', 'EDR', 'Cloudflare'],
-  },
-  {
-    title: 'Automatisation et IA',
-    text: 'Ce qui fait le travail répétitif à votre place.',
-    tools: ['n8n', 'Make', 'Python', 'API Claude', 'API OpenAI', 'Power Automate'],
-  },
-  {
-    title: 'Web et hébergement',
-    text: 'Votre site et vos services en ligne, chez un hébergeur français.',
-    tools: ['OVHcloud', 'Scaleway', 'Astro', 'WordPress', { label: 'Next.js', dim: true }],
-  },
-];
-
-const engagements = [
-  {
-    n: 'Réponse',
-    title: 'Je réponds moi-même.',
-    text: "Pas de standard, pas de sous-traitant. La personne qui décroche est celle qui intervient.",
-  },
-  {
-    n: 'Prix',
-    title: "J'explique avant de facturer.",
-    text: "Ce que je fais, pourquoi, et combien. Si vous ne comprenez pas, c'est à moi de mieux expliquer.",
-  },
-  {
-    n: 'Accès',
-    title: 'Je rends les clés en partant.',
-    text: "Accès limités au nécessaire pendant l'intervention, restitués après. Vos données restent chez vous.",
-  },
-  {
-    n: 'Outils',
-    title: 'Je ne vends que ce que vous utiliserez.',
-    text: 'Je choisis selon votre besoin et votre budget. Je ne touche aucune commission sur les logiciels que je recommande.',
-  },
-];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: F.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
 ---
 
-<BaseLayout>
-  <section class="hero dark" data-parallax>
-    <FluidBackground intensity={1} />
-    <FloatingShapes />
-    <div class="wrap">
-      <Reveal as="p" class="eyebrow">
-        Prestataire informatique · Seine-et-Marne et Est parisien
-      </Reveal>
-      <Reveal as="h1" delay={0.1}>
-        <span class="accent">Quand ça bloque, vous m'appelez.</span><br />Pas un standard.
-      </Reveal>
-      <Reveal as="p" class="lede" delay={0.25}>
-        Je m'occupe de l'informatique des petites entreprises de Seine-et-Marne et de l'Est
-        parisien pour qu'elle ne soit plus un sujet. Vous m'appelez, je règle, vous continuez à
-        travailler.
-      </Reveal>
-      <Reveal class="actions" delay={0.4}>
-        <Button href="/contact/" variant="primary" arrow>Me raconter ce qui coince</Button>
-        <Button href="/methode/" variant="ghost">Voir comment ça se passe</Button>
-      </Reveal>
-      <Reveal class="proofs" delay={0.6}>
-        {proofs.map((proof) => <span><Icon name={proof.icon} />{proof.text}</span>)}
-      </Reveal>
+<SiteLayout jsonLd={[faqLd]}>
+<main id="contenu">
+
+<section class="hero" id="top">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="wrap" style="border:0;width:100%"><div class="pad">
+    <a class="pill" href="#diagnostic"><b>OFFERT</b> Audit de 30 minutes de votre système d'information →</a>
+    <h1>Je conçois vos outils métier.<br>J'assure la continuité de votre informatique.</h1>
+    <p class="lead">Automatisation des processus, développement d'outils internes, migrations et infogérance. Un interlocuteur unique en Île-de-France, responsable de vos solutions de leur conception à leur maintenance.</p>
+    <form class="ask" id="ask" autocomplete="off"><label for="askIn" class="sr">Décrivez votre besoin</label><span class="ai" aria-hidden="true"></span><input id="askIn" name="besoin" placeholder="Décrivez votre besoin en une phrase…" maxlength="280"><button class="btn p" type="submit">Envoyer <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></button></form>
+    <div class="askx"><span>Exemples :</span><button type="button">Automatiser la saisie de nos factures fournisseurs</button><button type="button">Nos sauvegardes ne sont jamais testées</button><button type="button">Migrer notre messagerie vers Microsoft 365</button></div>
+    <div class="proof"><span>Prise en charge le jour même</span><span>Tarification ferme et transparente</span><span>Propriété intégrale de vos données et outils</span></div>
+  </div></div>
+</section>
+
+<div class="fade" aria-hidden="true"></div>
+<div class="wrap"><div class="gut" style="border-color:#ffffff1f"></div>
+<section class="pad two about" id="apropos">
+  <div class="rv">
+    <span class="tag">APPROCHE</span>
+    <h2>Une informatique alignée sur les enjeux de votre entreprise</h2>
+    <p class="lead" style="margin-top:22px">Les TPE et PME font souvent appel à plusieurs prestataires sans coordination : l'un pour le support, l'autre pour les outils métier. Il en résulte des ressaisies manuelles, des sauvegardes non vérifiées et des accès dispersés.</p>
+    <p class="lead">hyverr réunit ces deux expertises. Je conçois les solutions qui optimisent votre activité, j'en assure l'hébergement et la maintenance, et je reste votre interlocuteur unique pour le support au quotidien.</p>
+    <div class="trio"><div><b>CONSTRUIRE</b>Automatiser les processus répétitifs et développer les outils adaptés à votre activité.</div><div><b>FAIRE TOURNER</b>Support, mises à jour, sauvegardes et sécurité de votre parc.</div><div><b>TRANSMETTRE</b>Documentation complète, accès et code source remis au client.</div></div>
+  </div>
+  <div class="stack rv">
+    <canvas class="globe" id="globe" aria-hidden="true"></canvas>
+    <div class="card fr live" id="tkt">
+      <div class="ch"><span><span class="dot"></span>Intervention en cours</span><small id="tkId">TICKET-0412</small></div>
+      <div class="pn"><p class="tkt" id="tkT">Conformité des postes Intune</p><ul class="steps" id="tkS">
+        <li>Demande reçue <span class="st">ok</span><small>e-mail · direction · 09:12</small></li>
+        <li>Diagnostic Intune <span class="st">ok</span><small>12 postes non conformes · 09:20</small></li>
+        <li class="run">Conformité corrigée <span class="st r">en cours</span><small>stratégie BitLocker · Windows 11</small></li>
+        <li class="wait">Rapport transmis<small>parc conforme · estimé 10:05</small></li>
+      </ul></div>
     </div>
-  </section>
+    <div class="card fr journal">
+      <div class="ch"><span>Journal de la semaine</span><small style="font-family:var(--sans);font-size:13px">tous les sites</small></div>
+      <div class="pn"><ul id="log"></ul></div>
+    </div>
+  </div>
+</section>
+<div class="gut"></div>
 
-  <section class="light" id="services">
-    <div class="wrap">
-      <SectionHead eyebrow="Ce que je règle pour vous" title="Trois phrases que j'entends chaque semaine.">
-        Derrière chacune, je sais exactement quoi faire. Et je vous l'explique en français, pas en
-        informatique.
-      </SectionHead>
-      <div class="services">
-        <ServiceCard
-          tag="Au quotidien"
-          icon="outil"
-          title="« Le PC de l'accueil ne démarre plus. »"
-          items={[
-            'Dépannage sur site et à distance',
-            'Entretien des postes, de la messagerie et du réseau',
-            'Installation et remplacement du matériel',
-          ]}
-        >
-          Je viens, ou je prends la main à distance, selon l'urgence. Et entre deux pannes,
-          j'entretiens vos postes pour qu'il y en ait moins.
-          <p slot="detail">
-            Prise en main à distance sécurisée, supervision des postes avec alertes (disque, mises à
-            jour, antivirus), maintenance planifiée hors de vos heures d'ouverture. Parc Windows 11
-            et macOS, messagerie <code>Microsoft 365</code> ou <code>Google Workspace</code>,
-            réseau <code>Ubiquiti</code>.
-          </p>
-        </ServiceCard>
+<section id="offre">
+  <div class="pad plat">
+    <div class="rv"><span class="tag">OFFRE</span><h2>Deux expertises, un interlocuteur unique, de l'étude à la maintenance</h2><p class="lead" style="margin-top:22px">Chaque projet suit une méthodologie planifiée, de l'audit à la mise en service. L'accompagnement assure ensuite la continuité et la sécurité de votre environnement.</p></div>
+    <div class="card chart rv">
+      <div class="ch" style="margin:0"><span>Heures rendues à l'équipe</span><div class="seg" role="group" aria-label="Période"><button aria-pressed="false" data-p="0">Semaine</button><button aria-pressed="true" data-p="1">Mois</button><button aria-pressed="false" data-p="2">Année</button></div></div>
+      <div class="bign" id="hrs">63 h</div>
+      <div class="leg"><span><i style="background:var(--blue)"></i>Tâches automatisées</span><span><i style="background:#3a3d47"></i>Encore manuelles</span></div>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+  <div class="offer">
+    <div class="rv"><div class="num">01 · PROJET</div><h3>Automatisation</h3><p>Ressaisies, relances manuelles, transferts de données entre logiciels : j'automatise les tâches à faible valeur ajoutée pour libérer du temps à vos équipes.</p><ul><li>Relances et confirmations automatiques</li><li>Synchronisation entre logiciels</li><li>Traitement de documents assisté par IA</li></ul></div>
+    <div class="rv"><div class="num">02 · PROJET</div><h3>Outils internes et développement</h3><p>Lorsque les tableurs atteignent leurs limites, je développe des applications sur mesure, adaptées à vos processus et à vos utilisateurs.</p><ul><li>Applications métier sur mesure</li><li>Tableaux de bord</li><li>Intégrations par API</li></ul></div>
+    <div class="rv"><div class="num">03 · PROJET</div><h3>Migration et infrastructure</h3><p>Migration de messagerie, déménagement, renouvellement d'infrastructure : chaque opération est planifiée pour garantir l'intégrité des données et la continuité d'activité.</p><ul><li>Microsoft 365 et Google Workspace</li><li>Réseau, Wi-Fi, pare-feu</li><li>Serveurs et virtualisation</li></ul></div>
+    <div class="rv"><div class="num">04 · SOCLE</div><h3>Assistance et maintenance</h3><p>Support assuré en direct, à distance ou sur site, avec un suivi préventif qui garantit la pérennité de votre service.</p><ul><li>Dépannage et support utilisateurs</li><li>Mises à jour et supervision</li><li>Sauvegardes testées, MFA, antivirus</li></ul></div>
+  </div>
+</section>
+<div class="gut"></div>
 
-        <ServiceCard
-          tag="Sécurité"
-          icon="bouclier"
-          title="« Si je perds le serveur, je perds tout. »"
-          delay={0.1}
-          items={[
-            'Sauvegardes testées chaque mois',
-            'Protection des postes et des accès',
-            "Sensibilisation de l'équipe, une heure suffit",
-          ]}
-        >
-          Vos fichiers sont sauvegardés ailleurs, et je vérifie qu'ils se restaurent vraiment. Vos
-          comptes sont protégés. Votre équipe sait reconnaître un mail piégé.
-          <p slot="detail">
-            Sauvegarde 3-2-1 : une copie locale sur <code>NAS Synology</code>, une copie hors site
-            chiffrée, test de restauration mensuel documenté. <code>MFA</code> sur tous les comptes,
-            gestionnaire de mots de passe <code>Bitwarden</code>, protection des postes
-            par <code>EDR</code>, filtrage des mails entrants.
-          </p>
-        </ServiceCard>
+<section class="pad" id="diagnostic">
+  <div class="center rv"><span class="tag">DIAGNOSTIC</span><h2>Un état des lieux priorisé de votre système d'information</h2><p class="lead">L'audit offert aboutit à un rapport structuré : points conformes, axes d'amélioration et risques identifiés, accompagné d'une feuille de route chiffrée sous 48 h.</p></div>
+  <div class="card app rv">
+    <aside class="side">
+      <div class="who"><i>C</i><div>Cabinet Exemple<small>8 postes · 2 sites</small></div></div>
+      <nav class="snav" role="tablist" aria-label="Rapport d'audit">
+        <button role="tab" data-p="ov" class="on" aria-selected="true">Vue d'ensemble</button><button role="tab" data-p="au">Automatisations</button><button role="tab" data-p="sv">Sauvegardes <em>1</em></button><button role="tab" data-p="co">Comptes <em>3</em></button><button role="tab" data-p="pr">Priorités</button><button role="tab" data-p="dc">Documentation</button>
+      </nav>
+    </aside>
+    <div class="main">
+      <div class="ch"><span style="font-size:17px" id="dTitle">Vue d'ensemble</span><small id="dSub">rapport du 21 déc.</small></div>
+      <div class="dprog"><i></i></div>
+      <div class="pn" id="dPanel" role="tabpanel" aria-live="polite"></div>
+      <p class="note">Exemple de rapport, données fictives.</p>
+    </div>
+  </div>
+</section>
+<div class="gut"></div>
 
-        <ServiceCard
-          tag="Automatisation"
-          icon="eclair"
-          title="« Je passe mes soirées à refaire les mêmes tableaux. »"
-          delay={0.2}
-          items={[
-            'Devis et relances générés seuls',
-            'Vos logiciels qui se parlent enfin',
-            'Un tableau de bord à jour sans ressaisie',
-          ]}
-        >
-          Je fais faire ce travail par vos outils, ou par un outil que je vous construis. Ce qui se
-          répète peut se faire sans vous.
-          <p slot="detail">
-            Automatisations construites avec <code>n8n</code> ou <code>Make</code>, scripts <code>Python</code> quand il faut aller
-            plus loin, connexion à vos outils par API (facturation, CRM, messagerie). IA via les API <code>Claude</code> et <code>OpenAI</code>, hébergée en
-            Europe, sans que vos données servent à entraîner quoi que ce soit.
-          </p>
-        </ServiceCard>
+<section class="pad" id="outils">
+  <div class="center rv"><span class="tag">OUTILS</span><h2>Une expertise sur les solutions du marché</h2><p class="lead">Des solutions reconnues, sélectionnées selon votre environnement et votre budget, en toute indépendance vis-à-vis des éditeurs.</p></div>
+  <div class="filters" role="group" aria-label="Filtrer les outils" id="filt"></div>
+  <div class="tools" id="tools"></div>
+</section>
+<div class="gut"></div>
+
+<section id="regles">
+  <div class="pad center rv"><span class="tag">MES RÈGLES</span><h2>Des règles claires, écrites avant d'intervenir</h2><p class="lead">Le périmètre de chaque intervention est défini en amont : actions autonomes, actions soumises à validation et éléments hors périmètre.</p></div>
+  <div class="rules">
+    <ol id="rl"></ol>
+    <div class="card code rv">
+      <div class="ch"><span style="font-family:var(--mono);font-size:12px">cahier-des-charges.yaml</span><button id="copy">Copier</button></div>
+      <pre id="yaml"></pre>
+    </div>
+  </div>
+</section>
+<div class="gut"></div>
+
+<section id="exemples">
+  <div class="pad center rv" style="padding-bottom:0"><span class="tag">EXEMPLES</span><h2>Les gains de productivité, service par service</h2><p class="lead">Quel que soit votre secteur, certaines tâches se répètent. Sélectionnez un service pour découvrir ce qui peut être automatisé.</p></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="case" id="case"></div>
+</section>
+<div class="gut"></div>
+
+<section id="tarifs">
+  <div class="pad ph">
+    <div class="rv"><span class="tag">DEVIS</span><h2>Décrivez votre besoin,<br>recevez un devis sans coût caché</h2></div>
+    <div class="rv"><p class="lead" style="font-size:15px;margin-bottom:18px">Chaque entreprise dispose d'un environnement et de priorités propres. Le chiffrage est établi après analyse de votre besoin, et le montant annoncé est ferme.</p>
+      <div class="terms"><div><span>AUDIT</span><span>offert · 30 min</span></div><div><span>DEVIS</span><span>gratuit · sous 48 h</span></div><div><span>PRIX</span><span>100 % adapté à votre besoin</span></div><div><span>FRAIS CACHÉS</span><span>aucun</span></div></div></div>
+  </div>
+  <div class="cform" id="contact">
+    <form class="cf" name="contact" method="post" action="/contact.php">
+      <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <fieldset class="need"><legend>Objet de la demande</legend>
+        <label><input type="radio" name="objet" value="Intervention ponctuelle" checked><span>Intervention ponctuelle</span></label>
+        <label><input type="radio" name="objet" value="Accompagnement"><span>Accompagnement</span></label>
+        <label><input type="radio" name="objet" value="Projet d'automatisation"><span>Projet d'automatisation</span></label>
+        <label><input type="radio" name="objet" value="Audit offert"><span>Audit offert</span></label>
+      </fieldset>
+      <div class="row2">
+        <label class="fld"><span>Nom et prénom *</span><input name="nom" required autocomplete="name"></label>
+        <label class="fld"><span>Entreprise *</span><input name="entreprise" required autocomplete="organization"></label>
+        <label class="fld"><span>Adresse e-mail *</span><input type="email" name="email" required autocomplete="email"></label>
+        <label class="fld"><span>Téléphone</span><input type="tel" name="telephone" autocomplete="tel"></label>
+        <label class="fld"><span>Taille de l'équipe</span><select name="effectif"><option>1 à 5 personnes</option><option>6 à 20 personnes</option><option>21 à 50 personnes</option><option>Plus de 50 personnes</option></select></label>
+        <label class="fld"><span>Délai souhaité</span><select name="delai"><option>Urgent</option><option>Sous un mois</option><option>Dans le trimestre</option><option>Pas de contrainte</option></select></label>
       </div>
-    </div>
-  </section>
+      <label class="fld"><span>Description du besoin *</span><textarea name="message" rows="5" required placeholder="Contexte, outils utilisés, difficulté rencontrée ou objectif visé."></textarea></label>
+      <label class="rgpd"><input type="checkbox" name="consentement" value="oui" required><span>J'accepte que les informations saisies soient utilisées pour traiter ma demande. Elles ne sont ni cédées ni utilisées à d'autres fins.</span></label>
+      <div class="send"><button class="btn p" type="submit">Envoyer la demande <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></button><small>Réponse sous 24 h ouvrées</small></div>
+      <div class="ok" role="status" hidden><b>Demande envoyée.</b> Vous recevrez une réponse sous 24 h ouvrées pour convenir d'un premier échange.</div>
+    </form>
+    <aside class="next">
+      <h3>Après votre demande</h3>
+      <ol>
+        <li><small>01 · SOUS 24 H</small><b>Prise de contact</b><span>Un premier retour pour clarifier le contexte et fixer un échange.</span></li>
+        <li><small>02 · 30 MIN</small><b>Audit offert</b><span>Analyse de votre environnement et de vos priorités, à distance ou sur site.</span></li>
+        <li><small>03 · SOUS 48 H</small><b>Proposition chiffrée</b><span>Un devis détaillé, au montant ferme, sans engagement de votre part.</span></li>
+      </ol>
+      <div class="direct"><small>CONTACT DIRECT</small><a href="mailto:contact@hyverr.fr">contact@hyverr.fr</a></div>
+    </aside>
+  </div>
+  <div class="foot"><span>Devis gratuit et sans engagement</span><span>Île-de-France · déplacements précisés dans le devis</span></div>
+</section>
+<div class="gut"></div>
 
-  <section class="dark" id="outils">
-    <div class="wrap">
-      <SectionHead eyebrow="Sous le capot" title="Des outils reconnus, choisis pour vous.">
-        Je ne vends pas de licence. Je sélectionne ce qui tient dans votre budget et dans votre
-        existant, et je vous explique pourquoi.
-      </SectionHead>
-      <Reveal class="stack">
-        {stack.map((row) => <StackRow title={row.title} text={row.text} tools={row.tools} />)}
-      </Reveal>
-      <Reveal as="p" class="stack-note">
-        Cette liste bouge. Un outil qui n'y figure pas n'est pas un problème : je travaille d'abord
-        avec ce que vous avez déjà.
-      </Reveal>
-    </div>
-  </section>
+<section class="faq" id="faq">
+  <div class="rv"><span class="tag">FAQ</span><h2>Questions,<br>réponses.</h2><p>Une question sans réponse ? Contactez-moi directement.</p><input class="search" id="q" type="search" placeholder="Rechercher une question" aria-label="Rechercher une question"><div class="count" id="cnt"></div></div>
+  <div id="fq"></div>
+</section>
+</div>
 
-  <section class="dark" id="methode">
-    <div class="wrap two">
-      <Reveal>
-        <Eyebrow>Comment ça se passe</Eyebrow>
-        <h2>Quatre étapes, et vous n'avez presque rien à faire.</h2>
-        <Steps steps={etapes} />
-      </Reveal>
-      <Reveal>
-        <Eyebrow>Tarifs</Eyebrow>
-        <h2>Vous savez ce que ça coûte avant que je commence.</h2>
-        <div class="prices">
-          <PriceCard
-            title="Intervention ponctuelle"
-            text="Un problème, une intervention, un prix donné avant."
-            price="dès 90 € la 1<sup>re</sup> heure"
-          />
-          <PriceCard
-            title="Maintenance mensuelle"
-            text="Entretien, mises à jour et assistance comprise. Sans engagement, vous arrêtez quand vous voulez."
-            price="dès 49 €/mois par poste"
-            featured
-          />
-          <PriceCard
-            title="Projet au forfait"
-            text="Réseau, migration, automatisation, outil sur mesure. Un prix fixe, pas un compteur."
-            price="cadrage offert"
-          />
-        </div>
-        <p class="note">
-          Ces montants sont des repères, confirmés après le diagnostic. Je ne facture jamais une
-          intervention que vous n'avez pas validée.
-        </p>
-      </Reveal>
-    </div>
-  </section>
+</main>
+</SiteLayout>
 
-  <section class="light" id="apropos">
-    <div class="wrap about">
-      <Reveal class="photo">Photo réelle<br />(vous, en intervention chez un client)</Reveal>
-      <Reveal>
-        <Eyebrow>Qui je suis</Eyebrow>
-        <h2>[Prénom], fondateur de hyverr.</h2>
-        <p>
-          J'ai passé [X] années en infrastructure et en développement, souvent chez des prestataires
-          qui facturaient des services que leurs clients ne comprenaient pas. Les petites entreprises
-          étaient les moins bien servies : trop petites pour compter, trop occupées pour se plaindre.
-        </p>
-        <p>
-          J'ai créé hyverr pour faire l'inverse. Je travaille seul, en direct, avec un nombre de
-          clients que je peux vraiment suivre. Vous avez mon numéro, pas un ticket.
-        </p>
-        <p class="quote">
-          Je ne suis pas une entreprise de services informatiques. Je suis la personne qui s'occupe
-          de la vôtre.
-        </p>
-        <div class="facts">
-          <div><strong>[X] ans</strong><span>en infrastructure et développement</span></div>
-          <div><strong>[Certif.]</strong><span>Microsoft, Cisco, SecNumacadémie…</span></div>
-          <div><strong>100 %</strong><span>des interventions documentées</span></div>
-        </div>
-        <div class="tags">
-          <Pill icon="localisation">Seine-et-Marne et Est parisien</Pill>
-          <Pill icon="ecran">À distance partout en France</Pill>
-          <Pill icon="cadenas">Confidentialité, accord signé si vous le souhaitez</Pill>
-        </div>
-      </Reveal>
-    </div>
-  </section>
-
-  <section class="dark">
-    <div class="wrap">
-      <SectionHead eyebrow="Mes engagements" title="Quatre règles que je m'impose." />
-      <div class="engage">
-        {
-          engagements.map((item, index) => (
-            <Reveal delay={index * 0.08}>
-              <div class="n">{item.n}</div>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </Reveal>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="light" id="contact">
-    <div class="wrap contact">
-      <Reveal>
-        <Eyebrow>Contact</Eyebrow>
-        <h2>Dites-moi ce qui coince.</h2>
-        <p class="lede">
-          Pas besoin de tout expliquer. Vingt minutes au téléphone, sans engagement, et vous saurez
-          si je peux vous aider.
-        </p>
-        <p class="direct">
-          <a href={site.phoneHref}>{site.phone}</a>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
-      </Reveal>
-      <ContactForm />
-    </div>
-  </section>
-</BaseLayout>
+<script>
+  import '../scripts/home-main.js';
+  import '../scripts/home-dashboard.js';
+  import '../scripts/home-extras.js';
+  import '../scripts/contact.js';
+</script>

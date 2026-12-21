@@ -18,6 +18,16 @@ export const site = {
   siren: '107 541 039',
 
   zone: 'Seine-et-Marne · Est parisien',
+
+  /** Zones desservies, reprises dans les données structurées. */
+  areaServed: ['Île-de-France', 'Paris', 'Seine-et-Marne', 'Val-de-Marne', 'Seine-Saint-Denis'],
+} as const;
+
+/** Métadonnées par défaut de la nouvelle direction artistique (déc. 2026). */
+export const seo = {
+  title: 'hyverr · Automatisation, outils métier et infogérance pour TPE et PME en Île-de-France',
+  description:
+    "Automatisation des processus, agents IA, outils internes, migrations et assistance informatique pour les TPE et PME d'Île-de-France. Un interlocuteur unique, audit offert, devis sous 48 h.",
 } as const;
 
 export const defaultMeta = {

@@ -37,10 +37,15 @@ de rien, il met en forme : tout le contenu vient du frontmatter.
 
 ## Règles du projet
 
-- **Direction artistique validée, ne pas réinventer.** Un seul accent (glacier), pas de
-  dégradé coloré, pas de second accent, filets 1 px plutôt que des ombres, sections
-  sombre/clair alternées. Tout est dans `src/styles/tokens.css`.
-- **Ton rédactionnel** : « je », vouvoiement, phrases courtes, aucun jargon dans les
+- **Direction artistique « électrique » (déc. 2026)** : fond noir `#010101`, bleu électrique
+  `#2C4CFD` (+ `#84A8FF` en accent clair), Inter Tight et Geist Mono, grille de filets 1 px,
+  particules et faux tableaux de bord animés. Styles dans `src/styles/site.css`, gabarit
+  `src/layouts/SiteLayout.astro`. Maquette de référence : https://claude.ai/artifact/UarL1sG4ibB2JtPso9uYzX.
+  L'ancienne DA Night/Glacier (`BaseLayout`, `tokens.css`, `components.css`) ne sert plus qu'à
+  la page `assistance-maintenance`, à migrer.
+- **Hébergement o2switch** (pas Netlify) : le formulaire poste vers `public/contact.php`.
+  Déploiement décrit dans `DEPLOIEMENT.md`.
+- **Ton rédactionnel** : registre professionnel, « je », vouvoiement, phrases courtes, aucun jargon dans les
   titres, aucun point d'exclamation, majuscules seulement en début de phrase. Titres
   orientés résultat (« automatiser mes devis »), jamais outil (« n8n »).
 - **Le CSS est global**, pas scopé par composant : le système repose sur des sélecteurs

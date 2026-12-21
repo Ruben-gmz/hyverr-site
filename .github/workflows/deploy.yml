@@ -1,0 +1,42 @@
+# Build du site Astro et envoi sur o2switch à chaque push sur main.
+# Secrets à définir dans GitHub (Settings > Secrets and variables > Actions) :
+#   FTP_SERVER   ex. ftp.hyverr.fr (ou le nom du serveur o2switch indiqué dans cPanel)
+#   FTP_USERNAME compte FTP dédié, dont le dossier racine est public_html
+#   FTP_PASSWORD mot de passe de ce compte
+name: Déploiement o2switch
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Envoi FTP vers o2switch (fichiers modifiés uniquement)
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ./

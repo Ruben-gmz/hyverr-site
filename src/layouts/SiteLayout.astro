@@ -1,0 +1,93 @@
+---
+/**
+ * Gabarit de la direction artistique « électrique » : métadonnées SEO,
+ * polices auto-hébergées, en-tête et pied de page.
+ */
+import '@fontsource-variable/inter-tight/wght.css';
+import '@fontsource-variable/geist-mono/wght.css';
+import '../styles/site.css';
+
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import { seo, site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Image de partage, relative à la racine du site. */
+  image?: string;
+  noindex?: boolean;
+  /** Données structurées propres à la page (schema.org). */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title = seo.title,
+  description = seo.description,
+  image = '/og-hyverr.png',
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+
+const base = Astro.site ?? new URL(site.url);
+const canonical = new URL(Astro.url.pathname, base);
+const ogImage = new URL(image, base);
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#entreprise`,
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  description: seo.description,
+  image: ogImage.href,
+  logo: `${site.url}/favicon.svg`,
+  priceRange: 'Sur devis',
+  areaServed: site.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name })),
+  knowsAbout: [
+    'Automatisation des processus',
+    'Agents IA',
+    'Développement d\'outils internes',
+    'Infogérance',
+    'Sauvegarde et sécurité informatique',
+    'Microsoft 365',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#010101" />
+
+    <script type="application/ld+json" set:html={JSON.stringify([business, ...jsonLd])} />
+    <slot name="head" />
+  </head>
+
+  <body>
+    <SiteHeader />
+    <slot />
+    <SiteFooter />
+  </body>
+</html>
