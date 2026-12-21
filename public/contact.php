@@ -6,8 +6,8 @@
  * Réponse JSON si le navigateur l'a demandée (envoi en JavaScript),
  * sinon redirection vers /merci/ ou retour au formulaire.
  *
- * Pour que les messages ne finissent pas en indésirables, l'enregistrement SPF
- * du domaine doit autoriser o2switch (voir la note de mise en production).
+ * La boîte contact@hyverr.fr est hébergée chez o2switch : la livraison est locale.
+ * Vérifier SPF et DKIM dans cPanel > Délivrabilité des e-mails.
  */
 
 const CONTACT_TO   = 'contact@hyverr.fr';
