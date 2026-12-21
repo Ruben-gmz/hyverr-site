@@ -2,14 +2,7 @@
 /** Ressources : liste des guides publiés. */
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
-const guides = [
-  {
-    href: '/ressources/facture-electronique-2027/',
-    tag: 'FACTURATION',
-    title: 'Facture électronique obligatoire en 2027 : ce que doit préparer une TPE',
-    text: 'Calendrier, obligations, plateforme agréée et les cinq étapes pour être prêt avant le 1er septembre 2027.',
-  },
-];
+import { guides } from '../../data/guides';
 ---
 
 <SiteLayout

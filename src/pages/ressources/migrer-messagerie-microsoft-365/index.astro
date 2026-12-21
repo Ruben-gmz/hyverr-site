@@ -1,0 +1,59 @@
+---
+/** Guide : migrer sa messagerie professionnelle vers Microsoft 365. */
+import GuideLayout from '../../../layouts/GuideLayout.astro';
+---
+
+<GuideLayout
+  path="/ressources/migrer-messagerie-microsoft-365/"
+  title="Migrer sa messagerie vers Microsoft 365 : le guide · hyverr"
+  description="Inventaire, domaine, transfert des e-mails, bascule des enregistrements MX et sécurité : les étapes d'une migration de messagerie vers Microsoft 365 sans perte."
+  h1="Migrer sa messagerie professionnelle vers Microsoft 365, étape par étape"
+  crumb="Migrer vers Microsoft 365"
+  tag="GUIDE · MIGRATION"
+  published="2026-12-21"
+  lead="Boîtes pleines, comptes partagés, webmail vieillissant : beaucoup de TPE envisagent de passer leur messagerie chez Microsoft 365. Bien préparée, la migration se fait sans perte de messages et avec une interruption de quelques minutes. Voici le déroulé que je suis."
+  faq={[
+    ['Combien de temps dure une migration de messagerie ?', "Pour une TPE, la préparation prend quelques jours. La bascule elle-même se fait en général sur une soirée ou un week-end, avec une interruption de réception de quelques minutes à quelques heures le temps que les serveurs prennent en compte le changement."],
+    ['Vais-je perdre mes anciens e-mails ?', "Non, si l'historique est copié avant la bascule et qu'une synchronisation finale récupère les messages arrivés entre-temps. Les contacts et calendriers doivent faire l'objet d'un transfert séparé lorsqu'ils ne passent pas par le protocole IMAP."],
+    ['Faut-il changer d\'adresse e-mail ?', "Non. Votre nom de domaine reste le même : seule la destination des e-mails change. Vos correspondants ne voient aucune différence."],
+    ['Quelle licence Microsoft 365 choisir ?', "Cela dépend de vos usages : messagerie seule, ou messagerie avec les applications Office installées sur les postes. Les abonnements sont souscrits directement à votre nom auprès de Microsoft, ce qui vous en garantit la maîtrise."],
+  ]}
+  cta="Je prends en charge les migrations de messagerie des TPE et PME de Seine-et-Marne et d'Île-de-France, de l'inventaire à l'accompagnement du premier jour."
+>
+  <h2>1. Faire l'inventaire</h2>
+  <p>Avant de toucher quoi que ce soit, il faut savoir précisément ce qui doit être migré :</p>
+  <ul>
+    <li>les boîtes aux lettres, leur volume et leurs utilisateurs ;</li>
+    <li>les alias, adresses de groupe (contact@, facturation@) et redirections ;</li>
+    <li>les calendriers et carnets d'adresses partagés ;</li>
+    <li>les appareils et logiciels qui envoient des e-mails : téléphones, imprimantes multifonctions, logiciel de facturation, formulaire du site.</li>
+  </ul>
+  <p>Ce dernier point est le plus souvent oublié, et c'est lui qui provoque les surprises du lundi matin.</p>
+
+  <h2>2. Préparer Microsoft 365</h2>
+  <p>On crée l'espace Microsoft 365 de l'entreprise, on y ajoute votre nom de domaine et on prouve qu'il vous appartient par un enregistrement DNS. On crée ensuite les utilisateurs, les licences, les boîtes partagées et les alias, à l'identique de l'existant.</p>
+  <p>À ce stade, rien ne change pour vos utilisateurs : les e-mails continuent d'arriver chez l'ancien hébergeur.</p>
+
+  <h2>3. Copier l'historique</h2>
+  <p>Les e-mails existants sont copiés vers Microsoft 365 pendant que l'ancienne messagerie continue de fonctionner. Selon l'hébergeur d'origine, on utilise l'outil de migration intégré à Microsoft 365 ou un outil spécialisé. Les contacts et calendriers sont exportés puis importés lorsqu'ils ne suivent pas automatiquement.</p>
+
+  <h2>4. Basculer</h2>
+  <p>La bascule consiste à modifier les enregistrements <strong>MX</strong> de votre domaine pour que les nouveaux messages arrivent chez Microsoft 365. Quelques précautions :</p>
+  <ul>
+    <li>réduire la durée de mise en cache des enregistrements DNS un ou deux jours avant, pour que le changement soit pris en compte rapidement ;</li>
+    <li>choisir un moment calme, en général le soir ou le week-end ;</li>
+    <li>lancer une synchronisation finale après la bascule, pour récupérer les messages arrivés entre-temps chez l'ancien hébergeur.</li>
+  </ul>
+
+  <div class="box">
+    <p><strong>À retenir</strong> : la bascule se prépare pendant des jours et s'exécute en quelques minutes. Si la préparation est faite, il n'y a rien d'irréversible : un retour en arrière reste possible en remettant les anciens enregistrements.</p>
+  </div>
+
+  <h2>5. Sécuriser l'envoi</h2>
+  <p>Pour que vos e-mails n'arrivent pas en indésirables chez vos clients, trois enregistrements DNS doivent être à jour : <strong>SPF</strong> (qui a le droit d'envoyer pour votre domaine), <strong>DKIM</strong> (la signature de vos messages) et <strong>DMARC</strong> (la consigne donnée aux destinataires en cas d'échec). C'est aussi le bon moment pour activer l'authentification multifacteur sur tous les comptes.</p>
+
+  <h2>6. Accompagner les utilisateurs</h2>
+  <p>Le lendemain de la bascule, chaque poste et chaque téléphone est reconfiguré, les signatures sont recréées et les questions trouvent une réponse immédiate. Une courte documentation récapitule les nouveaux accès. L'ancien hébergement est conservé quelques semaines, le temps de vérifier que rien ne manque, puis résilié.</p>
+
+  <p>Une migration est aussi l'occasion de regrouper les fichiers dispersés dans un espace partagé unique. C'est ce que je propose dans le cadre de mes <a href="/migration-infrastructure/">prestations de migration et d'infrastructure</a>.</p>
+</GuideLayout>

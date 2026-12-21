@@ -1,0 +1,51 @@
+---
+/** Guide : automatiser ses devis. */
+import GuideLayout from '../../../layouts/GuideLayout.astro';
+---
+
+<GuideLayout
+  path="/ressources/automatiser-devis/"
+  title="Automatiser ses devis : méthode et exemples · hyverr"
+  description="De la demande du client à la facture : les étapes d'un devis qui peuvent se faire sans ressaisie, des exemples concrets et par où commencer dans une PME."
+  h1="Automatiser ses devis : méthode et exemples pour une PME"
+  crumb="Automatiser ses devis"
+  tag="GUIDE · AUTOMATISATION"
+  published="2026-12-21"
+  lead="Recopier une demande dans un modèle Word, chercher les prix dans un tableur, envoyer le PDF, puis oublier de relancer : le devis est l'une des tâches les plus répétitives d'une petite entreprise. C'est aussi l'une des plus simples à automatiser, sans changer de logiciel."
+  faq={[
+    ['Faut-il changer de logiciel de facturation ?', "Non, dans la plupart des cas. L'automatisation relie les outils que vous utilisez déjà : formulaire du site, messagerie, logiciel de facturation et outil de signature. On change d'outil seulement si l'actuel ne permet aucun échange de données."],
+    ['Les devis automatiques sont-ils envoyés sans contrôle ?', "Pas nécessairement. On peut prévoir une validation avant l'envoi : le devis est préparé automatiquement, vous le relisez et vous l'envoyez d'un clic. Seuls les cas simples et répétitifs partent sans intervention, si vous le souhaitez."],
+    ['Combien de temps peut-on gagner ?', "Cela dépend du volume. Le gain vient surtout de la suppression des ressaisies et des relances oubliées. L'audit permet de chiffrer ce temps à partir de vos propres chiffres avant de décider."],
+    ['Est-ce compatible avec la facture électronique de 2027 ?', "Oui, et c'est même le bon moment pour le faire : une chaîne devis puis facture sans ressaisie produit naturellement les données structurées que la réforme exige."],
+  ]}
+  cta="Je mets en place l'automatisation des devis, des factures et des relances pour les TPE et PME de Seine-et-Marne et d'Île-de-France."
+>
+  <h2>Le parcours d'un devis</h2>
+  <p>Un devis passe en général par six étapes. Chacune peut être automatisée, en partie ou en totalité :</p>
+  <ul>
+    <li><strong>La demande</strong> arrive par e-mail, par téléphone ou par le formulaire du site.</li>
+    <li><strong>La qualification</strong> : quel besoin, quel client, quelles quantités.</li>
+    <li><strong>La rédaction</strong> : modèle, lignes de prix, conditions.</li>
+    <li><strong>L'envoi et la signature</strong> par le client.</li>
+    <li><strong>Les relances</strong> lorsqu'aucune réponse n'arrive.</li>
+    <li><strong>La transformation</strong> en commande puis en facture.</li>
+  </ul>
+
+  <h2>Trois exemples concrets</h2>
+  <p><strong>Le formulaire qui produit le devis.</strong> Le client remplit un formulaire sur votre site avec les éléments utiles. Un brouillon de devis est créé automatiquement dans votre logiciel de facturation, avec les bonnes lignes et le bon client. Vous le relisez et l'envoyez.</p>
+  <p><strong>La relance qui ne s'oublie plus.</strong> Sept jours après l'envoi, si le devis n'est ni signé ni refusé, un e-mail de relance personnalisé part automatiquement. Une seconde relance suit à quinze jours, puis le devis est marqué comme perdu et une alerte vous prévient.</p>
+  <p><strong>La signature qui déclenche tout.</strong> Dès que le client signe électroniquement, la facture d'acompte est générée, le dossier client est créé, l'équipe est prévenue et la date d'intervention est proposée au client.</p>
+
+  <div class="box">
+    <p><strong>À retenir</strong> : on n'automatise bien que ce qui est standardisé. Avant de relier les outils, il faut un catalogue de prestations à jour et un modèle de devis unique.</p>
+  </div>
+
+  <h2>Par où commencer</h2>
+  <ul>
+    <li><strong>Mesurer</strong> : combien de devis par mois, combien de temps chacun, quel taux de relance.</li>
+    <li><strong>Standardiser</strong> : un catalogue de prestations et un modèle de devis, partagés par toute l'équipe.</li>
+    <li><strong>Commencer par les relances</strong> : c'est souvent le gain le plus rapide, car ce sont elles qui s'oublient.</li>
+    <li><strong>Relier ensuite la demande et la facture</strong>, pour supprimer les ressaisies aux deux bouts de la chaîne.</li>
+  </ul>
+  <p>Ce travail prépare aussi la <a href="/ressources/facture-electronique-2027/">facture électronique obligatoire en 2027</a>, qui exige des données propres et structurées. Le détail de mon accompagnement figure sur la page <a href="/automatisation/">automatisation</a>.</p>
+</GuideLayout>

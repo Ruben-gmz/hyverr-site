@@ -1,5 +1,5 @@
 /* Direction artistique « électrique » (déc. 2026), portée depuis la maquette validée. */
-:root{color-scheme:dark;--bg:#010101;--ink:#f6f6f7;--mute:#a1a1a6;--dim:#6c6f78;--line:#1f2027;--panel:#0c0d11;--panel2:#121318;--blue:#2c4cfd;--blue2:#0b43a2;--sky:#84a8ff;--ok:#30a46c;--warn:#f5a524;--hot:#ff6b4a;--sans:"Inter Tight Variable","Inter Tight",system-ui,sans-serif;--mono:"Geist Mono Variable","Geist Mono",ui-monospace,monospace}
+:root{color-scheme:dark;--bg:#010101;--ink:#f6f6f7;--mute:#a1a1a6;--dim:#7e818a;--line:#1f2027;--panel:#0c0d11;--panel2:#121318;--blue:#2c4cfd;--blue2:#0b43a2;--sky:#84a8ff;--ok:#30a46c;--warn:#f5a524;--hot:#ff6b4a;--sans:"Inter Tight Variable","Inter Tight",system-ui,sans-serif;--mono:"Geist Mono Variable","Geist Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
 
@@ -270,7 +270,7 @@ header .in{max-width:1240px;margin:0 auto;height:60px;display:flex;align-items:c
 .flow svg{width:100%;height:auto;display:block;overflow:visible}
 .flow .fn rect{fill:#0d0e12;stroke:#ffffff26}
 .flow .t{fill:#f6f6f7;font:500 13px var(--sans)}
-.flow .s{fill:#6c6f78;font:10px var(--mono)}
+.flow .s{fill:#7e818a;font:10px var(--mono)}
 .flow .fn.x rect{stroke:#ff6b4a88;stroke-dasharray:4 4;fill:#ff6b4a0d}
 .flow .fn.x .t{fill:#ffb3a3}
 .flow .fl{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-dasharray:4 6;animation:dash 1s linear infinite;opacity:.75}
