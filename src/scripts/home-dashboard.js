@@ -41,7 +41,7 @@ const nav=document.querySelector('.snav'),pn=document.getElementById('dPanel'),m
 let tk=0,TM=[];
 function count(el){const n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now(),d=900;(function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e)+s;if(k<1)requestAnimationFrame(f)})(t0)}
 function show(id){const p=P[id],my=++tk;TM.forEach(clearTimeout);TM=[];
-  nav.querySelectorAll('button').forEach(b=>{const on=b.dataset.p===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  nav.querySelectorAll('button').forEach(b=>{const on=b.dataset.p===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})});
   document.getElementById('dTitle').textContent=p[0];document.getElementById('dSub').textContent=p[1];
   const fill=()=>{pn.innerHTML=p[2]();main.classList.remove('ld');
     pn.querySelectorAll('[data-on="1"]').forEach((e,i)=>TM.push(setTimeout(()=>e.classList.add('on'),R?0:500+i*110)));if(p[3])p[3]();
