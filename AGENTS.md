@@ -43,6 +43,8 @@ de rien, il met en forme : tout le contenu vient du frontmatter.
   `src/layouts/SiteLayout.astro`. Maquette de référence : https://claude.ai/artifact/UarL1sG4ibB2JtPso9uYzX.
   L'ancienne DA Night/Glacier (`BaseLayout`, `tokens.css`, `components.css`) ne sert plus qu'à
   la page `assistance-maintenance`, à migrer.
+- **Logo** : croix et « hyverr » en Syne 700, à toutes les tailles, via `src/components/site/Logo.astro`. Blanc,
+  animé en boucle de 10 s : la croix roule et efface le nom, puis un reflet arc-en-ciel le traverse.
 - **Hébergement o2switch** (pas Netlify) : le formulaire poste vers `public/contact.php`.
   Déploiement décrit dans `DEPLOIEMENT.md`.
 - **Ton rédactionnel** : registre professionnel, « je », vouvoiement, phrases courtes, aucun jargon dans les
