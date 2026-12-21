@@ -14,7 +14,7 @@ export const site = {
   phoneHref: 'tel:+33123456789',
   email: 'contact@hyverr.fr',
 
-  /** À confirmer — SIREN de démonstration issu des maquettes. */
+  /** SIREN réel de l'EI (avis de situation, juin 2026). */
   siren: '107 541 039',
 
   zone: 'Seine-et-Marne · Est parisien',
