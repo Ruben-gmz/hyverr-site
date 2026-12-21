@@ -90,14 +90,17 @@ header .in{max-width:1240px;margin:0 auto;height:60px;display:flex;align-items:c
 .ask .ai{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 10px var(--blue);flex:none;animation:blink 1.6s infinite}
 .ask input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:16px var(--sans);height:40px}
 .ask input::placeholder{color:#8b8f9c}
-.ask .btn{flex:none}
+.ask .go{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:0;background:var(--blue);color:#fff;cursor:pointer;transition:background .25s}
+.ask .go:hover,.ask .go:focus-visible{background:#4a67ff}
+.ask .go i{display:grid;place-items:center}
+.ask .go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ask.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .askx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;max-width:680px}
 .askx span{font:11px var(--mono);color:var(--dim);margin-right:4px}
 .askx button{all:unset;cursor:pointer;font-size:12.5px;color:#c5c7cf;padding:5px 10px;border-radius:999px;border:1px solid #ffffff1f;background:#ffffff08;transition:.2s}
 .askx button:hover,.askx button:focus-visible{border-color:#84a8ff88;color:#fff;background:#2c4cfd22}
-@media(max-width:560px){.ask{padding:6px 6px 6px 14px}.ask input{min-width:0}.ask .btn{padding:0;gap:0;font-size:0}.ask .btn i{border-left:0}}
+@media(max-width:560px){.ask{padding:6px 6px 6px 14px}.ask input{min-width:0}}
 .ctas{display:flex;gap:10px;flex-wrap:wrap}
 .proof{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:44px;font:13px var(--mono);color:#a9b4e6}
 .proof span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sky);margin-right:9px;vertical-align:1px;box-shadow:0 0 8px var(--sky)}
