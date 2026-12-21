@@ -11,7 +11,7 @@
  */
 
 const CONTACT_TO   = 'contact@hyverr.fr';
-const MAIL_FROM    = 'site@hyverr.fr';
+const MAIL_FROM    = 'contact@hyverr.fr'; // o2switch exige une boîte existante comme expéditeur
 const MAX_PER_HOUR = 5;
 
 $wantsJson = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;

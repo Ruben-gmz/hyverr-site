@@ -37,7 +37,7 @@ hyverr.fr, via le gestionnaire de fichiers cPanel ou en FTP. Inclure les fichier
 
 - Compléter les champs `[À COMPLÉTER]` de `src/pages/mentions-legales.astro`, puis reconstruire.
 - Activer le certificat SSL (Let's Encrypt) dans cPanel si ce n'est pas déjà fait.
-- **E-mails du formulaire** : `contact.php` envoie depuis `site@hyverr.fr` vers `contact@hyverr.fr`,
+- **E-mails du formulaire** : `contact.php` envoie depuis et vers `contact@hyverr.fr`,
   boîte hébergée chez o2switch. Dans cPanel : la boîte contact@hyverr.fr doit exister,
   *Routage des e-mails* doit rester sur « Serveur de messagerie local », et
   *Délivrabilité des e-mails* doit afficher SPF et DKIM valides pour hyverr.fr. Faire un envoi de test.
