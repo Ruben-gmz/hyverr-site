@@ -55,7 +55,7 @@ nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b
 nav.addEventListener('keydown',e=>{if(!/Arrow(Up|Down|Left|Right)/.test(e.key))return;e.preventDefault();const bs=[...nav.querySelectorAll('button')],i=bs.findIndex(b=>b.classList.contains('on')),d=/Down|Right/.test(e.key)?1:-1,n=bs[(i+d+bs.length)%bs.length];n.focus();show(n.dataset.p);arm()});
 const app=main.closest('.app');let auto=null,vis=false,hov=false;
 function arm(){clearTimeout(auto);nav.classList.remove('run');if(!vis||hov){app.classList.add('paused');return}app.classList.remove('paused');void nav.offsetWidth;nav.classList.add('run');
-  auto=setTimeout(()=>{const bs=[...nav.querySelectorAll('button')],i=bs.findIndex(b=>b.classList.contains('on')),n=bs[(i+1)%bs.length];show(n.dataset.p);if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:n.offsetLeft-12,behavior:'smooth'});arm()},10000)}
+  auto=setTimeout(()=>{const bs=[...nav.querySelectorAll('button')],i=bs.findIndex(b=>b.classList.contains('on')),n=bs[(i+1)%bs.length];show(n.dataset.p);if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:n.offsetLeft-12,behavior:'smooth'});arm()},5000)}
 app.addEventListener('mouseenter',()=>{hov=true;arm()});app.addEventListener('mouseleave',()=>{hov=false;arm()});
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;arm()},{threshold:.35}).observe(app);
 pn.innerHTML=P.ov[2]();let seen=false;

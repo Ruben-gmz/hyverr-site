@@ -194,7 +194,7 @@ header .in{max-width:1240px;margin:0 auto;height:60px;display:flex;align-items:c
 .snav{display:flex;flex-direction:column;gap:2px}
 .snav button{all:unset;display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:6px;cursor:pointer;transition:background .2s,color .2s}
 .snav button{position:relative;overflow:hidden}
-.snav.run button.on::before{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:#ffffffb0;transform-origin:left;animation:tick 10s linear forwards}
+.snav.run button.on::before{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:#ffffffb0;transform-origin:left;animation:tick 5s linear forwards}
 .app.paused .snav button.on::before{opacity:.35}
 @keyframes tick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .snav button:hover{background:#ffffff0d;color:#fff}
