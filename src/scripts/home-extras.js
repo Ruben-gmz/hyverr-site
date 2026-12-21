@@ -26,8 +26,8 @@ c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matche
 const c=document.getElementById('tkt');if(!c)return;const pn=c.querySelector('.pn'),id=c.querySelector('#tkId'),ti=c.querySelector('#tkT'),ul=c.querySelector('#tkS');
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,vis=true,tm=[];
 function draw(k,stage){const t=T[k];id.textContent='TICKET-'+t[0];ti.textContent=t[1];
-ul.innerHTML=t[2].map((s,j)=>{const done=j<2+stage,run=j===2+stage&&j<4;return '<li'+(run?' class="run"':done?'':' class="wait"')+'>'+s[0]+(done?' <span class="st">ok</span>':run?' <span class="st r">en cours</span>':'')+'<small>'+s[1]+'</small></li>'}).join('')}
-function cycle(){tm.forEach(clearTimeout);tm=[];if(!vis||R)return;
-tm.push(setTimeout(()=>draw(i,1),3200));
-tm.push(setTimeout(()=>{pn.classList.add('out');tm.push(setTimeout(()=>{i=(i+1)%T.length;draw(i,0);pn.classList.remove('out');cycle()},380))},6400))}
-new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)cycle();else{tm.forEach(clearTimeout);tm=[]}}).observe(c);draw(0,0)})();
+ul.innerHTML=t[2].map((s,j)=>{const done=j<stage,run=j===stage;return '<li'+(run?' class="run"':done?'':' class="wait"')+'>'+s[0]+(done?' <span class="st">ok</span>':run?' <span class="st r">en cours</span>':'')+'<small>'+s[1]+'</small></li>'}).join('')}
+function cycle(){tm.forEach(clearTimeout);tm=[];if(!vis||R)return;draw(i,0);
+for(let k=1;k<=4;k++)tm.push(setTimeout(()=>draw(i,k),k*1400));
+tm.push(setTimeout(()=>{pn.classList.add('out');tm.push(setTimeout(()=>{i=(i+1)%T.length;pn.classList.remove('out');cycle()},380))},7800))}
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)cycle();else{tm.forEach(clearTimeout);tm=[]}}).observe(c);draw(0,R?4:0)})();
