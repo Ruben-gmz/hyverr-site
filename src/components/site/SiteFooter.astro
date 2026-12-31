@@ -7,21 +7,15 @@ const year = new Date().getFullYear();
 const surRappel = Astro.url.pathname.startsWith('/rappel');
 ---
 <footer><div class="wrap">
-  {!surRappel && <section class="fappel" aria-labelledby="fappel-titre">
-    <div>
-      <span class="tag">Appel de 20 minutes</span>
-      <h2 id="fappel-titre">Réserver un appel</h2>
-      <p>Choisissez le jour et l'heure, je vous appelle. Sans engagement.</p>
-    </div>
-    <a class="btn p" href="/rappel/">Choisir un créneau<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-  </section>}
   <div class="fcols">
-    <div><Logo /></div>
+    <div class="fid"><Logo />
+      {!surRappel && <div class="fappel"><h5>Réserver un appel</h5><p>20 minutes, à l'heure qui vous convient.</p><a class="btn p" href="/rappel/">Choisir<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>}
+    </div>
     <div><h5>Projets</h5><a href="/automatisation/">Automatisation</a><a href="/outils-internes/">Outils internes</a><a href="/migration-infrastructure/">Migration et infrastructure</a></div>
     <div><h5>Au quotidien</h5><a href="/assistance-maintenance/">Assistance et maintenance</a><a href="/#tarifs">Devis sur mesure</a><a href="/#diagnostic">Diagnostic offert</a></div>
     <div><h5>Besoins fréquents</h5>{besoins.map((b) => <a href={b.href}>{b.label}</a>)}</div>
     <div><h5>Zones</h5><a href="/informatique-entreprise-seine-et-marne/">Seine-et-Marne</a><span class="zn">Val-de-Marne</span><a href="/informatique-entreprise-seine-saint-denis/">Seine-Saint-Denis</a><span class="zn">Paris</span><span class="zn">Toute l'Île-de-France</span></div>
-    <div><h5>hyverr</h5><a href="/rappel/">Réserver un rappel</a><a href="/#apropos">Qui je suis</a><a href="/#exemples">Réalisations</a><a href="/ressources/">Guides</a><a href="/#faq">FAQ</a><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a></div>
+    <div><h5>hyverr</h5><a href="/#apropos">Qui je suis</a><a href="/#exemples">Réalisations</a><a href="/ressources/">Guides</a><a href="/#faq">FAQ</a><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a></div>
   </div>
   <div class="fbar"><span>© {year} hyverr · Entrepreneur individuel</span><a href="#top" style="font:11px var(--mono);letter-spacing:.08em">HAUT DE PAGE ↑</a></div>
   <div class="gwrap" aria-hidden="true"><canvas id="beams"></canvas><div class="giant">hyverr</div></div>
