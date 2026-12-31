@@ -1,0 +1,56 @@
+---
+/** Page par problème : ce qui fait le prix d'un logiciel sur mesure. Aucun montant affiché (décision de Ruben). */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/logiciel-sur-mesure-prix/"
+  title="Prix d'un logiciel sur mesure pour une PME · hyverr"
+  description="Combien coûte un logiciel sur mesure pour une PME ? Ce qui fait monter ou baisser le devis, les coûts après la livraison et comment garder la maîtrise du budget."
+  name="Prix d'un logiciel sur mesure"
+  serviceType="Développement de logiciels sur mesure"
+  tag="LOGICIEL SUR MESURE · BUDGET"
+  h1="Combien coûte un logiciel sur mesure pour une PME ?"
+  lead="Il n'existe pas de tarif unique, car deux outils qui se ressemblent à l'écran peuvent demander un travail très différent. Voici ce qui fait réellement varier un devis, et comment obtenir un montant ferme avant de vous engager."
+  proof={['Montant ferme par étape', 'Code source remis au client', 'Audit offert de 30 minutes']}
+  cards={{
+    tag: 'CE QUI FAIT LE PRIX',
+    title: 'Les quatre éléments qui pèsent sur un devis',
+    items: [
+      { num: '01 · PÉRIMÈTRE', title: "Le nombre d'écrans et de règles", text: "Une liste avec une fiche à remplir est rapide à construire. Les calculs, les validations à plusieurs niveaux et les cas particuliers demandent plus de travail que les écrans eux-mêmes.", items: ['Écrans à créer', 'Règles de calcul', 'Documents à générer'] },
+      { num: '02 · UTILISATEURS', title: 'Qui se connecte, et pour voir quoi', text: "Un outil utilisé par trois collègues est plus simple qu'un espace ouvert à vos clients, où chacun ne doit voir que ses propres informations.", items: ['Droits par rôle', 'Accès pour vos clients', 'Utilisation sur téléphone'] },
+      { num: '03 · CONNEXIONS', title: 'Les logiciels à relier', text: "Tout dépend de la qualité de l'accès offert par l'éditeur. Une connexion documentée se met en place vite. Un logiciel ancien et fermé peut coûter plus cher que le reste.", items: ['Comptabilité et facturation', 'Messagerie et agenda', 'Logiciel métier existant'] },
+      { num: '04 · DONNÉES', title: "L'état de vos fichiers actuels", text: "Des tableurs propres se reprennent facilement. Des doublons, des colonnes libres et dix versions du même fichier demandent un tri avant l'import.", items: ['Reprise de l\'historique', 'Nettoyage des doublons', 'Contrôle après import'] },
+    ],
+  }}
+  audience={{
+    tag: 'COMPARER',
+    title: 'Logiciel du marché, tableur ou sur mesure',
+    items: [
+      { b: 'GARDER LE TABLEUR', text: "Une seule personne l'utilise, les erreurs sont rares et rien n'est ressaisi ailleurs. Un tableur bien construit suffit." },
+      { b: 'PRENDRE UN LOGICIEL EXISTANT', text: "Votre besoin est courant, comme la facturation ou la paie. Un abonnement coûtera moins cher qu'un développement." },
+      { b: 'DÉVELOPPER SUR MESURE', text: "Votre façon de travailler vous distingue, ou vous payez plusieurs logiciels en n'utilisant qu'une petite partie de chacun." },
+    ],
+  }}
+  steps={{
+    tag: 'MAÎTRISER LE BUDGET',
+    title: 'Comment éviter le projet qui dérape',
+    items: [
+      { b: "01 · COMMENCER PETIT", text: "On construit d'abord la partie qui fait perdre le plus de temps. Le reste attend d'avoir prouvé son utilité." },
+      { b: '02 · VALIDER UNE MAQUETTE', text: "Modifier un dessin prend quelques minutes. Modifier un outil déjà développé prend des jours." },
+      { b: '03 · CHIFFRER PAR ÉTAPE', text: "Chaque étape a son montant ferme et son résultat utilisable. Vous pouvez vous arrêter après chacune." },
+      { b: '04 · PRÉVOIR LA SUITE', text: "L'hébergement, les sauvegardes, les mises à jour et les évolutions figurent dans la discussion dès le départ." },
+    ],
+  }}
+  links={[
+    { text: "Voir ce que je développe et comment se déroule un projet.", label: 'Outils internes sur mesure', href: '/outils-internes/' },
+    { text: 'Vos logiciels vous conviennent, mais ne se parlent pas ?', label: 'Automatisation', href: '/automatisation/' },
+  ]}
+  faq={[
+    ["Pourquoi n'affichez-vous pas de prix ?", "Un montant donné sans connaître vos règles, vos utilisateurs et vos données serait faux. Après 30 minutes d'échange, je peux vous dire si le projet est raisonnable, puis vous remettre un devis ferme."],
+    ["Un logiciel sur mesure revient-il moins cher qu'un abonnement ?", "Pas toujours. Il faut comparer sur plusieurs années, en comptant les abonnements par utilisateur, le temps de ressaisie, mais aussi l'hébergement et la maintenance de l'outil développé."],
+    ["Que faut-il préparer pour obtenir un devis ?", "Le fichier ou les documents utilisés aujourd'hui, le nombre d'utilisateurs, les logiciels à relier et la tâche que vous voulez supprimer en premier. Un cahier des charges n'est pas nécessaire."],
+    ["Peut-on transformer un fichier Excel en application ?", "Oui, c'est un point de départ fréquent. Le fichier montre déjà les données et les calculs utiles. On en profite pour supprimer ce qui ne sert plus."],
+    ["Y a-t-il des coûts après la livraison ?", "Oui. Un outil en ligne a besoin d'un hébergement, de sauvegardes et de mises à jour de sécurité. Ces coûts sont annoncés dans le devis, avant le démarrage."],
+  ]}
+/>

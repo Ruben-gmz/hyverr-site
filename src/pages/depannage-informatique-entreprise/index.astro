@@ -1,0 +1,60 @@
+---
+/** Page par problème : dépannage informatique d'entreprise, 77 et 93. */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/depannage-informatique-entreprise/"
+  title="Dépannage informatique entreprise · 77 et 93 · hyverr"
+  description="Poste bloqué, messagerie en panne, réseau coupé, fichiers inaccessibles : dépannage informatique pour TPE et PME en Seine-et-Marne et Seine-Saint-Denis."
+  name="Dépannage informatique entreprise"
+  serviceType="Dépannage informatique pour entreprises"
+  tag="DÉPANNAGE INFORMATIQUE"
+  h1="Dépannage informatique pour les entreprises du 77 et du 93"
+  lead="Un poste qui ne démarre plus, une messagerie muette ou un réseau coupé, et c'est toute l'équipe qui attend. Je prends la main à distance quand c'est possible, et je me déplace en Seine-et-Marne et en Seine-Saint-Denis quand il le faut."
+  proof={['Prise en charge le jour même', 'À distance ou sur site', 'Devis avant toute intervention payante']}
+  scenes={{
+    tag: 'PANNES COURANTES',
+    title: 'Ce qui bloque le plus souvent une petite entreprise',
+    items: [
+      "Internet fonctionne sur certains postes et pas sur d'autres.",
+      "Les e-mails ne partent plus, ou arrivent dans les indésirables de vos clients.",
+      "Le dossier partagé ou le serveur n'est plus accessible depuis ce matin.",
+      "Un poste est devenu si lent que la personne ne peut plus travailler.",
+      "Un message suspect a été ouvert, et vous ne savez pas si un compte est compromis.",
+      "L'imprimante refuse toute impression le jour où il faut sortir les documents.",
+    ],
+  }}
+  cards={{
+    tag: 'INTERVENTION',
+    title: 'Ce que je traite',
+    items: [
+      { num: '01 · POSTES', title: 'Ordinateurs Windows et Mac', text: "Démarrage impossible, lenteurs, erreurs après une mise à jour, remplacement d'un poste avec reprise des données et des réglages.", items: ['Diagnostic du matériel', 'Reprise des données', 'Remise en service'] },
+      { num: '02 · MESSAGERIE', title: 'E-mails et comptes', text: "Compte bloqué, mot de passe perdu, messages refusés par vos correspondants, téléphone qui ne synchronise plus.", items: ['Microsoft 365 et Google Workspace', 'Réglages du domaine', 'Comptes compromis'] },
+      { num: '03 · RÉSEAU', title: 'Internet, Wi-Fi et imprimantes', text: "Je cherche d'abord si la panne vient de l'opérateur, de la box, du câblage ou d'un équipement, pour éviter les remplacements inutiles.", items: ['Coupures et lenteurs', 'Wi-Fi instable', 'Imprimantes réseau'] },
+      { num: '04 · DONNÉES', title: 'Fichiers et serveur', text: "Dossier partagé inaccessible, NAS en erreur, fichier supprimé ou écrasé. La récupération dépend de vos sauvegardes, et je vous dis clairement ce qui est possible.", items: ['Serveur et NAS', 'Restauration de fichiers', 'Vérification des sauvegardes'] },
+    ],
+  }}
+  steps={{
+    tag: 'AVANT MON ARRIVÉE',
+    title: 'Les bons réflexes quand tout est bloqué',
+    items: [
+      { b: '01 · NOTER', text: "Relevez le message d'erreur exact, l'heure de début et le nombre de postes touchés. Une photo de l'écran suffit." },
+      { b: '02 · ISOLER', text: "En cas de message suspect, débranchez le câble réseau et coupez le Wi-Fi du poste, sans l'éteindre." },
+      { b: '03 · NE PAS INSISTER', text: "Un disque qui claque ou un NAS en erreur ne doit pas être redémarré en boucle. Chaque essai peut aggraver la perte." },
+      { b: '04 · DÉCRIRE', text: "Envoyez ces éléments par le formulaire. Ils permettent souvent de commencer le diagnostic avant même le premier échange." },
+    ],
+  }}
+  links={[
+    { text: 'Les mêmes pannes reviennent chaque mois ?', label: 'Assistance et maintenance', href: '/assistance-maintenance/' },
+    { text: 'Votre entreprise est en Seine-et-Marne.', label: "Villes d'intervention dans le 77", href: '/informatique-entreprise-seine-et-marne/' },
+    { text: 'Votre entreprise est en Seine-Saint-Denis.', label: "Villes d'intervention dans le 93", href: '/informatique-entreprise-seine-saint-denis/' },
+  ]}
+  faq={[
+    ["Faut-il un contrat pour être dépanné ?", "Non. Une intervention ponctuelle est possible sans contrat. Un suivi régulier devient intéressant lorsque les pannes se répètent ou que l'arrêt d'un poste vous coûte cher."],
+    ["Pouvez-vous dépanner à distance ?", "Oui, dès lors que le poste démarre et qu'il a accès à internet. Vous voyez ce que je fais à l'écran et vous pouvez interrompre la session à tout moment."],
+    ["Dans quel délai intervenez-vous ?", "La prise en charge à distance a lieu le jour même. Si un déplacement est nécessaire, il est organisé selon l'urgence et votre secteur."],
+    ["Récupérez-vous toujours les données ?", "Non, et personne ne peut le garantir. Avec une sauvegarde récente, la restauration est simple. Sans sauvegarde, cela dépend de l'état du disque, et un laboratoire spécialisé est parfois nécessaire."],
+    ["Dépannez-vous les particuliers ?", "Mon activité est tournée vers les entreprises, les professions libérales, les commerces et les associations."],
+  ]}
+/>

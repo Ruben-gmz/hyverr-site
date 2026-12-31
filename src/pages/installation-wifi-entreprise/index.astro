@@ -1,0 +1,57 @@
+---
+/** Page par problème : Wi-Fi d'entreprise. */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/installation-wifi-entreprise/"
+  title="Installation Wi-Fi entreprise · 77 et 93 · hyverr"
+  description="Wi-Fi lent ou qui décroche au bureau ? Diagnostic, bornes professionnelles et réseau invités pour bureaux, commerces et ateliers en 77, 93 et à Paris."
+  name="Installation Wi-Fi entreprise"
+  serviceType="Installation de réseau Wi-Fi d'entreprise"
+  tag="INFRASTRUCTURE · WI-FI"
+  h1="Un Wi-Fi d'entreprise qui couvre tous vos locaux"
+  lead="La visio qui se fige, le terminal de paiement qui perd la connexion, la salle du fond où rien ne passe. Le problème vient rarement de l'abonnement internet. Je mesure sur place, puis j'installe ce qui manque, et rien de plus."
+  proof={['Mesures sur place', 'Réseau invités séparé', 'Bureaux, commerces et ateliers']}
+  scenes={{
+    tag: 'CONSTAT',
+    title: 'Vous vous reconnaissez ?',
+    items: [
+      "Le Wi-Fi fonctionne près de la box et disparaît deux pièces plus loin.",
+      "La connexion tombe quand toute l'équipe est présente.",
+      "Des répéteurs ont été ajoutés, et c'est devenu pire.",
+      "Les visiteurs utilisent le même mot de passe que l'équipe, inchangé depuis des années.",
+      "L'opérateur assure que la ligne fonctionne, et il a sans doute raison.",
+    ],
+  }}
+  cards={{
+    tag: 'CE QUE JE METS EN PLACE',
+    title: 'Comprendre avant de poser des bornes',
+    items: [
+      { num: '01 · DIAGNOSTIC', title: 'Mesures dans vos locaux', text: "Je compare le débit en filaire et en Wi-Fi, pièce par pièce, et je repère les réseaux voisins et les obstacles. On sait alors si la ligne, la box ou la couverture est en cause.", items: ['Débit filaire et Wi-Fi', 'Zones non couvertes', 'Interférences'] },
+      { num: '02 · BORNES', title: 'Bornes professionnelles', text: "Le nombre et l'emplacement des bornes dépendent des murs et du nombre d'appareils. Chacune est reliée par câble dès que possible.", items: ['Emplacements justifiés', 'Alimentation par le câble réseau', 'Un seul nom de réseau'] },
+      { num: '03 · SÉPARATION', title: 'Équipe, visiteurs et équipements', text: "Les visiteurs accèdent à internet, pas à vos fichiers. Les caméras, imprimantes et terminaux peuvent être isolés du reste.", items: ['Réseau invités', 'Équipements isolés', 'Mots de passe renouvelés'] },
+      { num: '04 · REMISE', title: 'Plan et accès remis', text: "Vous recevez le plan des bornes, les identifiants d'administration et une mesure finale, comparable à celle du départ.", items: ['Mesures avant et après', 'Plan des équipements', 'Accès à votre nom'] },
+    ],
+  }}
+  steps={{
+    tag: 'À VÉRIFIER VOUS-MÊME',
+    title: 'Trois tests avant de demander un devis',
+    items: [
+      { b: '01 · LE CÂBLE', text: "Branchez un ordinateur directement à la box. Si c'est lent aussi, le problème vient de la ligne ou de la box, pas du Wi-Fi." },
+      { b: '02 · LA DISTANCE', text: "Testez à côté de la box, puis dans la pièce gênante. Un grand écart indique un problème de couverture." },
+      { b: "03 · L'HEURE", text: "Refaites le test tôt le matin. Si tout va bien locaux vides, c'est le nombre d'appareils qui sature le réseau." },
+    ],
+  }}
+  links={[
+    { text: 'La panne est en cours et bloque votre activité ?', label: "Dépannage informatique d'entreprise", href: '/depannage-informatique-entreprise/' },
+    { text: 'Vous changez de locaux ou reprenez tout le réseau ?', label: 'Migration et infrastructure', href: '/migration-infrastructure/' },
+  ]}
+  faq={[
+    ["Un répéteur suffit-il ?", "Dans un petit local, parfois. Beaucoup de répéteurs partagent leur débit entre la box et vos appareils, ce qui ralentit l'ensemble. Une borne reliée par câble est plus stable."],
+    ["Faut-il tirer des câbles ?", "C'est préférable. Selon les locaux, je peux utiliser des prises existantes. Si un câblage important est nécessaire, il est chiffré à part et peut être confié à un électricien."],
+    ["Faut-il changer d'opérateur ?", "Rarement. Le test en filaire permet de le savoir en quelques minutes, avant toute dépense."],
+    ["Un Wi-Fi ouvert aux clients impose-t-il des obligations ?", "Oui, proposer un accès à internet au public peut entraîner des obligations de conservation de certaines données de connexion. Ce point est à cadrer avant l'ouverture, selon votre activité."],
+    ["Combien de bornes faut-il ?", "Cela dépend de la surface, des murs et du nombre d'appareils. Une visite permet de donner un nombre précis, plutôt qu'une estimation au mètre carré."],
+  ]}
+/>

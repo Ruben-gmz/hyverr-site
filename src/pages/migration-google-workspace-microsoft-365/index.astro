@@ -1,0 +1,58 @@
+---
+/** Page par problème : passer de Google Workspace à Microsoft 365. Le guide général reste /ressources/migrer-messagerie-microsoft-365/. */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/migration-google-workspace-microsoft-365/"
+  title="Migration Google Workspace vers Microsoft 365 · hyverr"
+  description="Passer de Google Workspace (Gmail, Drive) à Microsoft 365 : ce qui est transféré, ce qui ne l'est pas, et le déroulé de la bascule pour une TPE ou une PME."
+  name="Migration Google Workspace vers Microsoft 365"
+  serviceType="Migration Google Workspace vers Microsoft 365"
+  tag="MIGRATION · MICROSOFT 365"
+  h1="Passer de Google Workspace à Microsoft 365"
+  lead="Les e-mails sont la partie la plus simple. Ce sont les documents partagés, les droits et les habitudes de l'équipe qui demandent de la préparation. Je m'occupe de l'ensemble, avec une date de bascule décidée ensemble."
+  proof={['E-mails, agendas, contacts et fichiers', 'Date de bascule annoncée', 'Licences à votre nom']}
+  cards={{
+    tag: 'CE QUI EST TRANSFÉRÉ',
+    title: 'De Gmail et Drive vers Outlook et SharePoint',
+    items: [
+      { num: '01 · MESSAGERIE', title: 'Gmail vers Outlook', text: "Les messages, les agendas et les contacts sont copiés compte par compte. Les filtres sont repris eux aussi, mais désactivés, pour être vérifiés avant usage.", items: ['Historique des messages', 'Agendas et contacts', 'Filtres à réactiver'] },
+      { num: '02 · FICHIERS', title: 'Drive vers OneDrive et SharePoint', text: "Les fichiers personnels vont dans OneDrive, les Drive partagés dans SharePoint. C'est le bon moment pour revoir le classement.", items: ['Drive personnels', 'Drive partagés', 'Arborescence revue'] },
+      { num: '03 · DROITS', title: 'Partages et accès', text: "Les partages ne se retrouvent pas toujours à l'identique. Les droits sont redéfinis par équipe, puis contrôlés avec vous dossier par dossier.", items: ['Groupes par équipe', 'Partages externes revus', 'Contrôle des accès'] },
+      { num: '04 · POSTES', title: 'Ordinateurs et téléphones', text: "Outlook, Teams et OneDrive sont configurés sur chaque appareil, avec la double authentification activée pour tous.", items: ['Postes Windows et Mac', 'Téléphones', 'Double authentification'] },
+    ],
+  }}
+  assurance={{
+    tag: 'À SAVOIR AVANT',
+    title: 'Ce qui ne suit pas automatiquement',
+    lead: "Rien de bloquant, à condition de le savoir avant la bascule et de prévenir l'équipe.",
+    items: [
+      { b: 'AGENDAS ET CONTACTS', text: "Les agendas partagés, les réservations de salles et les réponses d'absence sont à recréer. Les couleurs des événements et les étiquettes des contacts sont perdues." },
+      { b: 'HISTORIQUE DES FICHIERS', text: "Par défaut, seule la dernière version de chaque fichier est copiée. Si vous avez besoin des versions précédentes, il faut le prévoir dès le départ." },
+      { b: 'TABLEURS AVANCÉS', text: "Les tableurs avec des scripts ou des fonctions propres à Google sont testés un par un, puis adaptés si nécessaire." },
+    ],
+  }}
+  steps={{
+    tag: 'DÉROULÉ',
+    title: 'Les quatre étapes de la bascule',
+    items: [
+      { b: '01 · INVENTAIRE', text: "Comptes, volumes, Drive partagés, alias, et surtout les services auxquels l'équipe se connecte avec son compte Google." },
+      { b: '02 · COPIE', text: "Les données sont copiées en arrière-plan pendant que tout le monde continue à travailler sur Google." },
+      { b: '03 · BASCULE', text: "Le domaine est dirigé vers Microsoft 365, puis une dernière synchronisation récupère les messages récents." },
+      { b: '04 · VÉRIFICATION', text: "Contrôle compte par compte, aide aux utilisateurs, et résiliation de Google seulement quand tout est validé." },
+    ],
+  }}
+  links={[
+    { text: "Vous partez d'une messagerie OVH, Orange ou d'un autre hébergeur ?", label: 'Lire le guide de migration', href: '/ressources/migrer-messagerie-microsoft-365/' },
+    { text: 'Vos fichiers sont sur un serveur plutôt que dans Drive ?', label: "Serveur de fichiers vers SharePoint", href: '/migration-serveur-fichiers-sharepoint/' },
+    { text: 'Toutes les opérations que je prends en charge.', label: 'Migration et infrastructure', href: '/migration-infrastructure/' },
+  ]}
+  faq={[
+    ["Faut-il vraiment quitter Google Workspace ?", "Pas forcément. Le changement a du sens si vos clients échangent surtout en Word et Excel, si un logiciel métier exige Microsoft 365 ou si vous payez déjà les deux. Sinon, je vous conseillerai de rester."],
+    ["L'équipe peut-elle travailler pendant la migration ?", "Oui. La copie se fait en arrière-plan. Seul le moment de la bascule demande de l'attention, et il est placé de préférence un soir ou un week-end."],
+    ["Que deviennent les Google Docs et Google Sheets ?", "Ils sont convertis pour s'ouvrir dans Word et Excel. La mise en page est généralement conservée, mais les documents importants et les tableurs complexes sont vérifiés avant la bascule."],
+    ["Nos comptes Google servent aussi à nous connecter à d'autres sites. Que faire ?", "C'est le point le plus souvent oublié. Ces accès sont listés pendant l'inventaire et modifiés avant la fermeture des comptes Google."],
+    ["Quand peut-on résilier Google Workspace ?", "Après quelques semaines d'utilisation sans anomalie, et une fois les fichiers contrôlés. Une résiliation trop rapide est la principale cause de perte de données."],
+  ]}
+/>

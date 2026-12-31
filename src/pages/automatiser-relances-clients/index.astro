@@ -1,0 +1,58 @@
+---
+/** Page par problème : relances de factures et de devis. */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/automatiser-relances-clients/"
+  title="Automatiser les relances clients et factures · hyverr"
+  description="Factures impayées, devis sans réponse : automatisez vos relances clients avec votre logiciel actuel, en gardant la main sur les cas sensibles. TPE et PME."
+  name="Automatiser les relances clients"
+  serviceType="Automatisation des relances clients"
+  tag="AUTOMATISATION · RELANCES"
+  h1="Automatiser vos relances clients, sans froisser personne"
+  lead="Relancer prend du temps, demande du tact et passe toujours après le reste. Je relie votre logiciel de facturation à votre messagerie pour que les rappels partent au bon moment, et s'arrêtent dès que le client a payé."
+  proof={['Avec votre logiciel actuel', "Validation possible avant l'envoi", 'Arrêt dès le paiement']}
+  scenes={{
+    tag: 'CONSTAT',
+    title: 'Vous vous reconnaissez ?',
+    items: [
+      "Les relances se font le jour où la trésorerie devient tendue.",
+      "Il faut pointer la banque et le tableau des factures avant d'oser écrire au client.",
+      "Un client a déjà reçu un rappel pour une facture qu'il avait payée.",
+      "Des devis restent sans réponse et personne ne sait lesquels rappeler.",
+      "Une seule personne connaît l'historique, et tout s'arrête pendant ses congés.",
+    ],
+  }}
+  cards={{
+    tag: 'CE QUE JE METS EN PLACE',
+    title: 'Un enchaînement clair, que vous réglez',
+    items: [
+      { num: '01 · FACTURES', title: 'Rappels de paiement', text: "Un message courtois avant l'échéance, un rappel après, puis un ton plus ferme. Les délais et les textes sont les vôtres, avec la facture jointe.", items: ['Avant et après échéance', 'Facture jointe', 'Textes à votre image'] },
+      { num: '02 · DEVIS', title: 'Suivi des devis envoyés', text: "Un devis sans réponse déclenche une relance ou une tâche pour le commercial. Les devis acceptés ou refusés sortent de la liste.", items: ['Relance programmée', 'Alerte au commercial', 'Devis perdus identifiés'] },
+      { num: '03 · EXCEPTIONS', title: 'Clients à traiter à part', text: "Litige en cours, client stratégique, échéancier accordé. Ces dossiers sont exclus des envois automatiques et vous sont signalés.", items: ['Liste des exclusions', 'Validation manuelle', 'Suivi des litiges'] },
+      { num: '04 · SUIVI', title: 'Vue sur les impayés', text: "Les montants dus, leur ancienneté et la dernière relance envoyée sont réunis au même endroit, à jour et sans ressaisie.", items: ['Montants par client', 'Ancienneté des retards', 'Historique des messages'] },
+    ],
+  }}
+  audience={{
+    tag: 'CE QUE DIT LA LOI',
+    title: 'Trois repères entre professionnels',
+    items: [
+      { b: '30 JOURS PAR DÉFAUT', text: "Sans accord particulier, le paiement est dû 30 jours après la réception des marchandises ou la fin de la prestation. Un autre délai peut être convenu, dans les limites légales." },
+      { b: 'PÉNALITÉS SANS RAPPEL', text: "Les pénalités de retard courent dès le lendemain de l'échéance, sans qu'une mise en demeure soit nécessaire." },
+      { b: '40 € PAR FACTURE', text: "Une indemnité forfaitaire de recouvrement est due pour chaque facture payée en retard. Elle doit figurer sur vos factures et dans vos conditions de vente." },
+    ],
+  }}
+  links={[
+    { text: 'Les autres tâches administratives qui peuvent se faire sans ressaisie.', label: 'Automatisation', href: '/automatisation/' },
+    { text: 'Le temps se perd aussi du côté des achats ?', label: 'Automatiser les factures fournisseurs', href: '/automatiser-factures-fournisseurs/' },
+    { text: 'De la demande du client au devis signé.', label: 'Lire le guide sur les devis', href: '/ressources/automatiser-devis/' },
+  ]}
+  faq={[
+    ["Mon logiciel de facturation propose déjà des relances. Est-ce suffisant ?", "Parfois oui, et je commence par vérifier cela. Un développement se justifie si vous voulez exclure certains clients, croiser les paiements reçus en banque ou prévenir la bonne personne dans l'équipe."],
+    ["Un client peut-il être relancé par erreur ?", "Le risque existe si les paiements ne sont pas à jour. C'est pourquoi l'état de la facture est vérifié juste avant chaque envoi, et qu'une validation manuelle peut être conservée."],
+    ["Les messages auront-ils l'air automatiques ?", "Ils partent de votre adresse, avec vos mots, le nom du contact et la référence de la facture. Le client vous répond directement."],
+    ["Quels logiciels peuvent être reliés ?", "Ceux qui permettent d'échanger des données, ou au minimum d'exporter la liste des factures. Je le vérifie pendant l'audit, avant tout engagement."],
+    ["Remplacez-vous une société de recouvrement ?", "Non. L'automatisation évite les oublis et accélère les paiements ordinaires. Un litige ou un impayé ancien relève d'un professionnel du recouvrement ou d'un avocat."],
+  ]}
+/>
