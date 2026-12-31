@@ -517,6 +517,19 @@ footer{background:linear-gradient(#010101,#020b33 18%,#010101 55%);border-top:1p
 .rgpd.bad{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;background:linear-gradient(var(--panel),var(--panel)) padding-box,conic-gradient(from var(--ha),#2c4cfd55 0deg,#2c4cfd55 190deg,#3d5cff 270deg,#9fb8ff 330deg,#e4ecff 350deg,#2c4cfd55 360deg) border-box;box-shadow:0 0 16px #2c4cfd38;animation:halo 2.6s linear infinite}.rgpd .fe{grid-column:2;margin-top:6px}
 .rgpd.bad input{box-shadow:0 0 10px #2c4cfd88}
 .fld input::placeholder{color:#4b4f5c}
+/* réservation d'un rappel */
+.rdv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0}
+.rdv>div{padding:48px clamp(20px,4vw,48px) 64px;display:flex;flex-direction:column;gap:22px}
+.rdv>div+div{border-left:1px solid var(--line)}
+.rdv h2{font-size:26px}
+.rdv-etat{color:var(--mute);font-size:15px}
+.rdv .need div{display:flex;flex-wrap:wrap;gap:8px}
+.rdv .need span:first-letter{text-transform:uppercase}
+.rdv .need input:not(:checked)+span{border-color:#84a8ff3d;color:#d3dbf6}
+.rdv-heures{font-variant-numeric:tabular-nums}
+.rdv [hidden]{display:none}
+.rdv>.ok{grid-column:1/-1;margin:48px clamp(20px,4vw,48px) 64px;padding:20px 22px;font-size:16px}
+@media(max-width:860px){.rdv{grid-template-columns:minmax(0,1fr)}.rdv>div+div{border-left:0;border-top:1px solid var(--line)}}
 
 /* Pages de service (assistance-maintenance) */
 /* bandeau bleu pleine largeur derrière le titre des pages. Il déborde de --fondu sous l'en-tête et s'éteint
