@@ -1,5 +1,8 @@
 # hyverr.fr — configuration Apache pour o2switch
 
+# Pas de liste des fichiers dans les dossiers (ex. /_astro/)
+Options -Indexes
+
 # HTTPS et domaine sans www
 RewriteEngine On
 RewriteCond %{HTTPS} !=on [OR]

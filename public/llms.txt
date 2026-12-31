@@ -1,0 +1,22 @@
+# hyverr
+
+> hyverr est le cabinet de Ruben Gomez, prestataire informatique indépendant pour les TPE et PME de Seine-et-Marne, de l'Est parisien et d'Île-de-France. Prestations sur devis, contact par le formulaire du site.
+
+## Services
+
+- [Automatisation des tâches](https://hyverr.fr/automatisation/) : devis, factures, relances, saisie et tableaux de bord.
+- [Outils internes sur mesure](https://hyverr.fr/outils-internes/) : applications métier quand le tableur ne suffit plus.
+- [Migration et infrastructure](https://hyverr.fr/migration-infrastructure/) : Microsoft 365, messagerie, réseau et serveurs.
+- [Assistance et maintenance informatique](https://hyverr.fr/assistance-maintenance/) : dépannage, sauvegardes, comptes et accès.
+- [Prestataire informatique en Seine-et-Marne](https://hyverr.fr/informatique-entreprise-seine-et-marne/) : zone d'intervention.
+
+## Guides
+
+- [Facture électronique obligatoire en 2027](https://hyverr.fr/ressources/facture-electronique-2027/)
+- [Migrer sa messagerie vers Microsoft 365](https://hyverr.fr/ressources/migrer-messagerie-microsoft-365/)
+- [Sauvegarde informatique d'une TPE](https://hyverr.fr/ressources/sauvegarde-informatique-tpe/)
+- [Automatiser ses devis](https://hyverr.fr/ressources/automatiser-devis/)
+
+## Informations
+
+- [Mentions légales](https://hyverr.fr/mentions-legales/)
