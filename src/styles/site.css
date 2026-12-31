@@ -54,6 +54,8 @@ header .in{max-width:1240px;margin:0 auto;height:60px;display:flex;align-items:c
 .ddm{position:absolute;top:100%;left:-18px;width:330px;background:#07080c;border:1px solid var(--line);border-radius:6px;padding:8px;box-shadow:0 18px 50px #000c;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s,transform .18s,visibility .18s}
 .dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:none}
 .dd:hover .chev,.dd:focus-within .chev{transform:rotate(180deg)}
+.ddm2{width:560px}
+.ddm2 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .ddm ul{list-style:none;margin:0;padding:0}
 .ddm li a{display:block;padding:10px 12px;border-radius:4px}
 .ddm li a:hover,.ddm li a:focus-visible,.ddm li a[aria-current=page]{background:#2c4cfd1f}
@@ -517,11 +519,16 @@ footer{background:linear-gradient(#010101,#020b33 18%,#010101 55%);border-top:1p
 .fld input::placeholder{color:#4b4f5c}
 
 /* Pages de service (assistance-maintenance) */
-/* bandeau bleu pleine largeur derrière le titre des pages : il s'arrête net sur la bande de points,
-   pour séparer l'en-tête du contenu. Côté texte, le bleu reste sombre pour garder la lisibilité. */
-.svc-top{position:relative;isolation:isolate;padding-top:160px;box-shadow:-1px 0 #ffffff1f,1px 0 #ffffff1f}
-.svc-top::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);border-bottom:1px solid #84a8ff66;background:radial-gradient(60% 95% at 88% 100%,#2c4cfd 0%,#2c4cfd00 72%),linear-gradient(180deg,#010101 0%,#061d5c 58%,#0b3596 100%)}
+/* bandeau bleu pleine largeur derrière le titre des pages. Il déborde de --fondu sous l'en-tête et s'éteint
+   par paliers jusqu'au noir, sans coupure avec le contenu. Côté texte, le bleu reste sombre pour la lisibilité.
+   Pas d'isolation ici : le dégradé doit passer derrière les sections suivantes. */
+.svc-top{--fondu:520px;position:relative;padding-top:160px}
+.svc-top::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw) calc(-1*var(--fondu));pointer-events:none;background:radial-gradient(58% 470px at 88% calc(100% - var(--fondu) - 210px),#2c4cfd 0%,#2c4cfdd9 18%,#2c4cfd94 38%,#2c4cfd47 60%,#2c4cfd14 82%,#2c4cfd00 100%),linear-gradient(180deg,#010101 0,#061d5c calc((100% - var(--fondu))*.58),#0a2f86 calc(100% - var(--fondu) - 60px),#09286f calc(100% - var(--fondu) + 60px),#061b4c calc(100% - var(--fondu) + 180px),#030e28 calc(100% - var(--fondu) + 310px),#02050f calc(100% - var(--fondu) + 420px),#010101 100%)}
 .svc-top .lead{color:#d3dbf6}
+/* filets clairs : les filets sombres habituels couperaient le dégradé */
+.svc-top+.gut{border-color:#84a8ff2e}
+.svc-top+.offer{border-top-color:#84a8ff2e}
+.wrap:has(>.svc-top){border-color:#84a8ff24}
 .svc-top .svc-crumb,.svc-top .svc-crumb a,.svc-top .article .meta{color:#a9b6e2}
 .svc-top .svc-crumb a{text-decoration:none}
 .svc-top .proof{color:#d3dbf6}
