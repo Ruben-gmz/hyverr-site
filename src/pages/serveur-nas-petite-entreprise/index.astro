@@ -1,0 +1,57 @@
+---
+/** Page par problème : choisir et installer un serveur ou un NAS. */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/serveur-nas-petite-entreprise/"
+  title="Serveur ou NAS pour petite entreprise · hyverr"
+  description="Serveur, NAS Synology ou cloud pour une petite entreprise : comment choisir, ce qui fait le prix, installation et sauvegarde hors site. Seine-et-Marne et 93."
+  name="Serveur ou NAS pour petite entreprise"
+  serviceType="Installation de serveur et de NAS pour entreprises"
+  tag="INFRASTRUCTURE · STOCKAGE"
+  h1="Serveur, NAS ou cloud, que choisir pour une petite entreprise ?"
+  lead="Beaucoup de petites structures achètent un serveur dont elles n'ont pas besoin, ou un NAS que personne ne sauvegarde. Je pars de vos logiciels et de vos fichiers pour choisir le bon équipement, puis je l'installe et je le documente."
+  proof={['Choix sans commission', 'Installation sur site', 'Sauvegarde hors site prévue']}
+  audience={{
+    tag: 'CHOISIR',
+    title: 'Trois solutions, trois usages',
+    items: [
+      { b: 'NAS', text: "Un boîtier de stockage pour partager des fichiers et sauvegarder les postes. Adapté aux fichiers lourds et aux équipes réunies au même endroit." },
+      { b: 'SERVEUR', text: "Nécessaire quand un logiciel métier ou une base de données doit être installé dans vos locaux, ou pour gérer de façon centralisée les comptes et les postes." },
+      { b: 'CLOUD', text: "Aucun matériel à entretenir, et un accès de partout. Adapté aux documents bureautiques et aux équipes mobiles, avec une bonne connexion." },
+    ],
+  }}
+  cards={{
+    tag: 'CE QUE JE METS EN PLACE',
+    title: "De l'achat du matériel à la première restauration",
+    items: [
+      { num: '01 · CHOIX', title: 'Matériel dimensionné', text: "Capacité, nombre de disques, puissance et marge pour les années à venir. Vous achetez le matériel directement, à votre nom.", items: ['Capacité utile réelle', 'Garantie et pièces', 'Achat à votre nom'] },
+      { num: '02 · INSTALLATION', title: 'Mise en service sur site', text: "Emplacement ventilé, onduleur, raccordement au réseau, comptes nominatifs et dossiers partagés avec les bons droits.", items: ['Onduleur', 'Comptes nominatifs', 'Dossiers et droits'] },
+      { num: '03 · SAUVEGARDE', title: 'Copie hors des locaux', text: "Plusieurs disques protègent d'une panne de disque, pas d'un vol, d'un incendie ou d'un rançongiciel. Une copie part donc à l'extérieur, et elle est testée.", items: ['Copie chiffrée hors site', 'Historique des versions', 'Test de restauration'] },
+      { num: '04 · SÉCURITÉ', title: 'Accès à distance protégé', text: "Un NAS ouvert directement sur internet est une cible. L'accès passe par un VPN ou un service sécurisé, avec double authentification et mises à jour suivies.", items: ['Pas d\'ouverture directe', 'Double authentification', 'Mises à jour'] },
+    ],
+  }}
+  assurance={{
+    tag: 'CE QUI FAIT LE PRIX',
+    title: 'Les éléments à comparer dans un devis',
+    lead: "Demandez toujours ce que coûtera la solution sur cinq ans, et pas seulement à l'achat.",
+    items: [
+      { b: 'MATÉRIEL', text: "La capacité utile est inférieure à la somme des disques achetés, et les disques coûtent souvent plus cher que le boîtier. L'onduleur est à compter aussi." },
+      { b: 'LICENCES', text: "Windows Server demande une licence pour le serveur, et le plus souvent des accès pour les utilisateurs. Un NAS n'a pas ce coût pour le partage de fichiers." },
+      { b: 'SERVICE', text: "La reprise des données, la configuration des postes et la sauvegarde hors site sont souvent oubliées dans les offres les moins chères." },
+    ],
+  }}
+  links={[
+    { text: 'Vous avez déjà Microsoft 365 et surtout des documents bureautiques ?', label: 'Serveur de fichiers vers SharePoint', href: '/migration-serveur-fichiers-sharepoint/' },
+    { text: 'La méthode pour ne rien perdre.', label: 'Lire le guide sauvegarde', href: '/ressources/sauvegarde-informatique-tpe/' },
+    { text: 'Les accès sont lents dans une partie des locaux ?', label: "Wi-Fi d'entreprise", href: '/installation-wifi-entreprise/' },
+  ]}
+  faq={[
+    ["Un NAS Synology suffit-il pour une petite entreprise ?", "Pour partager des fichiers et sauvegarder des postes, très souvent. Il ne remplace pas un serveur si votre logiciel métier exige Windows Server ou une base de données particulière."],
+    ["Un NAS est-il une sauvegarde ?", "Seulement si les données existent aussi ailleurs. Si vos fichiers ne sont que sur le NAS, une panne grave, un vol ou un chiffrement malveillant peut tout emporter."],
+    ["Pouvez-vous reprendre un NAS déjà installé ?", "Oui. Je vérifie l'état des disques, les mises à jour, les comptes, l'exposition sur internet et les sauvegardes, puis je vous remets une liste d'actions par priorité."],
+    ["Combien de temps dure une installation ?", "La mise en service se fait souvent en une journée. La copie des données peut durer plus longtemps selon le volume, sans empêcher l'équipe de travailler."],
+    ["Quelle durée de vie prévoir ?", "Il est prudent de prévoir un remplacement au bout d'environ cinq ans, et de surveiller les disques avant cela. La fin des mises à jour du fabricant est un bon signal."],
+  ]}
+/>

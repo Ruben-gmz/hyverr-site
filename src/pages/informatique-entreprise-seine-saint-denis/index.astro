@@ -1,0 +1,56 @@
+---
+/** Page de zone : Seine-Saint-Denis (gabarit ServiceLayout). */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/informatique-entreprise-seine-saint-denis/"
+  title="Entreprise informatique en Seine-Saint-Denis (93) · hyverr"
+  description="Dépannage, maintenance, Wi-Fi, migrations et automatisation pour les TPE et PME du 93, de Noisy-le-Grand à Saint-Denis. Un seul interlocuteur, audit offert."
+  name="Informatique d'entreprise en Seine-Saint-Denis"
+  serviceType="Services informatiques aux entreprises"
+  tag="SEINE-SAINT-DENIS · 93"
+  h1="Votre prestataire informatique en Seine-Saint-Denis"
+  lead="Bureaux partagés à Montreuil, atelier à Aulnay ou cabinet à Noisy-le-Grand, les besoins ne sont pas les mêmes. J'accompagne les TPE et PME du 93 à distance au quotidien, et sur site lorsque la situation le demande."
+  proof={['Sur site dans le 93, sur rendez-vous', 'Prise en charge à distance le jour même', 'Audit offert de 30 minutes']}
+  audience={{
+    tag: 'SELON VOS LOCAUX',
+    title: "L'informatique dépend aussi du lieu de travail",
+    items: [
+      { b: 'BUREAUX PARTAGÉS', text: "Le réseau appartient souvent au gestionnaire des lieux. Il faut alors protéger vos postes et vos partages comme sur un réseau public." },
+      { b: 'ATELIERS ET ENTREPÔTS', text: "Les rayonnages métalliques et les grands volumes perturbent le Wi-Fi. L'emplacement des bornes se décide après des mesures sur place." },
+      { b: 'COMMERCES ET CABINETS', text: "La caisse, le terminal de paiement ou le logiciel de rendez-vous ne peuvent pas s'arrêter. On prévoit donc une connexion de secours." },
+    ],
+  }}
+  cards={{
+    tag: 'SERVICES',
+    title: 'Les demandes que je prends en charge dans le 93',
+    items: [
+      { num: '01 · URGENCE', title: 'Dépannage', text: "Poste, messagerie, réseau ou fichiers inaccessibles. Je commence à distance et je me déplace si nécessaire.", items: ['Postes Windows et Mac', 'Messagerie', 'Réseau et imprimantes'], href: '/depannage-informatique-entreprise/', more: "Dépannage d'entreprise" },
+      { num: '02 · AU QUOTIDIEN', title: 'Assistance et maintenance', text: "Un suivi régulier de vos postes, de vos comptes et de vos sauvegardes, avec la même personne à chaque échange.", items: ['Support aux utilisateurs', 'Arrivées et départs', 'Sauvegardes testées'], href: '/assistance-maintenance/', more: 'Assistance et maintenance' },
+      { num: '03 · LOCAUX', title: 'Wi-Fi et réseau', text: "Couverture des bureaux, ateliers et surfaces de vente, réseau invités et raccordement de nouveaux locaux.", items: ['Mesures sur place', 'Bornes professionnelles', 'Réseau invités'], href: '/installation-wifi-entreprise/', more: "Wi-Fi d'entreprise" },
+      { num: '04 · PROJET', title: 'Automatisation et outils', text: "Relances, factures, saisies et suivis qui reposent encore sur des tableurs. L'essentiel du projet se mène à distance.", items: ['Relances clients', 'Factures fournisseurs', 'Applications métier'], href: '/automatisation/', more: 'Automatisation' },
+    ],
+  }}
+  zone={{
+    tag: 'COMMUNES',
+    title: "Où j'interviens en Seine-Saint-Denis",
+    lead: "Les secteurs proches de la Seine-et-Marne sont les plus rapides à rejoindre. Ailleurs dans le département, les déplacements sont planifiés avec vous.",
+    groups: [
+      { b: 'EST ET BORDS DE MARNE', text: "Noisy-le-Grand, Neuilly-sur-Marne, Neuilly-Plaisance, Gagny, Villemomble, Le Raincy, Montfermeil et Rosny-sous-Bois." },
+      { b: 'MONTREUIL ET EST PARISIEN', text: "Montreuil, Bagnolet, Les Lilas, Romainville, Noisy-le-Sec, Pantin, Bobigny et Bondy." },
+      { b: 'AULNAY ET LE NORD-EST', text: "Aulnay-sous-Bois, Sevran, Villepinte, Tremblay-en-France, Livry-Gargan, Le Blanc-Mesnil, Drancy et Le Bourget." },
+      { b: 'SAINT-DENIS ET PLAINE COMMUNE', text: "Saint-Denis, Saint-Ouen-sur-Seine, Aubervilliers, La Courneuve, Stains et Épinay-sur-Seine." },
+    ],
+  }}
+  links={[
+    { text: 'Votre entreprise est de l\'autre côté de la limite du département ?', label: 'Seine-et-Marne (77)', href: '/informatique-entreprise-seine-et-marne/' },
+  ]}
+  faq={[
+    ["Vous déplacez-vous dans tout le 93 ?", "Oui, sur rendez-vous. Une grande partie des demandes se règle à distance, ce qui évite d'attendre un déplacement."],
+    ["Les déplacements sont-ils facturés ?", "Les conditions de déplacement sont précisées dans le devis, avant toute intervention."],
+    ["Nos bureaux sont dans un espace partagé. Pouvez-vous intervenir ?", "Oui. J'interviens sur vos postes et vos comptes, et je vois avec le gestionnaire ce qui concerne son réseau."],
+    ["Pouvez-vous suivre deux sites, l'un dans le 93 et l'autre dans le 77 ?", "Oui. Les deux sites peuvent partager les mêmes fichiers, la même messagerie et les mêmes règles de sécurité, avec un seul interlocuteur."],
+    ["Comment obtenir un devis ?", "Décrivez votre besoin dans le formulaire. Je vous réponds sous 24 h ouvrées, puis un audit offert de 30 minutes permet d'établir le devis."],
+  ]}
+/>

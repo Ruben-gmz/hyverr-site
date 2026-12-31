@@ -9,6 +9,18 @@
 - [Migration et infrastructure](https://hyverr.fr/migration-infrastructure/) : Microsoft 365, messagerie, réseau et serveurs.
 - [Assistance et maintenance informatique](https://hyverr.fr/assistance-maintenance/) : dépannage, sauvegardes, comptes et accès.
 - [Prestataire informatique en Seine-et-Marne](https://hyverr.fr/informatique-entreprise-seine-et-marne/) : zone d'intervention.
+- [Prestataire informatique en Seine-Saint-Denis](https://hyverr.fr/informatique-entreprise-seine-saint-denis/) : zone d'intervention.
+
+## Besoins fréquents
+
+- [Dépannage informatique d'entreprise, 77 et 93](https://hyverr.fr/depannage-informatique-entreprise/)
+- [Prix d'un logiciel sur mesure](https://hyverr.fr/logiciel-sur-mesure-prix/)
+- [Automatiser les relances clients](https://hyverr.fr/automatiser-relances-clients/)
+- [Automatiser les factures fournisseurs](https://hyverr.fr/automatiser-factures-fournisseurs/)
+- [Google Workspace vers Microsoft 365](https://hyverr.fr/migration-google-workspace-microsoft-365/)
+- [Serveur de fichiers vers SharePoint](https://hyverr.fr/migration-serveur-fichiers-sharepoint/)
+- [Serveur ou NAS pour petite entreprise](https://hyverr.fr/serveur-nas-petite-entreprise/)
+- [Installation Wi-Fi d'entreprise](https://hyverr.fr/installation-wifi-entreprise/)
 
 ## Guides
 

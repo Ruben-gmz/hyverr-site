@@ -3,6 +3,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
 import { guides } from '../../data/guides';
+import { besoins } from '../../data/besoins';
 ---
 
 <SiteLayout
@@ -22,6 +23,19 @@ import { guides } from '../../data/guides';
     <div><div class="num">{g.tag}</div><h3>{g.title}</h3><p>{g.text}</p><a class="more" href={g.href}>Lire le guide →</a></div>
   ))}
 </div>
+<div class="gut"></div>
+<section id="besoins">
+  <div class="pad" style="padding-bottom:48px">
+    <span class="tag">BESOINS FRÉQUENTS</span>
+    <h2>Partir de votre problème</h2>
+    <p class="lead" style="margin-top:22px">Une page par situation, avec ce que je mets en place et les réponses aux questions courantes.</p>
+  </div>
+  <div class="offer">
+    {besoins.map((b) => (
+      <div><h3>{b.label}</h3><p>{b.desc}.</p><a class="more" href={b.href}>Voir la page →</a></div>
+    ))}
+  </div>
+</section>
 </div>
 </main>
 </SiteLayout>

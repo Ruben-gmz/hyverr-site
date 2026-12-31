@@ -1,0 +1,58 @@
+---
+/** Page par problème : traitement des factures fournisseurs. */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/automatiser-factures-fournisseurs/"
+  title="Automatiser les factures fournisseurs en PME · hyverr"
+  description="Réception, saisie, validation et classement des factures fournisseurs sans recopie, avec vos logiciels actuels et la facture électronique. Audit offert."
+  name="Automatiser les factures fournisseurs"
+  serviceType="Automatisation des factures fournisseurs"
+  tag="AUTOMATISATION · ACHATS"
+  h1="Automatiser vos factures fournisseurs, de la réception au classement"
+  lead="Télécharger la pièce jointe, la renommer, recopier le montant, demander l'accord, transmettre au comptable. Chaque facture prend quelques minutes, et elles s'additionnent toute l'année. Une grande partie de ce parcours peut se faire sans vous."
+  proof={['Avec vos logiciels actuels', 'Contrôle humain conservé', 'Compatible avec la réforme']}
+  scenes={{
+    tag: 'CONSTAT',
+    title: 'Vous vous reconnaissez ?',
+    items: [
+      "Les factures arrivent par e-mail, par courrier et sur une dizaine d'espaces clients.",
+      "Les montants sont recopiés à la main dans un tableau, puis une seconde fois en comptabilité.",
+      "Une facture attend une validation, mais personne ne sait qui doit la donner.",
+      "Le comptable réclame chaque mois les mêmes pièces manquantes.",
+      "La même facture a déjà été payée deux fois.",
+    ],
+  }}
+  cards={{
+    tag: 'CE QUI PEUT ÊTRE AUTOMATISÉ',
+    title: 'Quatre étapes, à traiter une par une',
+    items: [
+      { num: '01 · COLLECTE', title: 'Regrouper les factures', text: "Les pièces reçues par e-mail ou déposées dans un dossier sont réunies au même endroit, renommées selon une règle unique et classées.", items: ['Pièces jointes récupérées', 'Noms de fichiers homogènes', 'Classement par fournisseur'] },
+      { num: '02 · LECTURE', title: 'Extraire les informations', text: "Fournisseur, date, numéro, montants et TVA sont lus automatiquement. Une facture douteuse est signalée pour vérification, jamais devinée.", items: ['Montants et TVA', 'Détection des doublons', 'Cas douteux signalés'] },
+      { num: '03 · VALIDATION', title: 'Demander le bon accord', text: "Selon le montant ou le service, la facture est envoyée à la bonne personne, qui valide ou refuse depuis son téléphone ou son ordinateur.", items: ['Circuit par montant', 'Rappel si oubli', 'Trace de chaque décision'] },
+      { num: '04 · TRANSMISSION', title: 'Alimenter la comptabilité', text: "Les factures validées rejoignent votre logiciel ou le dossier de votre expert-comptable, avec la liste de ce qui manque encore.", items: ['Envoi au logiciel comptable', 'Pièces manquantes listées', 'Échéancier des paiements'] },
+    ],
+  }}
+  assurance={{
+    tag: 'FACTURE ÉLECTRONIQUE',
+    title: 'Ce que la réforme change pour vos achats',
+    items: [
+      { b: 'RÉCEPTION', text: "Depuis le 1er septembre 2026, toute entreprise doit pouvoir recevoir des factures électroniques, par une plateforme agréée." },
+      { b: 'ÉMISSION', text: "Les PME et les microentreprises devront aussi en émettre à partir du 1er septembre 2027. Vos petits fournisseurs basculeront donc progressivement." },
+      { b: 'EN PRATIQUE', text: "Les deux formats vont coexister pendant plusieurs mois. Il faut traiter les PDF actuels et préparer l'arrivée des données déjà structurées." },
+    ],
+  }}
+  links={[
+    { text: 'Calendrier, obligations et étapes de préparation.', label: 'Lire le guide de la facture électronique', href: '/ressources/facture-electronique-2027/' },
+    { text: 'Le retard vient plutôt de vos clients ?', label: 'Automatiser les relances clients', href: '/automatiser-relances-clients/' },
+    { text: 'Toutes les tâches répétitives que je peux automatiser.', label: 'Automatisation', href: '/automatisation/' },
+  ]}
+  faq={[
+    ["La facture électronique rend-elle cette automatisation inutile ?", "Non. Elle supprime une partie de la saisie, mais pas la validation interne, l'affectation à un chantier ou à un service, ni le suivi des paiements. Votre plateforme agréée peut toutefois déjà couvrir certaines étapes, et je le vérifie d'abord."],
+    ["La lecture automatique est-elle fiable ?", "Elle est bonne sur les factures nettes et régulières, moins sur les scans de mauvaise qualité. Les totaux sont recalculés et tout écart est présenté à une personne avant d'aller plus loin."],
+    ["Faut-il changer de logiciel comptable ?", "Dans la plupart des cas, non. On part de ce que votre logiciel sait importer, et de ce que demande votre expert-comptable."],
+    ["Mes factures passent-elles par une intelligence artificielle ?", "Seulement si vous l'acceptez. Je vous indique quel service lit les documents, où ils sont traités et combien de temps ils sont conservés, avant la mise en place."],
+    ["À partir de combien de factures est-ce rentable ?", "Cela dépend du temps passé sur chacune. Nous le mesurons ensemble pendant l'audit. Si le gain ne couvre pas la mise en place, je vous le dis."],
+  ]}
+/>

@@ -33,7 +33,7 @@ interface Props {
   links?: { text: string; label: string; href: string }[];
   faq: [string, string][];
   /** Remplace la section « Zone d'intervention » par défaut. */
-  zone?: Block;
+  zone?: Block & { groups?: Item[] };
 }
 
 const p = Astro.props;
@@ -43,7 +43,7 @@ const villes = [
   'Marne-la-Vallée', 'Chelles', 'Torcy', 'Lagny-sur-Marne', 'Bussy-Saint-Georges', 'Serris',
   'Meaux', 'Pontault-Combault', 'Noisy-le-Grand', 'Champigny-sur-Marne', 'Montreuil', 'Paris',
 ];
-const zone: Block = p.zone ?? {
+const zone: Block & { groups?: Item[] } = p.zone ?? {
   tag: "ZONE D'INTERVENTION",
   title: 'Seine-et-Marne, Est parisien et Paris',
   lead: `J'interviens sur site en Seine-et-Marne, dans le Val-de-Marne, en Seine-Saint-Denis et à Paris, notamment à ${villes.slice(0, -1).join(', ')} et ${villes[villes.length - 1]}. Le travail à distance est possible partout en France.`,
@@ -171,6 +171,7 @@ const down = '<svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg>';
   <span class="tag">{zone.tag}</span>
   <h2>{zone.title}</h2>
   {zone.lead && <p class="lead" style="margin-top:22px">{zone.lead}</p>}
+  {zone.groups && <div class="svc-zones">{zone.groups.map((g) => <div><b>{g.b}</b>{g.text}</div>)}</div>}
   {p.links && (
     <ul class="svc-links">
       {p.links.map((l) => <li><span>{l.text}</span> <a href={l.href}>{l.label} →</a></li>)}

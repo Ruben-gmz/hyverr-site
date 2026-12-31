@@ -65,12 +65,15 @@ const jsonLd = [
 <SiteLayout title={p.title} description={p.description} jsonLd={jsonLd}>
 <main id="contenu">
 <div class="wrap">
-<article class="pad svc-top article">
+<div class="pad svc-top"><div class="article">
   <nav class="svc-crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/ressources/">Ressources</a><span aria-hidden="true">/</span><span aria-current="page">{p.crumb}</span></nav>
   <span class="tag">{p.tag}</span>
   <h1>{p.h1}</h1>
   <p class="meta">Mis à jour le {dateFr} · Ruben Gomez, hyverr</p>
   <p class="lead" style="margin-top:28px">{p.lead}</p>
+</div></div>
+<div class="gut"></div>
+<article class="pad article">
 
   <slot />
 

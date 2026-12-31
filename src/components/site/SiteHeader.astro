@@ -1,9 +1,10 @@
 ---
 import Logo from './Logo.astro';
+import { besoins } from '../../data/besoins';
 /**
- * En-tête fixe : logo, navigation principale (menu Services déroulant sur
+ * En-tête fixe : logo, navigation principale (menus Services et Besoins déroulants sur
  * ordinateur, menu replié sur mobile) et bouton audit.
- * Le menu Services s'ouvre au survol et au focus clavier (:focus-within),
+ * Ces menus s'ouvrent au survol et au focus clavier (:focus-within),
  * le menu mobile repose sur <details> : les deux fonctionnent sans JavaScript.
  */
 const path = Astro.url.pathname;
@@ -20,10 +21,14 @@ const links = [
   { href: '/ressources/', label: 'Guides' },
   { href: '/#faq', label: 'FAQ' },
 ];
-const zone = { href: '/informatique-entreprise-seine-et-marne/', label: 'Intervention en Seine-et-Marne' };
+const zones = [
+  { href: '/informatique-entreprise-seine-et-marne/', label: 'Intervention en Seine-et-Marne' },
+  { href: '/informatique-entreprise-seine-saint-denis/', label: 'Intervention en Seine-Saint-Denis' },
+];
 
 const current = (href: string) => (path === href ? 'page' : undefined);
 const inServices = services.some((s) => s.href === path);
+const inBesoins = besoins.some((b) => b.href === path);
 const arrow = '<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 ---
 <header><div class="in">
@@ -38,7 +43,17 @@ const arrow = '<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
             <li><a href={s.href} aria-current={current(s.href)}><b>{s.label}</b><small>{s.desc}</small></a></li>
           ))}
         </ul>
-        <a class="ddz" href={zone.href} aria-current={current(zone.href)}>{zone.label} →</a>
+        {zones.map((z) => <a class="ddz" href={z.href} aria-current={current(z.href)}>{z.label} →</a>)}
+      </div>
+    </div>
+    <div class="dd">
+      <a href="/ressources/#besoins" class:list={['ddt', { on: inBesoins }]} aria-haspopup="true">Besoins<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a>
+      <div class="ddm ddm2">
+        <ul>
+          {besoins.map((b) => (
+            <li><a href={b.href} aria-current={current(b.href)}><b>{b.label}</b><small>{b.desc}</small></a></li>
+          ))}
+        </ul>
       </div>
     </div>
     {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
@@ -51,7 +66,9 @@ const arrow = '<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
       <nav class="mpanel" aria-label="Navigation mobile">
         <small>SERVICES</small>
         {services.map((s) => <a href={s.href} aria-current={current(s.href)}>{s.label}</a>)}
-        <a href={zone.href} aria-current={current(zone.href)}>{zone.label}</a>
+        {zones.map((z) => <a href={z.href} aria-current={current(z.href)}>{z.label}</a>)}
+        <small>BESOINS FRÉQUENTS</small>
+        {besoins.map((b) => <a href={b.href} aria-current={current(b.href)}>{b.label}</a>)}
         <small>HYVERR</small>
         {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
         <a href="/#contact">Demander un audit offert</a>

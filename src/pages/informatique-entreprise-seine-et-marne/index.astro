@@ -5,8 +5,8 @@ import ServiceLayout from '../../layouts/ServiceLayout.astro';
 
 <ServiceLayout
   path="/informatique-entreprise-seine-et-marne/"
-  title="Prestataire informatique en Seine-et-Marne (77) · hyverr"
-  description="Maintenance, dépannage, automatisation et migrations pour les entreprises de Seine-et-Marne : Marne-la-Vallée, Chelles, Meaux, Torcy, Lagny. Audit offert."
+  title="Prestataire et entreprise informatique en Seine-et-Marne (77)"
+  description="Dépannage, service informatique, maintenance et automatisation pour les entreprises du 77 : Marne-la-Vallée, Chelles, Meaux, Melun, Pontault. Audit offert."
   name="Informatique d'entreprise en Seine-et-Marne"
   serviceType="Services informatiques aux entreprises"
   tag="SEINE-ET-MARNE · 77"
@@ -44,9 +44,20 @@ import ServiceLayout from '../../layouts/ServiceLayout.astro';
   zone={{
     tag: 'COMMUNES',
     title: 'Où j\'interviens en Seine-et-Marne',
-    lead: "Marne-la-Vallée (Torcy, Lognes, Noisiel, Champs-sur-Marne, Bussy-Saint-Georges, Serris, Chessy), Chelles, Lagny-sur-Marne, Meaux, Claye-Souilly, Pontault-Combault, Roissy-en-Brie, Ozoir-la-Ferrière, ainsi que le reste du département sur rendez-vous. J'interviens également dans le Val-de-Marne, en Seine-Saint-Denis et à Paris.",
+    lead: "Le nord-ouest du département est couvert en priorité. Pour le centre, le sud et l'est, les déplacements sont planifiés sur rendez-vous, et le dépannage commence à distance.",
+    groups: [
+      { b: "MARNE-LA-VALLÉE ET VAL D'EUROPE", text: 'Torcy, Noisiel, Lognes, Champs-sur-Marne, Bussy-Saint-Georges, Montévrain, Serris et Chessy.' },
+      { b: 'CHELLES, LAGNY ET CLAYE', text: 'Chelles, Vaires-sur-Marne, Lagny-sur-Marne, Thorigny-sur-Marne et Claye-Souilly.' },
+      { b: 'MEAUX ET LE NORD', text: 'Meaux, Nanteuil-lès-Meaux, Mitry-Mory, Dammartin-en-Goële et La Ferté-sous-Jouarre.' },
+      { b: 'PONTAULT, OZOIR ET LA BRIE', text: 'Pontault-Combault, Roissy-en-Brie, Ozoir-la-Ferrière, Gretz-Armainvilliers, Tournan-en-Brie et Brie-Comte-Robert.' },
+      { b: 'MELUN ET SÉNART', text: 'Melun, Dammarie-les-Lys, Le Mée-sur-Seine, Savigny-le-Temple, Combs-la-Ville, Moissy-Cramayel et Lieusaint.' },
+      { b: "SUD ET EST DU DÉPARTEMENT", text: 'Fontainebleau, Avon, Nemours, Montereau-Fault-Yonne, Provins et Coulommiers.' },
+    ],
   }}
   links={[
+    { text: "Une panne bloque votre activité aujourd'hui ?", label: "Dépannage informatique d'entreprise", href: '/depannage-informatique-entreprise/' },
+    { text: 'Le Wi-Fi ne couvre pas tous vos locaux ?', label: "Installation Wi-Fi d'entreprise", href: '/installation-wifi-entreprise/' },
+    { text: 'Votre entreprise est en Seine-Saint-Denis ?', label: "Villes d'intervention dans le 93", href: '/informatique-entreprise-seine-saint-denis/' },
     { text: 'Facture électronique obligatoire en 2027 : ce que doit préparer une TPE.', label: 'Lire le guide', href: '/ressources/facture-electronique-2027/' },
   ]}
   faq={[

@@ -1,0 +1,58 @@
+---
+/** Page par problème : serveur de fichiers vers SharePoint. */
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+---
+
+<ServiceLayout
+  path="/migration-serveur-fichiers-sharepoint/"
+  title="Migrer un serveur de fichiers vers SharePoint · hyverr"
+  description="Remplacer le serveur de fichiers d'une TPE ou PME par SharePoint : tri, droits, limites à connaître, bascule et cas où il vaut mieux garder un serveur."
+  name="Serveur de fichiers vers SharePoint"
+  serviceType="Migration de serveur de fichiers vers SharePoint"
+  tag="MIGRATION · FICHIERS"
+  h1="Remplacer votre serveur de fichiers par SharePoint"
+  lead="Vous payez déjà Microsoft 365, et le serveur du placard vieillit. Y déplacer vos fichiers permet de travailler de partout, sans VPN. Encore faut-il trier avant de copier, et vérifier que vos logiciels suivent."
+  proof={['Tri avant la copie', 'Droits par équipe', 'Serveur conservé en lecture seule au départ']}
+  scenes={{
+    tag: 'CONSTAT',
+    title: 'Vous vous reconnaissez ?',
+    items: [
+      "Le serveur est ancien, et son remplacement est repoussé chaque année.",
+      "Il tourne sous Windows Server 2016, dont le support prend fin le 12 janvier 2027.",
+      "Le télétravail passe par un VPN lent, alors chacun garde des copies sur son poste.",
+      "Personne ne sait plus qui a accès au dossier de la direction.",
+      "Les versions d'un même document portent des noms comme « final 3 ».",
+    ],
+  }}
+  cards={{
+    tag: 'CE QUE JE PRENDS EN CHARGE',
+    title: "Du tri des dossiers à l'arrêt du serveur",
+    items: [
+      { num: '01 · TRI', title: 'Inventaire et ménage', text: "Je mesure les volumes et je repère les doublons, les dossiers inutilisés et les fichiers trop lourds. Copier dix ans de désordre ne rend service à personne.", items: ['Volumes par dossier', 'Archives mises à part', 'Doublons repérés'] },
+      { num: '02 · STRUCTURE', title: 'Espaces et droits', text: "Un espace par équipe ou par activité, avec des droits simples donnés à des groupes, plutôt que des exceptions fichier par fichier.", items: ['Un espace par équipe', 'Groupes d\'accès', 'Partage externe encadré'] },
+      { num: '03 · COPIE', title: 'Transfert et contrôle', text: "Une première copie est faite en avance, puis une seconde ne reprend que les changements. Les fichiers refusés sont listés et corrigés.", items: ['Copie en deux temps', 'Noms interdits corrigés', "Rapport d'écart"] },
+      { num: '04 · POSTES', title: 'Accès au quotidien', text: "Les dossiers utiles apparaissent dans l'explorateur de chaque poste. L'équipe apprend à partager un lien plutôt qu'une pièce jointe.", items: ['Synchronisation OneDrive', 'Versions des documents', 'Prise en main'] },
+    ],
+  }}
+  audience={{
+    tag: 'LIMITES',
+    title: "Quand SharePoint n'est pas la bonne réponse",
+    items: [
+      { b: 'LOGICIEL INSTALLÉ SUR LE SERVEUR', text: "Une base de comptabilité ou un logiciel métier ne se déplace pas dans SharePoint. Il faut une version en ligne, ou garder un serveur pour cet usage." },
+      { b: 'FICHIERS TRÈS LOURDS', text: "La vidéo, la photo en volume et les plans liés entre eux se travaillent mieux sur un NAS local, avec une copie hors site." },
+      { b: 'TRÈS GRAND NOMBRE DE FICHIERS', text: "Microsoft recommande de ne pas synchroniser plus de 300 000 éléments par poste. Au-delà, les espaces doivent être découpés." },
+    ],
+  }}
+  links={[
+    { text: 'Un stockage local reste plus adapté à votre activité ?', label: 'Serveur ou NAS pour petite entreprise', href: '/serveur-nas-petite-entreprise/' },
+    { text: 'Vos fichiers sont dans Google Drive ?', label: 'Google Workspace vers Microsoft 365', href: '/migration-google-workspace-microsoft-365/' },
+    { text: 'Toutes les opérations que je prends en charge.', label: 'Migration et infrastructure', href: '/migration-infrastructure/' },
+  ]}
+  faq={[
+    ["SharePoint est-il inclus dans notre abonnement ?", "Il fait partie de la plupart des abonnements Microsoft 365 destinés aux entreprises, avec un espace de stockage commun. Je vérifie votre formule et l'espace disponible avant de commencer."],
+    ["Peut-on travailler sans connexion internet ?", "Oui, sur les fichiers synchronisés sur le poste. Les modifications remontent au retour de la connexion. Une ligne internet stable reste nécessaire au quotidien."],
+    ["Faut-il encore une sauvegarde ?", "Oui. SharePoint conserve les versions et une corbeille pendant une durée limitée, ce qui ne remplace pas une sauvegarde indépendante."],
+    ["Que devient l'ancien serveur ?", "Il passe en lecture seule pendant quelques semaines, par sécurité. Il est ensuite archivé, puis arrêté et effacé avec votre accord."],
+    ["Nos serveurs sous Windows Server 2016 vont-ils s'arrêter en janvier 2027 ?", "Non, ils continueront à fonctionner. Ils ne recevront plus les mises à jour de sécurité courantes après le 12 janvier 2027, ce qui rend leur remplacement prioritaire s'ils sont reliés à internet."],
+  ]}
+/>
