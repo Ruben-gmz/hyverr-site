@@ -45,6 +45,8 @@ de rien, il met en forme : tout le contenu vient du frontmatter.
   la page `assistance-maintenance`, à migrer.
 - **Logo** : croix et « hyverr » en Syne 700, à toutes les tailles, via `src/components/site/Logo.astro`. Blanc,
   animé en boucle de 10 s : la croix roule et efface le nom, puis un reflet arc-en-ciel le traverse.
+- **Éléments communs** : ce qui apparaît sur toutes les pages (en-tête, pied de page, logo, traits animés derrière le grand
+  « hyverr ») vit dans `src/components/site/` et `src/scripts/commun.js`. Ne jamais le mettre dans un script de l'accueil.
 - **Boutons** : `.btn`, angles droits, flèche dans sa case, texte sans capitales. `.btn.p` (action principale) a la
   case bleue et un contour où circule le reflet arc-en-ciel du logo.
 - **Hébergement o2switch** (pas Netlify) : le formulaire poste vers `public/contact.php`.
