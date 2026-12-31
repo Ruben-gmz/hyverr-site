@@ -3,8 +3,18 @@ import Logo from './Logo.astro';
 import { besoins } from '../../data/besoins';
 /** Pied de page : colonnes de liens, mentions, wordmark et faisceaux. */
 const year = new Date().getFullYear();
+// Inutile d'inviter à réserver sur la page de réservation elle-même.
+const surRappel = Astro.url.pathname.startsWith('/rappel');
 ---
 <footer><div class="wrap">
+  {!surRappel && <section class="fappel" aria-labelledby="fappel-titre">
+    <div>
+      <span class="tag">Appel de 20 minutes</span>
+      <h2 id="fappel-titre">Réserver un appel</h2>
+      <p>Choisissez le jour et l'heure, je vous appelle. Sans engagement.</p>
+    </div>
+    <a class="btn p" href="/rappel/">Choisir un créneau<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  </section>}
   <div class="fcols">
     <div><Logo /></div>
     <div><h5>Projets</h5><a href="/automatisation/">Automatisation</a><a href="/outils-internes/">Outils internes</a><a href="/migration-infrastructure/">Migration et infrastructure</a></div>
