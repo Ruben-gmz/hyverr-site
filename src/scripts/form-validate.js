@@ -41,7 +41,7 @@
     nom: (v) => (v.length < 2 ? 'Indiquez votre nom et prénom.' : ''),
     entreprise: (v) => (!v ? 'Indiquez le nom de votre entreprise.' : ''),
     email: (v) => (!v ? 'Indiquez votre adresse e-mail.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Adresse e-mail invalide, par exemple nom@entreprise.fr.' : ''),
-    telephone: (v) => (telOk(v) ? '' : 'Numéro incomplet : 10 chiffres attendus, par exemple 06 12 34 56 78.'),
+    telephone: (v) => (!v && tel.required ? 'Indiquez le numéro à appeler.' : telOk(v) ? '' : 'Numéro incomplet : 10 chiffres attendus, par exemple 06 12 34 56 78.'),
     message: (v) => (v.length < 10 ? 'Décrivez votre besoin en quelques mots.' : ''),
   };
 

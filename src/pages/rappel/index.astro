@@ -1,0 +1,52 @@
+---
+/** Réservation d'un rappel. Les créneaux viennent de /rappel.php, réglages en tête de ce fichier. */
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const arrow = '<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+---
+
+<SiteLayout
+  title="Réserver un rappel · hyverr"
+  description="Choisissez le jour et l'heure, je vous appelle. Un échange de 20 minutes sur votre informatique, vos outils ou vos tâches répétitives, sans engagement."
+>
+<main id="contenu">
+<div class="wrap">
+<section class="pad svc-top">
+  <nav class="svc-crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Réserver un rappel</span></nav>
+  <span class="tag">RAPPEL TÉLÉPHONIQUE</span>
+  <h1>Choisissez l'heure, je vous appelle</h1>
+  <p class="lead">Vingt minutes pour expliquer votre besoin de vive voix et savoir si je peux vous aider. Sans engagement.</p>
+</section>
+<div class="gut"></div>
+<form class="cf rdv" method="post" action="/rappel.php" id="rdv">
+  <p hidden aria-hidden="true"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore="true"></label></p>
+  <input type="hidden" name="creneau">
+  <div class="rdv-choix">
+    <h2>1. Le créneau</h2>
+    <p class="rdv-etat" role="status">Chargement des créneaux…</p>
+    <fieldset class="need rdv-jours" hidden><legend>Jour</legend><div></div></fieldset>
+    <fieldset class="need rdv-heures" hidden><legend>Heure de Paris</legend><div></div></fieldset>
+    <noscript><p class="rdv-etat">La réservation a besoin de JavaScript. Vous pouvez aussi <a class="svc-inline" href="/#contact">décrire votre besoin</a> et indiquer vos disponibilités.</p></noscript>
+  </div>
+  <div class="rdv-infos">
+    <h2>2. Vos coordonnées</h2>
+    <div class="row2">
+      <label class="fld"><span>Nom et prénom *</span><input name="nom" required maxlength="80" autocomplete="name"></label>
+      <label class="fld"><span>Entreprise *</span><input name="entreprise" required maxlength="120" autocomplete="organization"></label>
+      <label class="fld"><span>Téléphone *</span><input type="tel" name="telephone" required autocomplete="tel"></label>
+      <label class="fld"><span>Adresse e-mail *</span><input type="email" name="email" required autocomplete="email"></label>
+    </div>
+    <label class="fld"><span>Sujet de l'appel</span><input name="sujet" maxlength="300" placeholder="Par exemple, automatiser mes relances"></label>
+    <label class="rgpd"><input type="checkbox" name="consentement" value="oui" required><span>J'accepte que ces informations soient utilisées pour organiser ce rappel. <a class="svc-inline" href="/confidentialite/">En savoir plus</a></span></label>
+    <div class="send"><button class="btn p" type="submit">Réserver ce rappel <i aria-hidden="true" set:html={arrow} /></button><small id="rdv-recap" aria-live="polite">Aucun créneau choisi</small></div>
+    <div class="err" role="alert" hidden></div>
+  </div>
+  <div class="ok" role="status" tabindex="-1" hidden></div>
+</form>
+</div>
+</main>
+</SiteLayout>
+
+<script>
+  import '../../scripts/form-validate.js';
+  import '../../scripts/rappel.js';
+</script>

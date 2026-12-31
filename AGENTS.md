@@ -49,6 +49,8 @@ de rien, il met en forme : tout le contenu vient du frontmatter.
   case bleue et un contour où circule le reflet arc-en-ciel du logo.
 - **Hébergement o2switch** (pas Netlify) : le formulaire poste vers `public/contact.php`.
   Déploiement décrit dans `DEPLOIEMENT.md`.
+- **Rappel en ligne** : page `/rappel/`, créneaux et e-mails dans `public/rappel.php`. Horaires, préavis et congés se
+  règlent en tête de ce fichier. Les réservations sont dans `rappel-data/`, hors du dossier public.
 - **Ton rédactionnel** : registre professionnel, « je », vouvoiement, phrases courtes, aucun jargon dans les
   titres, aucun point d'exclamation, majuscules seulement en début de phrase. Titres
   orientés résultat (« automatiser mes devis »), jamais outil (« n8n »).

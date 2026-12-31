@@ -83,7 +83,6 @@ const jsonLd = [
 ];
 
 const arrow = '<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
-const down = '<svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg>';
 ---
 
 <SiteLayout title={p.title} description={p.description} jsonLd={jsonLd}>
@@ -95,7 +94,7 @@ const down = '<svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg>';
   <span class="tag">{p.tag}</span>
   <h1>{p.h1}</h1>
   <p class="lead">{p.lead}</p>
-  <div class="ctas"><a class="btn p" href="/#contact">Demander un audit offert <i aria-hidden="true" set:html={arrow} /></a><a class="btn" href="#prestations">Voir le détail <i aria-hidden="true" set:html={down} /></a></div>
+  <div class="ctas"><a class="btn p" href="/#contact">Demander un audit offert <i aria-hidden="true" set:html={arrow} /></a><a class="btn" href="/rappel/">Réserver un rappel <i aria-hidden="true" set:html={arrow} /></a></div>
   {p.proof && <div class="proof">{p.proof.map((t) => <span>{t}</span>)}</div>}
 </section>
 <div class="gut"></div>
