@@ -38,13 +38,13 @@ const SITE            = 'https://hyverr.fr';
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
 
-function json(array $data, int $code = 200): never {
+function json(array $data, int $code = 200): void {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode($data, JSON_UNESCAPED_UNICODE);
     exit;
 }
-function refus(string $message, int $code = 422): never {
+function refus(string $message, int $code = 422): void {
     json(['ok' => false, 'message' => $message], $code);
 }
 function h(string $v): string {
@@ -71,7 +71,7 @@ function dateFr(DateTimeImmutable $d): string {
  * Ouvre le fichier des réservations sous verrou, applique $f et enregistre si $f a modifié la liste.
  * Le verrou évite que deux personnes prennent le même créneau au même instant.
  */
-function reservations(callable $f): mixed {
+function reservations(callable $f) {
     $dossier = dirname(__DIR__) . '/rappel-data';
     if (!is_dir($dossier) && !@mkdir($dossier, 0700, true) && !is_dir($dossier)) {
         journal('echec : dossier des réservations inaccessible');
@@ -192,7 +192,7 @@ function envoyer(string $a, string $repondre, string $objet, string $titre, stri
 }
 
 /* ---- Annulation ---- */
-function page(string $titre, string $texte, string $suite = ''): never {
+function page(string $titre, string $texte, string $suite = ''): void {
     header('Content-Type: text/html; charset=utf-8');
     header('Referrer-Policy: no-referrer'); // le jeton ne doit pas partir vers une autre page
     echo '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . h($titre) . ' · hyverr</title>'
