@@ -517,7 +517,15 @@ footer{background:linear-gradient(#010101,#020b33 18%,#010101 55%);border-top:1p
 .fld input::placeholder{color:#4b4f5c}
 
 /* Pages de service (assistance-maintenance) */
-.svc-top{padding-top:160px}
+/* bandeau bleu pleine largeur derrière le titre des pages : il s'arrête net sur la bande de points,
+   pour séparer l'en-tête du contenu. Côté texte, le bleu reste sombre pour garder la lisibilité. */
+.svc-top{position:relative;isolation:isolate;padding-top:160px;box-shadow:-1px 0 #ffffff1f,1px 0 #ffffff1f}
+.svc-top::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);border-bottom:1px solid #84a8ff66;background:radial-gradient(60% 95% at 88% 100%,#2c4cfd 0%,#2c4cfd00 72%),linear-gradient(180deg,#010101 0%,#061d5c 58%,#0b3596 100%)}
+.svc-top .lead{color:#d3dbf6}
+.svc-top .svc-crumb,.svc-top .svc-crumb a,.svc-top .article .meta{color:#a9b6e2}
+.svc-top .svc-crumb a{text-decoration:none}
+.svc-top .proof{color:#d3dbf6}
+.svc-top .tag{background:#01010166;border-color:#84a8ff80}
 .svc-top h1{max-width:20ch;margin-bottom:22px}
 .svc-top .ctas{margin-top:32px}
 .trio.svc-two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -540,6 +548,8 @@ footer{background:linear-gradient(#010101,#020b33 18%,#010101 55%);border-top:1p
 .svc-links li{color:var(--mute);font-size:15px}
 .svc-links a,.svc-inline{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
 .article{max-width:760px}
+article.article{padding-top:56px}
+article.article>:first-child{margin-top:0}
 .article h2{font-size:clamp(24px,3vw,30px);margin:48px 0 14px}
 .article p,.article li{color:var(--mute);font-size:16.5px;line-height:1.7}
 .article p+p{margin-top:14px}
