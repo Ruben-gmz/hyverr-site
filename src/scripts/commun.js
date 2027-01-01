@@ -18,3 +18,7 @@ if(c){const x=c.getContext('2d');let w=0,h=0,B=[];
 /* tous les logos de la page sur la même horloge */
 function syncLogos(){document.querySelectorAll('.logo').forEach(el=>el.getAnimations({subtree:true}).forEach(a=>{a.startTime=0}))}
 syncLogos();addEventListener('load',syncLogos);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncLogos()});
+
+/* année du pied de page : la page peut avoir été générée l'année précédente */
+const annee=document.querySelector('#annee'),cette=new Date().getFullYear();
+if(annee&&cette>Number(annee.textContent))annee.textContent=String(cette);
